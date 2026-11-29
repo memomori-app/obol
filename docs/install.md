@@ -1,13 +1,13 @@
 ---
 title: Install
-description: Add obol to a project and find each module's import path.
+description: Add Obol to a project and find each module's import path.
 ---
 
 ```sh
 npm install @memomori-app/obol
 ```
 
-obol needs Node 22.18 or later. It ships as ES modules with types, and has no
+Obol needs Node 22.18 or later. It ships as ES modules with types, and has no
 dependencies.
 
 ## Imports

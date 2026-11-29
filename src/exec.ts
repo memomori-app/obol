@@ -58,7 +58,7 @@ interface Variable {
 
 const MAX_EXEC_DEPTH = 250
 const UNAWAITED =
-  'got a Promise, and obol runs synchronously: resolve it before execute'
+  'got a Promise, and Obol runs synchronously: resolve it before execute'
 const MISSING = Symbol('missing')
 const BREAK = Symbol('break')
 const CONTINUE = Symbol('continue')

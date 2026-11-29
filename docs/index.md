@@ -1,10 +1,10 @@
 ---
-title: obol
+title: Obol
 nav: Overview
 description: Go's text/template for Node.js, tested against Go's output.
 ---
 
-obol is Go's [`text/template`](https://pkg.go.dev/text/template) for Node.js.
+Obol is Go's [`text/template`](https://pkg.go.dev/text/template) for Node.js.
 It ports Go's lexer, parser and executor, so a template that runs in Go runs
 here and prints the same text.
 
@@ -49,17 +49,17 @@ It has no dependencies and runs on Node 22.18 or later.
 
 A Go service and a JavaScript tool can share templates: a site generator, an
 email preview, an editor that renders what the server will. Tests compare
-obol with Go on about 800 templates; see [Conformance](conformance.md).
+Obol with Go on about 800 templates; see [Conformance](conformance.md).
 
 JavaScript forces a few [differences](differences.md), such as one number
 type.
 
 ## Related projects
 
-obol came out of [MemoMori](https://memomori.app), a Markdown notes app.
+Obol came out of [MemoMori](https://memomori.app), a Markdown notes app.
 
 [Charon](https://charon.memomori.app), the Markdown renderer behind MemoMori,
-uses obol to fill its docs-site page templates and to highlight `go-template`
+uses Obol to fill its docs-site page templates and to highlight `go-template`
 code. This site is built with Charon.
 
 ## License

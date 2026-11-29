@@ -234,10 +234,10 @@ test('a function that returns nothing prints as no value', () => {
   ).toBe('<no value>|<no value>|b')
 })
 
-test('a Promise stops the template, since obol does not await', () => {
+test('a Promise stops the template, since Obol does not await', () => {
   const later = () => Promise.resolve('late')
   const message =
-    'got a Promise, and obol runs synchronously: resolve it before execute'
+    'got a Promise, and Obol runs synchronously: resolve it before execute'
   expect(() => render('{{later}}', 0, { later })).toThrow(
     `error calling later: ${message}`,
   )
@@ -255,7 +255,7 @@ test('a Promise stops the template, since obol does not await', () => {
 test('an async function is refused when added', () => {
   expect(() => new Template('t').funcs({ load: async () => 1 })).toThrow(
     new TemplateError(
-      'value for load is an async function, and obol runs synchronously',
+      'value for load is an async function, and Obol runs synchronously',
     ),
   )
 })

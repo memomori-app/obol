@@ -1,11 +1,11 @@
-# obol
+# Obol
 
 Go's [`text/template`](https://pkg.go.dev/text/template) for Node.js.
 
 [![npm](https://img.shields.io/npm/v/@memomori-app/obol)](https://www.npmjs.com/package/@memomori-app/obol)
 [![license](https://img.shields.io/npm/l/@memomori-app/obol)](LICENSE)
 
-obol ports Go's lexer, parser and executor, so a template that runs in Go
+Obol ports Go's lexer, parser and executor, so a template that runs in Go
 runs here and prints the same text. It has no dependencies.
 
 ```sh

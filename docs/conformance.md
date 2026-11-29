@@ -1,12 +1,12 @@
 ---
 title: Conformance
-description: How obol holds itself to the output of real Go.
+description: How Obol holds itself to the output of real Go.
 ---
 
 `conformance/cases.json` in the package holds about 800 templates.
 `pnpm conformance` runs each through Go's `text/template` and records the
 output, or the error, in `golden.json`. The test suite then runs each case
-through obol and compares:
+through Obol and compares:
 
 - Output must match byte for byte.
 - A parse error must match Go's message exactly.

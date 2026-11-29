@@ -1,6 +1,6 @@
 ---
 title: Errors
-description: What obol throws, and what the messages say.
+description: What Obol throws, and what the messages say.
 order: 3
 ---
 

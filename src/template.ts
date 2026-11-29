@@ -115,7 +115,7 @@ export class Template implements Executable {
         throw new TemplateError(`value for ${name} not a function`)
       if (Object.prototype.toString.call(fn) === '[object AsyncFunction]')
         throw new TemplateError(
-          `value for ${name} is an async function, and obol runs synchronously`,
+          `value for ${name} is an async function, and Obol runs synchronously`,
         )
     }
     Object.assign(this[settings].funcs, funcs)

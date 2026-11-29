@@ -3,7 +3,7 @@ title: Data
 description: How JavaScript values act as Go's maps, slices, structs and numbers.
 ---
 
-Go reads data through reflection. obol maps JavaScript values to the same
+Go reads data through reflection. Obol maps JavaScript values to the same
 roles:
 
 | JavaScript value               | Acts as a Go                            |
@@ -54,7 +54,7 @@ A class field set to an arrow function, such as `greet = () => …`, is a
 property too, so it needs `call`. Write it as a method to call it as one.
 
 A method or function that throws stops the run with
-`error calling name: message`. obol does not await a promise: it stops when a
+`error calling name: message`. Obol does not await a promise: it stops when a
 function returns one or a template prints one.
 
 ## Printing

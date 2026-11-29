@@ -1,14 +1,14 @@
 ---
 title: Differences from Go
 nav: Differences
-description: The places obol and Go print different output, and why.
+description: The places Obol and Go print different output, and why.
 ---
 
 Each comes from JavaScript, and a test pins each one.
 
 ## One number type
 
-Go keeps `int` and `float64` apart; JavaScript cannot. obol treats a safe
+Go keeps `int` and `float64` apart; JavaScript cannot. Obol treats a safe
 integer as an `int`:
 
 - `{{ 1e6 }}` prints `1000000`, where Go prints `1e+06`.
@@ -20,14 +20,14 @@ Other numbers print as Go prints floats, so `1234567.5` shows as
 
 ## Key order
 
-Go sorts map keys in `range` and when it prints a map. obol keeps the order of
+Go sorts map keys in `range` and when it prints a map. Obol keeps the order of
 the object or `Map`. JavaScript puts integer keys of a plain object first, in
 ascending order, then the rest as added.
 
 ## Strings
 
 `len`, `index` and `slice` count UTF-16 units, where Go counts bytes. They
-agree on ASCII. `{{ len "héllo" }}` is 5 in obol and 6 in Go.
+agree on ASCII. `{{ len "héllo" }}` is 5 in Obol and 6 in Go.
 
 ## No complex numbers
 
@@ -35,7 +35,7 @@ agree on ASCII. `{{ len "héllo" }}` is 5 in obol and 6 in Go.
 
 ## Arguments
 
-Go checks the count and types of arguments to your functions. obol passes
+Go checks the count and types of arguments to your functions. Obol passes
 them through, as JavaScript does. Builtins still check theirs.
 
 ## Depth
@@ -50,5 +50,5 @@ instance goes by its class name.
 
 ## html/template
 
-obol leaves out Go's contextual escaper. Escape with `html`, `js` and
+Obol leaves out Go's contextual escaper. Escape with `html`, `js` and
 `urlquery`; see [Functions](language/functions.md#escaping).

@@ -20,7 +20,7 @@ highlightTemplate('{{ if .ok }}yes{{ end }}')
 ```
 
 `highlightTemplate(text, options)` returns ranges of `text`, sorted by
-`start`, each with a class. It reads the text with obol's port of Go's lexer,
+`start`, each with a class. It reads the text with Obol's port of Go's lexer,
 so it splits an action where Go does. Wrap each range in a `<span>`, or hand
 the ranges to a range-based highlighter such as `@tanstack/highlight`.
 

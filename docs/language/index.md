@@ -5,7 +5,7 @@ description: Text, actions, comments, trim markers, arguments, pipelines and var
 order: 1
 ---
 
-A template is text with actions between `{{` and `}}`. obol copies the text
+A template is text with actions between `{{` and `}}`. Obol copies the text
 as is and replaces each action with what it prints.
 
 ```gotmpl

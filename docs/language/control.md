@@ -56,7 +56,7 @@ Name the index or key, and the element, with two variables:
 
 One variable takes the element: `{{ range $item := .items }}`.
 
-obol walks an object or `Map` in the order JavaScript keeps its keys, where Go
+Obol walks an object or `Map` in the order JavaScript keeps its keys, where Go
 sorts them; see [Differences](../differences.md).
 
 ## break and continue

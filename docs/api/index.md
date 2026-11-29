@@ -9,7 +9,7 @@ import { Template } from '@memomori-app/obol'
 ```
 
 `new Template(name)` is Go's `template.New`. Each method matches the Go method
-of the same name, in camel case. Where Go returns an error, obol throws.
+of the same name, in camel case. Where Go returns an error, Obol throws.
 
 | Method                        | Does                                                                       |
 | ----------------------------- | -------------------------------------------------------------------------- |

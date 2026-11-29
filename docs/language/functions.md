@@ -92,7 +92,7 @@ Each joins its arguments as `print` does, then escapes the result:
 <a href="/search?q={{ urlquery .query }}">{{ html .query }}</a>
 ```
 
-obol has no `html/template`, so nothing escapes unless you call these. `@memomori-app/obol/funcs` exports the same escapers as
+Obol has no `html/template`, so nothing escapes unless you call these. `@memomori-app/obol/funcs` exports the same escapers as
 `htmlEscape`, `jsEscape` and `urlQueryEscape`.
 
 ## Your own functions
@@ -116,12 +116,12 @@ const page = new Template('page')
 
 page.execute({
   title: 'Release notes',
-  summary: 'obol now reads printf verbs as Go does',
+  summary: 'Obol now reads printf verbs as Go does',
   tags: ['go', 'node'],
 })
 ```
 
-That returns `RELEASE NOTES: obol now rea… (go, node)`.
+That returns `RELEASE NOTES: Obol now rea… (go, node)`.
 
 A piped value comes last: `{{ .summary | truncate 12 }}` calls
 `truncate(12, summary)`. Put the parameter you pipe to at the end, as
@@ -132,7 +132,7 @@ with `function "upper" not defined`. A name must be a valid identifier.
 
 Your function gets JavaScript values and returns one value. If it throws, the
 run stops with `error calling upper: …`, and the `ExecError` holds what it
-threw as `cause`. obol never awaits a promise: `funcs` refuses an `async`
+threw as `cause`. Obol never awaits a promise: `funcs` refuses an `async`
 function, and a run stops on a function that returns a promise. Fetch what a
 template needs before you run it.
 
