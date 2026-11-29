@@ -2,35 +2,35 @@
 
 Go's [`text/template`](https://pkg.go.dev/text/template) for Node.js.
 
+[![npm](https://img.shields.io/npm/v/@memomori-app/obol)](https://www.npmjs.com/package/@memomori-app/obol)
+[![license](https://img.shields.io/npm/l/@memomori-app/obol)](LICENSE)
+
 obol ports Go's lexer, parser and executor, so a template that runs in Go
-runs here and prints the same text. Tests compare it with Go on about 800
-templates. It has no dependencies.
+runs here and prints the same text. It has no dependencies.
+
+```sh
+npm install @memomori-app/obol
+```
 
 ```ts
 import { Template } from '@memomori-app/obol'
 
-const page = new Template('page').parse(`
-{{- define "item" }}<li>{{ .name }}{{ if .done }} ✓{{ end }}</li>{{ end -}}
-<h1>{{ printf "%s (%d)" .title (len .items) | html }}</h1>
-<ul>{{ range .items }}{{ template "item" . }}{{ else }}<li>Nothing yet</li>{{ end }}</ul>
-`)
-
-page.execute({
-  title: 'Groceries',
-  items: [
-    { name: 'Rice', done: true },
-    { name: 'Tea', done: false },
-  ],
-})
+new Template('hello').parse('Hello, {{ .name }}!').execute({ name: 'Ann' })
+// Hello, Ann!
 ```
 
-Read the docs at https://obol.memomori.app for the
-[API](https://obol.memomori.app/api), how
-[JavaScript values act as Go data](https://obol.memomori.app/data), the
-[formatter](https://obol.memomori.app/tools/format) and
-[highlighter](https://obol.memomori.app/tools/highlight), and the
-[differences from Go](https://obol.memomori.app/differences).
+**Read the docs at [obol.memomori.app](https://obol.memomori.app).**
+
+## Develop
+
+```sh
+pnpm install
+pnpm verify
+```
+
+The docs live in [`docs/`](docs). [Conformance](https://obol.memomori.app/conformance)
+explains the tests against Go.
 
 ## License
 
-MIT
+[MIT](LICENSE)
