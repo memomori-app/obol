@@ -1,0 +1,24 @@
+{
+  "name": "obol",
+  "siteUrl": "https://obol.memomori.app",
+  "og": true,
+  "icon": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💀</text></svg>",
+  "sections": [
+    { "title": "Start", "pages": ["", "install"] },
+    {
+      "title": "Language",
+      "pages": [
+        "language",
+        "language/control",
+        "language/templates",
+        "language/functions"
+      ]
+    },
+    {
+      "title": "API",
+      "pages": ["api", "api/files", "api/errors", "api/parse", "data"]
+    },
+    { "title": "Tools", "pages": ["tools/format", "tools/highlight"] },
+    { "title": "Reference", "pages": ["differences", "conformance"] }
+  ]
+}

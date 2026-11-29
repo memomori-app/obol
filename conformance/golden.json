@@ -1,0 +1,3732 @@
+{
+  "data": {
+    "title": "Hello",
+    "empty": "",
+    "n": 3,
+    "zero": 0,
+    "neg": -7,
+    "pi": 3.14159,
+    "big": 1234567.5,
+    "small": 1.234e-5,
+    "half": 0.5,
+    "yes": true,
+    "no": false,
+    "nothing": null,
+    "list": [
+      "a",
+      "b",
+      "c"
+    ],
+    "nums": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "none": [],
+    "mixed": [
+      1,
+      "two",
+      null,
+      true,
+      2.5
+    ],
+    "user": {
+      "address": {
+        "city": "London"
+      },
+      "age": 36,
+      "name": "Ada",
+      "tags": [
+        "x",
+        "y"
+      ]
+    },
+    "map": {
+      "a": 1,
+      "b": 2,
+      "c": 3
+    },
+    "emptyMap": {},
+    "html": "<a href=\"x\">T&J's</a>",
+    "js": "it's \"q\" <b>&=\n\t\\ é  ",
+    "url": "a b&c=d/é?~!*'()",
+    "users": [
+      {
+        "admin": true,
+        "name": "Ada"
+      },
+      {
+        "admin": false,
+        "name": "Bob"
+      }
+    ],
+    "matrix": [
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ]
+    ]
+  },
+  "cases": [
+    {
+      "template": "plain text",
+      "output": "plain text"
+    },
+    {
+      "template": "",
+      "output": ""
+    },
+    {
+      "template": "{{.title}}",
+      "output": "Hello"
+    },
+    {
+      "template": "{{.missing}}",
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.user.name}}",
+      "output": "Ada"
+    },
+    {
+      "template": "{{.user.address.city}}",
+      "output": "London"
+    },
+    {
+      "template": "{{.user.missing.deep}}",
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.nothing}}",
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.nothing.x}}",
+      "execError": "template: test:1:10: executing \"test\" at <.nothing.x>: nil pointer evaluating interface {}.x"
+    },
+    {
+      "template": "{{.title.x}}",
+      "execError": "template: test:1:8: executing \"test\" at <.title.x>: can't evaluate field x in type interface {}"
+    },
+    {
+      "template": "{{.n.x}}",
+      "execError": "template: test:1:4: executing \"test\" at <.n.x>: can't evaluate field x in type interface {}"
+    },
+    {
+      "template": "{{.yes.x}}",
+      "execError": "template: test:1:6: executing \"test\" at <.yes.x>: can't evaluate field x in type interface {}"
+    },
+    {
+      "template": "{{.list.x}}",
+      "execError": "template: test:1:7: executing \"test\" at <.list.x>: can't evaluate field x in type interface {}"
+    },
+    {
+      "template": "{{.user.name.first}}",
+      "execError": "template: test:1:7: executing \"test\" at <.user.name.first>: can't evaluate field first in type interface {}"
+    },
+    {
+      "template": "{{.n}} {{.pi}} {{.big}} {{.small}} {{.neg}} {{.zero}} {{.half}}",
+      "output": "3 3.14159 1.2345675e+06 1.234e-05 -7 0 0.5"
+    },
+    {
+      "template": "{{.yes}} {{.no}}",
+      "output": "true false"
+    },
+    {
+      "template": "{{.list}}",
+      "output": "[a b c]"
+    },
+    {
+      "template": "{{.mixed}}",
+      "output": "[1 two <nil> true 2.5]"
+    },
+    {
+      "template": "{{.map}}",
+      "output": "map[a:1 b:2 c:3]"
+    },
+    {
+      "template": "{{.emptyMap}}",
+      "output": "map[]"
+    },
+    {
+      "template": "{{.none}}",
+      "output": "[]"
+    },
+    {
+      "template": "{{.users}}",
+      "output": "[map[admin:true name:Ada] map[admin:false name:Bob]]"
+    },
+    {
+      "template": "{{.matrix}}",
+      "output": "[[1 2] [3 4]]"
+    },
+    {
+      "template": "{{.user.tags}}",
+      "output": "[x y]"
+    },
+    {
+      "template": "{{1}} {{-1}} {{+1}} {{0x10}} {{0o17}} {{0b101}} {{017}} {{1_000}} {{'a'}} {{'\\n'}} {{1.5}} {{-0.25}} {{.5}} {{2.5e-7}} {{1.5e2}}",
+      "output": "1 -1 1 16 15 5 15 1000 97 10 1.5 -0.25 0.5 2.5e-07 150"
+    },
+    {
+      "template": "{{\"str\"}} {{`raw \\n`}} {{\"a\\tb\\n\\\"c\\\" \\u00e9 \\x41\"}}",
+      "output": "str raw \\n a\tb\n\"c\" é A"
+    },
+    {
+      "template": "{{true}} {{false}}",
+      "output": "true false"
+    },
+    {
+      "template": "{{nil}}",
+      "execError": "template: test:1:2: executing \"test\" at <nil>: nil is not a command"
+    },
+    {
+      "template": "{{print nil}}",
+      "output": "<nil>"
+    },
+    {
+      "template": "a  {{- 1 -}}  b",
+      "output": "a1b"
+    },
+    {
+      "template": "{{ 1 }}",
+      "output": "1"
+    },
+    {
+      "template": "a {{- /* c */ -}} b",
+      "output": "ab"
+    },
+    {
+      "template": "a\n  {{- .title }}\n{{ .n -}}\n  b",
+      "output": "aHello\n3b"
+    },
+    {
+      "template": "{{/* only a comment */}}",
+      "output": ""
+    },
+    {
+      "template": "a {{-1}} b",
+      "output": "a -1 b"
+    },
+    {
+      "template": "{{- .title -}}",
+      "output": "Hello"
+    },
+    {
+      "template": "x {{- \"y\" }} z",
+      "output": "xy z"
+    },
+    {
+      "template": "{{$x := 1}}{{$x}}",
+      "output": "1"
+    },
+    {
+      "template": "{{$x := 1}}{{$x = 2}}{{$x}}",
+      "output": "2"
+    },
+    {
+      "template": "{{$x := 1}}{{if true}}{{$x = 3}}{{$x := 4}}{{$x}}{{end}}{{$x}}",
+      "output": "43"
+    },
+    {
+      "template": "{{$.title}}",
+      "output": "Hello"
+    },
+    {
+      "template": "{{with .user}}{{$.title}} {{.name}}{{end}}",
+      "output": "Hello Ada"
+    },
+    {
+      "template": "{{$x := .user}}{{$x.name}} {{$x.address.city}}",
+      "output": "Ada London"
+    },
+    {
+      "template": "{{$y = 1}}",
+      "execError": "template: test:1:7: executing \"test\" at <1>: undefined variable: $y"
+    },
+    {
+      "template": "{{$x := 1}}{{with 2}}{{$x := .}}{{$x}}{{end}}{{$x}}",
+      "output": "21"
+    },
+    {
+      "template": "{{with $x := 5}}{{$x}}{{end}}{{$x}}",
+      "parseError": "template: test:1: undefined variable \"$x\""
+    },
+    {
+      "template": "{{$x := .list | len}}{{$x}}",
+      "output": "3"
+    },
+    {
+      "template": "{{$a := 1}}{{$b := 2}}{{$a}}{{$b}}{{$a = $b}}{{$a}}",
+      "output": "122"
+    },
+    {
+      "template": "{{if .yes}}T{{else}}F{{end}}",
+      "output": "T"
+    },
+    {
+      "template": "{{with .yes}}[{{.}}]{{else}}F{{end}}",
+      "output": "[true]"
+    },
+    {
+      "template": "{{if .no}}T{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{with .no}}[{{.}}]{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{if .empty}}T{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{with .empty}}[{{.}}]{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{if .title}}T{{else}}F{{end}}",
+      "output": "T"
+    },
+    {
+      "template": "{{with .title}}[{{.}}]{{else}}F{{end}}",
+      "output": "[Hello]"
+    },
+    {
+      "template": "{{if .zero}}T{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{with .zero}}[{{.}}]{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{if .n}}T{{else}}F{{end}}",
+      "output": "T"
+    },
+    {
+      "template": "{{with .n}}[{{.}}]{{else}}F{{end}}",
+      "output": "[3]"
+    },
+    {
+      "template": "{{if .neg}}T{{else}}F{{end}}",
+      "output": "T"
+    },
+    {
+      "template": "{{with .neg}}[{{.}}]{{else}}F{{end}}",
+      "output": "[-7]"
+    },
+    {
+      "template": "{{if .pi}}T{{else}}F{{end}}",
+      "output": "T"
+    },
+    {
+      "template": "{{with .pi}}[{{.}}]{{else}}F{{end}}",
+      "output": "[3.14159]"
+    },
+    {
+      "template": "{{if .none}}T{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{with .none}}[{{.}}]{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{if .list}}T{{else}}F{{end}}",
+      "output": "T"
+    },
+    {
+      "template": "{{with .list}}[{{.}}]{{else}}F{{end}}",
+      "output": "[[a b c]]"
+    },
+    {
+      "template": "{{if .emptyMap}}T{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{with .emptyMap}}[{{.}}]{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{if .map}}T{{else}}F{{end}}",
+      "output": "T"
+    },
+    {
+      "template": "{{with .map}}[{{.}}]{{else}}F{{end}}",
+      "output": "[map[a:1 b:2 c:3]]"
+    },
+    {
+      "template": "{{if .user}}T{{else}}F{{end}}",
+      "output": "T"
+    },
+    {
+      "template": "{{with .user}}[{{.}}]{{else}}F{{end}}",
+      "output": "[map[address:map[city:London] age:36 name:Ada tags:[x y]]]"
+    },
+    {
+      "template": "{{if .nothing}}T{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{with .nothing}}[{{.}}]{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{if .missing}}T{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{with .missing}}[{{.}}]{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{if 0}}T{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{with 0}}[{{.}}]{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{if 1}}T{{else}}F{{end}}",
+      "output": "T"
+    },
+    {
+      "template": "{{with 1}}[{{.}}]{{else}}F{{end}}",
+      "output": "[1]"
+    },
+    {
+      "template": "{{if 0.0}}T{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{with 0.0}}[{{.}}]{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{if 0.1}}T{{else}}F{{end}}",
+      "output": "T"
+    },
+    {
+      "template": "{{with 0.1}}[{{.}}]{{else}}F{{end}}",
+      "output": "[0.1]"
+    },
+    {
+      "template": "{{if \"\"}}T{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{with \"\"}}[{{.}}]{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{if \"x\"}}T{{else}}F{{end}}",
+      "output": "T"
+    },
+    {
+      "template": "{{with \"x\"}}[{{.}}]{{else}}F{{end}}",
+      "output": "[x]"
+    },
+    {
+      "template": "{{if true}}T{{else}}F{{end}}",
+      "output": "T"
+    },
+    {
+      "template": "{{with true}}[{{.}}]{{else}}F{{end}}",
+      "output": "[true]"
+    },
+    {
+      "template": "{{if false}}T{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{with false}}[{{.}}]{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{if .user.tags}}T{{else}}F{{end}}",
+      "output": "T"
+    },
+    {
+      "template": "{{with .user.tags}}[{{.}}]{{else}}F{{end}}",
+      "output": "[[x y]]"
+    },
+    {
+      "template": "{{if .user.zip}}T{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{with .user.zip}}[{{.}}]{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{if (not .yes)}}T{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{with (not .yes)}}[{{.}}]{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{if (len .none)}}T{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{with (len .none)}}[{{.}}]{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{if 'a'}}T{{else}}F{{end}}",
+      "output": "T"
+    },
+    {
+      "template": "{{with 'a'}}[{{.}}]{{else}}F{{end}}",
+      "output": "[97]"
+    },
+    {
+      "template": "{{if .no}}a{{else if .zero}}b{{else if .title}}c{{else}}d{{end}}",
+      "output": "c"
+    },
+    {
+      "template": "{{if .no}}a{{else if .zero}}b{{else}}d{{end}}",
+      "output": "d"
+    },
+    {
+      "template": "{{if .yes}}a{{end}}",
+      "output": "a"
+    },
+    {
+      "template": "{{if .no}}a{{end}}",
+      "output": ""
+    },
+    {
+      "template": "{{if and .yes .no}}T{{else}}F{{end}}",
+      "output": "F"
+    },
+    {
+      "template": "{{if or .no .title}}T{{else}}F{{end}}",
+      "output": "T"
+    },
+    {
+      "template": "{{if not .missing}}T{{end}}",
+      "output": "T"
+    },
+    {
+      "template": "{{and 1 0 2}}|{{and 1 2 3}}|{{or 0 \"\" \"x\"}}|{{or 0 \"\"}}|{{and .yes .title}}|{{or .missing \"default\"}}|{{and .title}}|{{or .zero}}",
+      "output": "0|3|x||Hello|default|Hello|0"
+    },
+    {
+      "template": "{{or 1 (index .list 99)}}",
+      "output": "1"
+    },
+    {
+      "template": "{{and 0 (index .list 99)}}",
+      "output": "0"
+    },
+    {
+      "template": "{{or 0 (index .list 99)}}",
+      "execError": "template: test:1:8: executing \"test\" at <index .list 99>: error calling index: index out of range: 99"
+    },
+    {
+      "template": "{{and}}",
+      "execError": "template: test:1:2: executing \"test\" at <and>: wrong number of args for and: want at least 1 got 0"
+    },
+    {
+      "template": "{{or}}",
+      "execError": "template: test:1:2: executing \"test\" at <or>: wrong number of args for or: want at least 1 got 0"
+    },
+    {
+      "template": "{{1 | and 0}}",
+      "output": "0"
+    },
+    {
+      "template": "{{0 | or 0}}",
+      "output": "0"
+    },
+    {
+      "template": "{{1 | and 2}}",
+      "output": "1"
+    },
+    {
+      "template": "{{.title | or .empty}}",
+      "output": "Hello"
+    },
+    {
+      "template": "{{not 0}}{{not 1}}{{not \"\"}}{{not .list}}{{not .none}}{{not nil}}",
+      "output": "truefalsetruefalsetruetrue"
+    },
+    {
+      "template": "{{not}}",
+      "execError": "template: test:1:2: executing \"test\" at <not>: wrong number of args for not: want 1 got 0"
+    },
+    {
+      "template": "{{not 1 2}}",
+      "execError": "template: test:1:2: executing \"test\" at <not>: wrong number of args for not: want 1 got 2"
+    },
+    {
+      "template": "{{.yes | not}}",
+      "output": "false"
+    },
+    {
+      "template": "{{if .yes}}{{if .no}}a{{else}}b{{end}}{{end}}",
+      "output": "b"
+    },
+    {
+      "template": "{{if eq .n 3}}three{{end}}",
+      "output": "three"
+    },
+    {
+      "template": "{{if and (gt .n 1) (lt .n 5)}}in{{end}}",
+      "output": "in"
+    },
+    {
+      "template": "{{with .user}}{{.name}}{{end}}",
+      "output": "Ada"
+    },
+    {
+      "template": "{{with $u := .user}}{{$u.age}}{{.age}}{{end}}",
+      "output": "3636"
+    },
+    {
+      "template": "{{with .empty}}a{{else with .title}}{{.}}{{else}}c{{end}}",
+      "output": "Hello"
+    },
+    {
+      "template": "{{with .empty}}a{{else with .zero}}b{{else}}c{{end}}",
+      "output": "c"
+    },
+    {
+      "template": "{{with .user.address}}{{.city}}{{end}}",
+      "output": "London"
+    },
+    {
+      "template": "{{with .user}}{{with .address}}{{.city}}{{end}}{{.name}}{{end}}",
+      "output": "LondonAda"
+    },
+    {
+      "template": "{{with 1 2}}x{{end}}",
+      "execError": "template: test:1:7: executing \"test\" at <1>: can't give argument to non-function 1"
+    },
+    {
+      "template": "{{range .list}}{{.}},{{end}}",
+      "output": "a,b,c,"
+    },
+    {
+      "template": "{{range $i, $e := .list}}{{$i}}={{$e}};{{end}}",
+      "output": "0=a;1=b;2=c;"
+    },
+    {
+      "template": "{{range $e := .list}}{{$e}}{{end}}",
+      "output": "abc"
+    },
+    {
+      "template": "{{range .none}}x{{else}}empty{{end}}",
+      "output": "empty"
+    },
+    {
+      "template": "{{range .missing}}x{{else}}empty{{end}}",
+      "output": "empty"
+    },
+    {
+      "template": "{{range .nothing}}x{{else}}empty{{end}}",
+      "output": "empty"
+    },
+    {
+      "template": "{{range .missing}}x{{end}}",
+      "output": ""
+    },
+    {
+      "template": "{{range .map}}{{.}}{{end}}",
+      "output": "123"
+    },
+    {
+      "template": "{{range $k, $v := .map}}{{$k}}={{$v}} {{end}}",
+      "output": "a=1 b=2 c=3 "
+    },
+    {
+      "template": "{{range $v := .map}}{{$v}}{{end}}",
+      "output": "123"
+    },
+    {
+      "template": "{{range .emptyMap}}x{{else}}e{{end}}",
+      "output": "e"
+    },
+    {
+      "template": "{{range $k, $v := .user}}{{$k}}:{{$v}};{{end}}",
+      "output": "address:map[city:London];age:36;name:Ada;tags:[x y];"
+    },
+    {
+      "template": "{{range 3}}{{.}}{{end}}",
+      "output": "012"
+    },
+    {
+      "template": "{{range $i := 3}}{{$i}}{{end}}",
+      "output": "012"
+    },
+    {
+      "template": "{{range $i, $v := 3}}{{$i}}{{end}}",
+      "execError": "template: test:1:18: executing \"test\" at <3>: can't use 3 to iterate over more than one variable"
+    },
+    {
+      "template": "{{range .n}}{{.}}{{end}}",
+      "output": "012"
+    },
+    {
+      "template": "{{range 0}}x{{else}}none{{end}}",
+      "output": "none"
+    },
+    {
+      "template": "{{range -1}}x{{else}}neg{{end}}",
+      "output": "neg"
+    },
+    {
+      "template": "{{range .zero}}x{{else}}none{{end}}",
+      "output": "none"
+    },
+    {
+      "template": "{{range .title}}x{{end}}",
+      "execError": "template: test:1:8: executing \"test\" at <.title>: range can't iterate over Hello"
+    },
+    {
+      "template": "{{range .pi}}x{{end}}",
+      "execError": "template: test:1:8: executing \"test\" at <.pi>: range can't iterate over 3.14159"
+    },
+    {
+      "template": "{{range .yes}}x{{end}}",
+      "execError": "template: test:1:8: executing \"test\" at <.yes>: range can't iterate over true"
+    },
+    {
+      "template": "{{range \"abc\"}}{{.}}{{end}}",
+      "execError": "template: test:1:8: executing \"test\" at <\"abc\">: range can't iterate over abc"
+    },
+    {
+      "template": "{{range 1.5}}x{{end}}",
+      "execError": "template: test:1:8: executing \"test\" at <1.5>: range can't iterate over 1.5"
+    },
+    {
+      "template": "{{range .nums}}{{if eq . 2}}{{continue}}{{end}}{{if eq . 4}}{{break}}{{end}}{{.}}{{end}}",
+      "output": "13"
+    },
+    {
+      "template": "{{range .matrix}}{{range .}}{{if eq . 3}}{{break}}{{end}}{{.}}{{end}};{{end}}",
+      "output": "12;;"
+    },
+    {
+      "template": "{{range .nums}}{{break}}{{else}}e{{end}}done",
+      "output": "done"
+    },
+    {
+      "template": "{{range .nums}}{{continue}}x{{end}}done",
+      "output": "done"
+    },
+    {
+      "template": "{{range $i, $x := .nums}}{{with $v := $x}}{{if $w := eq $v 2}}{{continue}}{{end}}{{if eq $v 4}}{{break}}{{end}}{{end}}{{$i}}{{$x}};{{end}}",
+      "output": "01;23;"
+    },
+    {
+      "template": "{{range $i, $e := .list}}{{if $i}}, {{end}}{{$e}}{{end}}",
+      "output": "a, b, c"
+    },
+    {
+      "template": "{{$last := \"\"}}{{range .list}}{{$last = .}}{{end}}{{$last}}",
+      "output": "c"
+    },
+    {
+      "template": "{{$i := 9}}{{$e := 9}}{{range $i, $e = .list}}{{end}}{{$i}}{{$e}}",
+      "output": "2c"
+    },
+    {
+      "template": "{{$e := 9}}{{range $e = .list}}{{end}}{{$e}}",
+      "output": "c"
+    },
+    {
+      "template": "{{range .users}}{{.name}}{{if .admin}}*{{end}} {{end}}",
+      "output": "Ada* Bob "
+    },
+    {
+      "template": "{{range .matrix}}{{range .}}{{.}}{{end}};{{end}}",
+      "output": "12;34;"
+    },
+    {
+      "template": "{{range $i, $row := .matrix}}{{range $j, $v := $row}}{{$i}}{{$j}}={{$v}} {{end}}{{end}}",
+      "output": "00=1 01=2 10=3 11=4 "
+    },
+    {
+      "template": "{{range $x := .list}}{{end}}{{$x}}",
+      "parseError": "template: test:1: undefined variable \"$x\""
+    },
+    {
+      "template": "{{range .list}}{{$.title}}{{end}}",
+      "output": "HelloHelloHello"
+    },
+    {
+      "template": "{{range .mixed}}[{{.}}]{{end}}",
+      "output": "[1][two][<no value>][true][2.5]"
+    },
+    {
+      "template": "{{range .users}}{{with .name}}{{.}}{{end}}{{end}}",
+      "output": "AdaBob"
+    },
+    {
+      "template": "{{range $i, $e := .none}}x{{else}}{{$i}}{{end}}",
+      "output": "[]"
+    },
+    {
+      "template": "{{range .list}}{{range $.nums}}{{if gt . 2}}{{break}}{{end}}{{.}}{{end}}{{.}}{{end}}",
+      "output": "12a12b12c"
+    },
+    {
+      "template": "{{range .nums}}{{if gt . 1}}{{continue}}{{end}}{{.}}{{else}}e{{end}}",
+      "output": "1"
+    },
+    {
+      "template": "{{range $i, $_ := .list}}{{$i}}{{end}}",
+      "output": "012"
+    },
+    {
+      "template": "{{range .list | len}}{{.}}{{end}}",
+      "output": "012"
+    },
+    {
+      "template": "{{range $i, $e := slice .list 1}}{{$i}}{{$e}}{{end}}",
+      "output": "0b1c"
+    },
+    {
+      "template": "{{break}}",
+      "parseError": "template: test:1: {{break}} outside {{range}}"
+    },
+    {
+      "template": "{{range .list}}{{end}}{{continue}}",
+      "parseError": "template: test:1: {{continue}} outside {{range}}"
+    },
+    {
+      "template": "{{range .list}}{{define \"x\"}}{{break}}{{end}}{{end}}",
+      "parseError": "template: test:1: unexpected <define> in command"
+    },
+    {
+      "template": "{{define \"T\"}}[{{.}}]{{end}}{{template \"T\" .title}}",
+      "output": "[Hello]"
+    },
+    {
+      "template": "{{define \"T\"}}[{{.}}]{{end}}{{template \"T\"}}",
+      "output": "[<no value>]"
+    },
+    {
+      "template": "{{template \"nope\"}}",
+      "execError": "template: test:1:11: executing \"test\" at <{{template \"nope\"}}>: template \"nope\" not defined"
+    },
+    {
+      "template": "{{template \"nope\" .}}",
+      "execError": "template: test:1:11: executing \"test\" at <{{template \"nope\" .}}>: template \"nope\" not defined"
+    },
+    {
+      "template": "{{block \"B\" .list}}{{range .}}{{.}}{{end}}{{end}}",
+      "output": "abc"
+    },
+    {
+      "template": "{{define \"B\"}}override{{end}}{{block \"B\" .list}}default{{end}}",
+      "parseError": "template: test:1: template: multiple definition of template \"B\""
+    },
+    {
+      "template": "{{define \"r\"}}{{if .}}{{index . 0}} {{template \"r\" (slice . 1)}}{{end}}{{end}}{{template \"r\" .nums}}",
+      "output": "1 2 3 4 5 "
+    },
+    {
+      "template": "{{define \"T\"}}{{$.name}}/{{.name}}{{end}}{{template \"T\" .user}}",
+      "output": "Ada/Ada"
+    },
+    {
+      "template": "{{$x := 1}}{{define \"T\"}}{{$x}}{{end}}{{template \"T\"}}",
+      "parseError": "template: test:1: undefined variable \"$x\""
+    },
+    {
+      "template": "{{define \"a\"}}x{{end}}{{define \"a\"}}{{end}}{{template \"a\"}}",
+      "output": "x"
+    },
+    {
+      "template": "{{define \"a\"}}x{{end}}{{define \"a\"}}y{{end}}",
+      "parseError": "template: test:1: template: multiple definition of template \"a\""
+    },
+    {
+      "template": "{{define \"a\"}}  {{end}}{{define \"a\"}}y{{end}}{{template \"a\"}}",
+      "output": "y"
+    },
+    {
+      "template": "{{define \"a\"}}A{{template \"b\" .}}{{end}}{{define \"b\"}}B{{.n}}{{end}}{{template \"a\" .}}",
+      "output": "AB3"
+    },
+    {
+      "template": "{{define \"loop\"}}{{template \"loop\"}}{{end}}{{template \"loop\"}}",
+      "execError": "template: test:1:28: executing \"loop\" at <{{template \"loop\"}}>: exceeded maximum template depth (100000)"
+    },
+    {
+      "template": "{{define \"T\"}}{{.missing.x}}{{end}}a\n{{template \"T\" .title}}",
+      "execError": "template: test:1:24: executing \"T\" at <.missing.x>: can't evaluate field missing in type string"
+    },
+    {
+      "template": "{{define \"T\"}}\n {{.x}}{{end}}{{template \"T\" .n}}",
+      "execError": "template: test:2:3: executing \"T\" at <.x>: can't evaluate field x in type int"
+    },
+    {
+      "template": "{{template \"T\" 1 2}}{{define \"T\"}}{{end}}",
+      "execError": "template: test:1:15: executing \"test\" at <1>: can't give argument to non-function 1"
+    },
+    {
+      "template": "{{template .title}}",
+      "parseError": "template: test:1: unexpected \".title\" in template clause"
+    },
+    {
+      "template": "{{define \"T\"}}{{.}}{{end}}{{template \"T\" 5}}|{{template \"T\" \"s\"}}|{{template \"T\" .list}}|{{template \"T\" nil}}",
+      "execError": "template: test:1:104: executing \"test\" at <nil>: nil is not a command"
+    },
+    {
+      "template": "{{define \"item\"}}<li>{{.}}</li>{{end}}<ul>{{range .list}}{{template \"item\" .}}{{end}}</ul>",
+      "output": "<ul><li>a</li><li>b</li><li>c</li></ul>"
+    },
+    {
+      "template": "{{define}}",
+      "parseError": "template: test:1: unexpected \"}}\" in define clause"
+    },
+    {
+      "template": "{{define \"x\"}}",
+      "parseError": "template: test:1: unexpected EOF"
+    },
+    {
+      "template": "{{block}}",
+      "parseError": "template: test:1: unexpected \"}}\" in block clause"
+    },
+    {
+      "template": "{{block \"x\"}}{{end}}",
+      "parseError": "template: test:1: missing value for block clause"
+    },
+    {
+      "template": "{{template}}",
+      "parseError": "template: test:1: unexpected \"}}\" in template clause"
+    },
+    {
+      "template": "  {{define \"a\"}}x{{end}}  ",
+      "output": "    "
+    },
+    {
+      "template": "{{define \"test\"}}inner{{end}}",
+      "output": "inner"
+    },
+    {
+      "template": "{{template \"header\" .title}}|{{template \"footer\" .}}",
+      "templates": {
+        "footer": "{{.n}} items{{template \"header\" \"nested\"}}",
+        "header": "<h1>{{.}}</h1>"
+      },
+      "output": "<h1>Hello</h1>|3 items<h1>nested</h1>"
+    },
+    {
+      "template": "{{template \"T\" .}}",
+      "templates": {
+        "T": "{{define \"U\"}}u{{.title}}{{end}}t{{template \"U\" .}}"
+      },
+      "output": "tuHello"
+    },
+    {
+      "template": "{{template \"bad\" .}}",
+      "templates": {
+        "bad": "line1\nline2 {{.title.nope}}"
+      },
+      "execError": "template: bad:2:14: executing \"bad\" at <.title.nope>: can't evaluate field nope in type interface {}"
+    },
+    {
+      "template": "x",
+      "templates": {
+        "bad": "{{nope}}"
+      },
+      "parseError": "template: bad:1: function \"nope\" not defined"
+    },
+    {
+      "template": "{{block \"content\" .}}default{{end}}",
+      "templates": {
+        "content": "custom {{.title}}"
+      },
+      "output": "default"
+    },
+    {
+      "template": "{{template \"layout\" .}}{{define \"body\"}}B:{{.title}}{{end}}",
+      "templates": {
+        "layout": "<{{block \"body\" .}}fallback{{end}}>"
+      },
+      "output": "<B:Hello>"
+    },
+    {
+      "template": "{{.title | printf \"%s!\"}}",
+      "output": "Hello!"
+    },
+    {
+      "template": "{{\"a\" | printf \"%s-%s\" \"b\"}}",
+      "output": "b-a"
+    },
+    {
+      "template": "{{.title | len}}",
+      "output": "5"
+    },
+    {
+      "template": "{{.list | len | printf \"%03d\"}}",
+      "output": "003"
+    },
+    {
+      "template": "{{(len .list) | print}}",
+      "output": "3"
+    },
+    {
+      "template": "{{.title | .user.name}}",
+      "execError": "template: test:1:16: executing \"test\" at <.user.name>: name is not a method but has arguments"
+    },
+    {
+      "template": "{{1 | 2}}",
+      "parseError": "template: test:1: non executable command in pipeline stage 2"
+    },
+    {
+      "template": "{{.title | upper | printf \"%q\"}}",
+      "output": "\"HELLO\""
+    },
+    {
+      "template": "{{upper .title}}",
+      "output": "HELLO"
+    },
+    {
+      "template": "{{add 1 2}}",
+      "output": "3"
+    },
+    {
+      "template": "{{add .n (len .list)}}",
+      "output": "6"
+    },
+    {
+      "template": "{{repeat \"ab\" 3}}",
+      "output": "ababab"
+    },
+    {
+      "template": "{{list 1 \"a\" nil}}",
+      "output": "[1 a <nil>]"
+    },
+    {
+      "template": "{{range list 1 2 3}}{{.}}{{end}}",
+      "output": "123"
+    },
+    {
+      "template": "{{fail \"boom\"}}",
+      "execError": "template: test:1:2: executing \"test\" at <fail \"boom\">: error calling fail: boom"
+    },
+    {
+      "template": "a\nb {{.title | fail}}",
+      "execError": "template: test:2:13: executing \"test\" at <fail>: error calling fail: Hello"
+    },
+    {
+      "template": "{{upper}}",
+      "execError": "template: test:1:2: executing \"test\" at <upper>: wrong number of args for upper: want 1 got 0"
+    },
+    {
+      "template": "{{1 | add 2 | add 3}}",
+      "output": "6"
+    },
+    {
+      "template": "{{len (list 1 2)}}",
+      "output": "2"
+    },
+    {
+      "template": "{{index (list 1 2) 1}}",
+      "output": "2"
+    },
+    {
+      "template": "{{nope}}",
+      "parseError": "template: test:1: function \"nope\" not defined"
+    },
+    {
+      "template": "{{.title | nope}}",
+      "parseError": "template: test:1: function \"nope\" not defined"
+    },
+    {
+      "template": "{{(index .users 0).name}}",
+      "output": "Ada"
+    },
+    {
+      "template": "{{(.user).address.city}}",
+      "output": "London"
+    },
+    {
+      "template": "{{(index .users 5).name}}",
+      "execError": "template: test:1:3: executing \"test\" at <index .users 5>: error calling index: index out of range: 5"
+    },
+    {
+      "template": "{{(index .matrix 1)}}",
+      "output": "[3 4]"
+    },
+    {
+      "template": "{{(.user.address).city | upper}}",
+      "output": "LONDON"
+    },
+    {
+      "template": "{{((.user)).name}}",
+      "output": "Ada"
+    },
+    {
+      "template": "{{(print 1 2)}}",
+      "output": "1 2"
+    },
+    {
+      "template": "{{(.title)}}",
+      "output": "Hello"
+    },
+    {
+      "template": "{{.title 1}}",
+      "execError": "template: test:1:2: executing \"test\" at <.title>: title is not a method but has arguments"
+    },
+    {
+      "template": "{{$x := 1}}{{$x 2}}",
+      "execError": "template: test:1:13: executing \"test\" at <$x>: can't give argument to non-function $x"
+    },
+    {
+      "template": "{{1 2}}",
+      "execError": "template: test:1:2: executing \"test\" at <1>: can't give argument to non-function 1"
+    },
+    {
+      "template": "{{. 1}}",
+      "execError": "template: test:1:2: executing \"test\" at <.>: can't give argument to non-function ."
+    },
+    {
+      "template": "{{(.title) 1}}",
+      "execError": "template: test:1:2: executing \"test\" at <(.title) 1>: can't give argument to non-function .title"
+    },
+    {
+      "template": "{{\"a\" 1}}",
+      "execError": "template: test:1:2: executing \"test\" at <\"a\">: can't give argument to non-function \"a\""
+    },
+    {
+      "template": "{{true 1}}",
+      "execError": "template: test:1:2: executing \"test\" at <true>: can't give argument to non-function true"
+    },
+    {
+      "template": "{{.user.name 1}}",
+      "execError": "template: test:1:7: executing \"test\" at <.user.name>: name is not a method but has arguments"
+    },
+    {
+      "template": "{{1 | .title}}",
+      "execError": "template: test:1:6: executing \"test\" at <.title>: title is not a method but has arguments"
+    },
+    {
+      "template": "{{$x := 1}}{{2 | $x}}",
+      "execError": "template: test:1:17: executing \"test\" at <$x>: can't give argument to non-function $x"
+    },
+    {
+      "template": "{{1 | (.title)}}",
+      "execError": "template: test:1:2: executing \"test\" at <1>: can't give argument to non-function .title"
+    },
+    {
+      "template": "{{.user.name | print \"hi \"}}",
+      "output": "hi Ada"
+    },
+    {
+      "template": "{{$u := .user}}{{$u.name | upper}}",
+      "output": "ADA"
+    },
+    {
+      "template": "{{$u := .user}}{{$u.name 1}}",
+      "execError": "template: test:1:19: executing \"test\" at <$u.name>: name is not a method but has arguments"
+    },
+    {
+      "template": "{{.map.constructor}}|{{.map.__proto__}}|{{.map.toString}}|{{.map.hasOwnProperty}}|{{.map.length}}",
+      "output": "<no value>|<no value>|<no value>|<no value>|<no value>"
+    },
+    {
+      "template": "{{.list.constructor}}",
+      "execError": "template: test:1:7: executing \"test\" at <.list.constructor>: can't evaluate field constructor in type interface {}"
+    },
+    {
+      "template": "{{.title.constructor}}",
+      "execError": "template: test:1:8: executing \"test\" at <.title.constructor>: can't evaluate field constructor in type interface {}"
+    },
+    {
+      "template": "{{.title.length}}",
+      "execError": "template: test:1:8: executing \"test\" at <.title.length>: can't evaluate field length in type interface {}"
+    },
+    {
+      "template": "{{index .list 1}}",
+      "output": "b"
+    },
+    {
+      "template": "{{index .map \"b\"}}",
+      "output": "2"
+    },
+    {
+      "template": "{{index .matrix 1 0}}",
+      "output": "3"
+    },
+    {
+      "template": "{{index .list 10}}",
+      "execError": "template: test:1:2: executing \"test\" at <index .list 10>: error calling index: index out of range: 10"
+    },
+    {
+      "template": "{{index .list -1}}",
+      "execError": "template: test:1:2: executing \"test\" at <index .list -1>: error calling index: index out of range: -1"
+    },
+    {
+      "template": "{{index .list 3}}",
+      "execError": "template: test:1:2: executing \"test\" at <index .list 3>: error calling index: reflect: slice index out of range"
+    },
+    {
+      "template": "{{index .map \"zz\"}}",
+      "output": "<no value>"
+    },
+    {
+      "template": "{{index .title 1}}",
+      "output": "101"
+    },
+    {
+      "template": "{{index .list \"x\"}}",
+      "execError": "template: test:1:2: executing \"test\" at <index .list \"x\">: error calling index: cannot index slice/array with type string"
+    },
+    {
+      "template": "{{index .map 1}}",
+      "execError": "template: test:1:2: executing \"test\" at <index .map 1>: error calling index: value has type int; should be string"
+    },
+    {
+      "template": "{{index .nothing 0}}",
+      "execError": "template: test:1:2: executing \"test\" at <index .nothing 0>: error calling index: index of untyped nil"
+    },
+    {
+      "template": "{{index .missing 0}}",
+      "execError": "template: test:1:2: executing \"test\" at <index .missing 0>: error calling index: index of untyped nil"
+    },
+    {
+      "template": "{{index .n 0}}",
+      "execError": "template: test:1:2: executing \"test\" at <index .n 0>: error calling index: can't index item of type int"
+    },
+    {
+      "template": "{{index .list}}",
+      "output": "[a b c]"
+    },
+    {
+      "template": "{{index .list nil}}",
+      "execError": "template: test:1:2: executing \"test\" at <index .list nil>: error calling index: cannot index slice/array with nil"
+    },
+    {
+      "template": "{{index .list 1.5}}",
+      "execError": "template: test:1:2: executing \"test\" at <index .list 1.5>: error calling index: cannot index slice/array with type float64"
+    },
+    {
+      "template": "{{index .users 1 \"name\"}}",
+      "output": "Bob"
+    },
+    {
+      "template": "{{index .user \"address\" \"city\"}}",
+      "output": "London"
+    },
+    {
+      "template": "{{index}}",
+      "execError": "template: test:1:2: executing \"test\" at <index>: wrong number of args for index: want at least 1 got 0"
+    },
+    {
+      "template": "{{index .map nil}}",
+      "execError": "template: test:1:2: executing \"test\" at <index .map nil>: error calling index: value is nil; should be of type string"
+    },
+    {
+      "template": "{{index .list true}}",
+      "execError": "template: test:1:2: executing \"test\" at <index .list true>: error calling index: cannot index slice/array with type bool"
+    },
+    {
+      "template": "{{.list | index}}",
+      "output": "[a b c]"
+    },
+    {
+      "template": "{{1 | index .list}}",
+      "output": "b"
+    },
+    {
+      "template": "{{index .user.tags 0}}",
+      "output": "x"
+    },
+    {
+      "template": "{{index .matrix 0 5}}",
+      "execError": "template: test:1:2: executing \"test\" at <index .matrix 0 5>: error calling index: index out of range: 5"
+    },
+    {
+      "template": "{{index .map \"a\" 0}}",
+      "execError": "template: test:1:2: executing \"test\" at <index .map \"a\" 0>: error calling index: can't index item of type int"
+    },
+    {
+      "template": "{{slice .list 1}}",
+      "output": "[b c]"
+    },
+    {
+      "template": "{{slice .list 1 2}}",
+      "output": "[b]"
+    },
+    {
+      "template": "{{slice .title 1 3}}",
+      "output": "el"
+    },
+    {
+      "template": "{{slice .list 0 2 3}}",
+      "output": "[a b]"
+    },
+    {
+      "template": "{{slice .title 0 1 2}}",
+      "execError": "template: test:1:2: executing \"test\" at <slice .title 0 1 2>: error calling slice: cannot 3-index slice a string"
+    },
+    {
+      "template": "{{slice .list 2 1}}",
+      "execError": "template: test:1:2: executing \"test\" at <slice .list 2 1>: error calling slice: invalid slice index: 2 > 1"
+    },
+    {
+      "template": "{{slice .list 4}}",
+      "execError": "template: test:1:2: executing \"test\" at <slice .list 4>: error calling slice: invalid slice index: 4 > 3"
+    },
+    {
+      "template": "{{slice .n 1}}",
+      "execError": "template: test:1:2: executing \"test\" at <slice .n 1>: error calling slice: can't slice item of type int"
+    },
+    {
+      "template": "{{slice .list}}",
+      "output": "[a b c]"
+    },
+    {
+      "template": "{{slice .list 1 2 3 4}}",
+      "execError": "template: test:1:2: executing \"test\" at <slice .list 1 2 3 4>: error calling slice: too many slice indexes: 4"
+    },
+    {
+      "template": "{{slice .title}}",
+      "output": "Hello"
+    },
+    {
+      "template": "{{slice .title 5}}",
+      "output": ""
+    },
+    {
+      "template": "{{slice .title 6}}",
+      "execError": "template: test:1:2: executing \"test\" at <slice .title 6>: error calling slice: index out of range: 6"
+    },
+    {
+      "template": "{{slice .list 3}}",
+      "output": "[]"
+    },
+    {
+      "template": "{{slice .nothing 1}}",
+      "execError": "template: test:1:2: executing \"test\" at <slice .nothing 1>: error calling slice: slice of untyped nil"
+    },
+    {
+      "template": "{{slice .map 1}}",
+      "execError": "template: test:1:2: executing \"test\" at <slice .map 1>: error calling slice: can't slice item of type map[string]interface {}"
+    },
+    {
+      "template": "{{slice .list -1}}",
+      "execError": "template: test:1:2: executing \"test\" at <slice .list -1>: error calling slice: index out of range: -1"
+    },
+    {
+      "template": "{{slice .list 1 5}}",
+      "execError": "template: test:1:2: executing \"test\" at <slice .list 1 5>: error calling slice: index out of range: 5"
+    },
+    {
+      "template": "{{slice .list 0 1 5}}",
+      "execError": "template: test:1:2: executing \"test\" at <slice .list 0 1 5>: error calling slice: index out of range: 5"
+    },
+    {
+      "template": "{{slice .list 1 1}}",
+      "output": "[]"
+    },
+    {
+      "template": "{{slice .list \"a\"}}",
+      "execError": "template: test:1:2: executing \"test\" at <slice .list \"a\">: error calling slice: cannot index slice/array with type string"
+    },
+    {
+      "template": "{{slice .list 1 2 1}}",
+      "execError": "template: test:1:2: executing \"test\" at <slice .list 1 2 1>: error calling slice: invalid slice index: 2 > 1"
+    },
+    {
+      "template": "{{slice}}",
+      "execError": "template: test:1:2: executing \"test\" at <slice>: wrong number of args for slice: want at least 1 got 0"
+    },
+    {
+      "template": "{{len .list}} {{len .title}} {{len .map}} {{len .none}} {{len .empty}} {{len .emptyMap}}",
+      "output": "3 5 3 0 0 0"
+    },
+    {
+      "template": "{{len .n}}",
+      "execError": "template: test:1:2: executing \"test\" at <len .n>: error calling len: len of type int"
+    },
+    {
+      "template": "{{len .nothing}}",
+      "execError": "template: test:1:2: executing \"test\" at <len .nothing>: error calling len: len of nil pointer"
+    },
+    {
+      "template": "{{len .missing}}",
+      "execError": "template: test:1:2: executing \"test\" at <len .missing>: error calling len: reflect: call of reflect.Value.Type on zero Value"
+    },
+    {
+      "template": "{{len}}",
+      "execError": "template: test:1:2: executing \"test\" at <len>: wrong number of args for len: want 1 got 0"
+    },
+    {
+      "template": "{{len .list .list}}",
+      "execError": "template: test:1:2: executing \"test\" at <len>: wrong number of args for len: want 1 got 2"
+    },
+    {
+      "template": "{{len .yes}}",
+      "execError": "template: test:1:2: executing \"test\" at <len .yes>: error calling len: len of type bool"
+    },
+    {
+      "template": "{{len \"abc\"}}",
+      "output": "3"
+    },
+    {
+      "template": "{{len nil}}",
+      "execError": "template: test:1:2: executing \"test\" at <len nil>: error calling len: reflect: call of reflect.Value.Type on zero Value"
+    },
+    {
+      "template": "{{print 1 2 \"a\" \"b\" 3 4}}",
+      "output": "1 2ab3 4"
+    },
+    {
+      "template": "{{println 1 \"a\"}}|",
+      "output": "1 a\n|"
+    },
+    {
+      "template": "{{print}}|{{println}}|",
+      "output": "|\n|"
+    },
+    {
+      "template": "{{print .list .map}}",
+      "output": "[a b c] map[a:1 b:2 c:3]"
+    },
+    {
+      "template": "{{print .nothing}}",
+      "output": "<nil>"
+    },
+    {
+      "template": "{{print true 1.5}}",
+      "output": "true 1.5"
+    },
+    {
+      "template": "{{print .missing}}",
+      "output": "<nil>"
+    },
+    {
+      "template": "{{print \"a\" 1 2 \"b\" \"c\" 3.5 4.5}}",
+      "output": "a1 2bc3.5 4.5"
+    },
+    {
+      "template": "{{print .list .list}}",
+      "output": "[a b c] [a b c]"
+    },
+    {
+      "template": "{{println .list .map .n}}",
+      "output": "[a b c] map[a:1 b:2 c:3] 3\n"
+    },
+    {
+      "template": "{{print .pi .big .small}}",
+      "output": "3.14159 1.2345675e+06 1.234e-05"
+    },
+    {
+      "template": "{{print 1 nil 2}}",
+      "output": "1 <nil> 2"
+    },
+    {
+      "template": "{{print nil nil}}",
+      "output": "<nil> <nil>"
+    },
+    {
+      "template": "{{print .title .title}}",
+      "output": "HelloHello"
+    },
+    {
+      "template": "{{print 'a' \"b\"}}",
+      "output": "97b"
+    },
+    {
+      "template": "{{println \"a\" \"b\"}}",
+      "output": "a b\n"
+    },
+    {
+      "template": "{{print .users}}",
+      "output": "[map[admin:true name:Ada] map[admin:false name:Bob]]"
+    },
+    {
+      "template": "{{print .mixed}}",
+      "output": "[1 two <nil> true 2.5]"
+    },
+    {
+      "template": "{{print true false}}",
+      "output": "true false"
+    },
+    {
+      "template": "{{print \"\" 1 \"\" 2}}",
+      "output": "12"
+    },
+    {
+      "template": "{{printf \"%d|%5d|%-5d|%05d|%+d|%x|%X|%o|%b|%c|%U|%q|% d|%#x|%#o|%3c|%-4q|\" 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65}}",
+      "output": "65|   65|65   |00065|+65|41|41|101|1000001|A|U+0041|'A'| 65|0x41|0101|  A|'A' |"
+    },
+    {
+      "template": "{{printf \"%d|%5d|%-5d|%05d|%+d|%x|%X|% d|%+05d|%.3d|%8.3d|%-8.3d|\" -42 -42 -42 -42 -42 -42 -42 -42 -42 -42 -42 -42}}",
+      "output": "-42|  -42|-42  |-0042|-42|-2a|-2A|-42|-0042|-042|    -042|-042    |"
+    },
+    {
+      "template": "{{printf \"%s|%10s|%-10s|%.2s|%q|%x|%X|% x|%#x|%5.1s|%v|%010s|%#q|\" \"hello\" \"hello\" \"hello\" \"hello\" \"hello\" \"hello\" \"hello\" \"hello\" \"hello\" \"hello\" \"hello\" \"hello\" \"hello\"}}",
+      "output": "hello|     hello|hello     |he|\"hello\"|68656c6c6f|68656C6C6F|68 65 6c 6c 6f|0x68656c6c6f|    h|hello|00000hello|`hello`|"
+    },
+    {
+      "template": "{{printf \"%f|%.2f|%8.3f|%-8.3f|%08.3f|%+.1f|%e|%E|%.2e|%g|%G|%.3g|%v|%.0f|% f|%6.2f%%|%10.4v|\" .pi .pi .pi .pi .pi .pi .pi .pi .pi .pi .pi .pi .pi .pi .pi .pi .pi}}",
+      "output": "3.141590|3.14|   3.142|3.142   |0003.142|+3.1|3.141590e+00|3.141590E+00|3.14e+00|3.14159|3.14159|3.14|3.14159|3| 3.141590|  3.14%|     3.142|"
+    },
+    {
+      "template": "{{printf \"%f|%e|%g|%v|%.2f|%.3g|%G|\" .big .big .big .big .big .big .big}}",
+      "output": "1234567.500000|1.234568e+06|1.2345675e+06|1.2345675e+06|1234567.50|1.23e+06|1.2345675E+06|"
+    },
+    {
+      "template": "{{printf \"%f|%e|%g|%v|%.2f|%.3g|%.10f|\" .small .small .small .small .small .small .small}}",
+      "output": "0.000012|1.234000e-05|1.234e-05|1.234e-05|0.00|1.23e-05|0.0000123400|"
+    },
+    {
+      "template": "{{printf \"%f|%e|%g|%v|%.2f|%.0f|%.1f|\" .half .half .half .half .half .half .half}}",
+      "output": "0.500000|5.000000e-01|0.5|0.5|0.50|0|0.5|"
+    },
+    {
+      "template": "{{printf \"%.1f|%.1f|%.1f|%.0f|%.0f|%.2f|%.2f|%.3f\" 0.25 0.35 -0.25 1.5 2.5 1.005 2.675 1e-7}}",
+      "output": "0.2|0.3|-0.2|2|2|1.00|2.67|0.000"
+    },
+    {
+      "template": "{{printf \"%g|%g|%g|%g|%g|%g|%e|%.3e|%g\" 100000.5 1000000.5 0.0001 0.00001 1.5e21 1.5e-7 0.0 123456.789 1e-320}}",
+      "output": "100000.5|1.0000005e+06|0.0001|1e-05|1.5e+21|1.5e-07|0.000000e+00|1.235e+05|1e-320"
+    },
+    {
+      "template": "{{printf \"%t|%5t|%-6t|%v|%q|%d|%s\" true false true false true true false}}",
+      "output": "true|false|true  |false|%!q(bool=true)|%!d(bool=true)|%!s(bool=false)"
+    },
+    {
+      "template": "{{printf \"%v|%+v|%#v|%s|%d|%q\" .list .list .list .list .list .list}}",
+      "output": "[a b c]|[a b c]|[]interface {}{\"a\", \"b\", \"c\"}|[a b c]|[%!d(string=a) %!d(string=b) %!d(string=c)]|[\"a\" \"b\" \"c\"]"
+    },
+    {
+      "template": "{{printf \"%v|%d|%s|%x|%5d|%q\" .nums .nums .nums .nums .nums .nums}}",
+      "output": "[1 2 3 4 5]|[1 2 3 4 5]|[%!s(int=1) %!s(int=2) %!s(int=3) %!s(int=4) %!s(int=5)]|[1 2 3 4 5]|[    1     2     3     4     5]|['\\x01' '\\x02' '\\x03' '\\x04' '\\x05']"
+    },
+    {
+      "template": "{{printf \"%v|%+v|%s|%d\" .map .map .map .map}}",
+      "output": "map[a:1 b:2 c:3]|map[a:1 b:2 c:3]|map[a:%!s(int=1) b:%!s(int=2) c:%!s(int=3)]|map[%!d(string=a):1 %!d(string=b):2 %!d(string=c):3]"
+    },
+    {
+      "template": "{{printf \"%v|%s|%d\" .mixed .mixed .mixed}}",
+      "output": "[1 two <nil> true 2.5]|[%!s(int=1) two <nil> %!s(bool=true) %!s(float64=2.5)]|[1 %!d(string=two) <nil> %!d(bool=true) %!d(float64=2.5)]"
+    },
+    {
+      "template": "{{printf \"%v|%s|%d|%q|%t|%x\" nil nil nil nil nil nil}}",
+      "output": "<nil>|%!s(<nil>)|%!d(<nil>)|%!q(<nil>)|%!t(<nil>)|%!x(<nil>)"
+    },
+    {
+      "template": "{{printf \"%v|%s|%v\" .nothing .missing .users}}",
+      "output": "<nil>|%!s(<nil>)|[map[admin:true name:Ada] map[admin:false name:Bob]]"
+    },
+    {
+      "template": "{{printf \"%T|%T|%T|%T|%T|%T|%T|%T|%T\" 1 1.5 \"s\" true nil .list .map .n .pi}}",
+      "output": "int|float64|string|bool|<nil>|[]interface {}|map[string]interface {}|int|float64"
+    },
+    {
+      "template": "{{printf \"%d|%s|%d|%z|%!|%d\" \"hi\" 1 1.5 1 2}}",
+      "output": "%!d(string=hi)|%!s(int=1)|%!d(float64=1.5)|%!z(int=1)|%!!(int=2)|%!d(MISSING)"
+    },
+    {
+      "template": "{{printf \"%d %d\" 1}}",
+      "output": "1 %!d(MISSING)"
+    },
+    {
+      "template": "{{printf \"%d\" 1 2 \"x\"}}",
+      "output": "1%!(EXTRA int=2, string=x)"
+    },
+    {
+      "template": "{{printf \"no verbs\" 1}}",
+      "output": "no verbs%!(EXTRA int=1)"
+    },
+    {
+      "template": "{{printf \"%\"}}",
+      "output": "%!(NOVERB)"
+    },
+    {
+      "template": "{{printf \"100%%\"}}",
+      "output": "100%"
+    },
+    {
+      "template": "{{printf \"%s\"}}",
+      "output": "%!s(MISSING)"
+    },
+    {
+      "template": "{{printf}}",
+      "execError": "template: test:1:2: executing \"test\" at <printf>: wrong number of args for printf: want at least 1 got 0"
+    },
+    {
+      "template": "{{printf 1}}",
+      "execError": "template: test:1:9: executing \"test\" at <1>: expected string; found 1"
+    },
+    {
+      "template": "{{printf .title}}",
+      "output": "Hello"
+    },
+    {
+      "template": "{{printf \"%*d|%-*d|%.*f|%[2]d %[1]d|%[1]d %[1]d|%[5]d|%[1]s %d\" 5 42 5 42 2 .pi 1 2 3.14159 2 8}}",
+      "output": "   42|42   |3.14|42 5|5 5|2|%!s(int=5) 42"
+    },
+    {
+      "template": "{{printf \"%*d|%[2]d %[1]d|%[1]d %[1]d|\" 5 42 1 2 7}}",
+      "output": "   42|42 5|5 5|"
+    },
+    {
+      "template": "{{printf \"%[3]*.[2]*[1]f|%[2]d %d|%[9]d|%[0]d|%[x]d|\" 3.14159 2 8}}",
+      "output": "    3.14|2 8|%!d(BADINDEX)|%!d(BADINDEX)|%!d(BADINDEX)|"
+    },
+    {
+      "template": "{{printf \"%c|%c|%U|%#U|%q|%x|%X|%o|%b|%08b|%#b|%c\" 0x65e5 0x1F600 0x65e5 0x65e5 0x65e5 255 255 8 5 5 5 -1}}",
+      "output": "日|😀|U+65E5|U+65E5 '日'|'日'|ff|FF|10|101|00000101|0b101|�"
+    },
+    {
+      "template": "{{printf \"%5v|%-5v|%05v|%v|%v|%6.2v|%+v|%v\" 42 42 42 -1 0 3.14159 7 \"s\"}}",
+      "output": "   42|42   |00042|-1|0|   3.1|7|s"
+    },
+    {
+      "template": "{{printf \"%s %s\" .title .user.name | printf \"%q\"}}",
+      "output": "\"Hello Ada\""
+    },
+    {
+      "template": "{{printf \"%v %v\" .yes .n}}",
+      "output": "true 3"
+    },
+    {
+      "template": "{{printf \"%3d|%-3d|%03d\" 12345 12345 12345}}",
+      "output": "12345|12345|12345"
+    },
+    {
+      "template": "{{printf \"%x|%X|%x|% X|%#X\" \"\\u00e9\\x00\" \"hi\" \"\" \"hi\" \"hi\"}}",
+      "output": "c3a900|6869||68 69|0X6869"
+    },
+    {
+      "template": "{{printf \"%q|%q|%q|%+q|%#q|%#q\" \"a\\tb\" \"\\u00e9\\u2028\" \"\\\"\" \"\\u00e9\" \"a`b\" \"x\\ny\"}}",
+      "output": "\"a\\tb\"|\"é\\u2028\"|\"\\\"\"|\"\\u00e9\"|\"a`b\"|\"x\\ny\""
+    },
+    {
+      "template": "{{printf \"%v|%s\" (list 1 (list 2 3) \"x\") (list \"a\" (list \"b\"))}}",
+      "output": "[1 [2 3] x]|[a [b]]"
+    },
+    {
+      "template": "{{printf \"%v\" .user}}",
+      "output": "map[address:map[city:London] age:36 name:Ada tags:[x y]]"
+    },
+    {
+      "template": "{{printf \"%6.2f|%-8s|%8s|\" 3.14159 \"ab\" \"cd\"}}",
+      "output": "  3.14|ab      |      cd|"
+    },
+    {
+      "template": "{{printf \"%.\" 5}}",
+      "output": "%!.(int=5)"
+    },
+    {
+      "template": "{{printf \"%5.\" 5}}",
+      "output": "%!.(int=    5)"
+    },
+    {
+      "template": "{{printf \"%[]\" 5}}",
+      "output": "%!](BADINDEX)"
+    },
+    {
+      "template": "{{printf \"%.*d|%.*d|\" -1 5 \"x\" 5}}",
+      "output": "%!(BADPREC)5|%!(BADPREC)5|"
+    },
+    {
+      "template": "{{printf \"%-*d|%0*d|\" -3 1 -3 1}}",
+      "output": "1  |1  |"
+    },
+    {
+      "template": "{{printf \"%99999999999d|\" 5}}",
+      "output": "%!(NOVERB)%!(EXTRA int=5)"
+    },
+    {
+      "template": "{{printf \"%.99999999f|\" 5.5}}",
+      "output": "%!(NOVERB)%!(EXTRA float64=5.5)"
+    },
+    {
+      "template": "{{printf \"%[99999999999]d|\" 5}}",
+      "output": "%!d(BADINDEX)|"
+    },
+    {
+      "template": "{{printf \"%+v|%+v|%+v|%+v|%#v\" 1.5 (list 1.5) (list .pi .n) 7 1.5}}",
+      "output": "1.5|[1.5]|[3.14159 3]|7|1.5"
+    },
+    {
+      "template": "{{printf \"%+z|%#z|%+z\" 1 (list \"a\") 1.5}}",
+      "output": "%!z(int=+1)|[%!z(string=a)]|%!z(float64=+1.5)"
+    },
+    {
+      "template": "{{printf \"%.1200f|%.1200e|%.1200g\" 1e-320 1e-320 1e-320}}",
+      "output": "0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009999888671826830054133752367652800576668810404913933231973854213813672267149025137753668687959512485767082469435821326873955531817604221479111201871258225213276326434971902827643599339477263397778659665193793654309834532129281161268155283999204461560808953010434241919400457020315068567565301579569187340188105680700687048622572297011807295865142440458678820197825330390728703465639787631241688381084672868858070030425350029497774728423376227873672231502648785563207544427133780751498964842238650982976359736953654567288487694940230564769292298397759684630055091384876749698303915591084358566671856101564376699700392294336955627042165899589336900634182050515934614876820804363177575320916352342137470725187361510200023673178293392993509769439697265625000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|9.999888671826830054133752367652800576668810404913933231973854213813672267149025137753668687959512485767082469435821326873955531817604221479111201871258225213276326434971902827643599339477263397778659665193793654309834532129281161268155283999204461560808953010434241919400457020315068567565301579569187340188105680700687048622572297011807295865142440458678820197825330390728703465639787631241688381084672868858070030425350029497774728423376227873672231502648785563207544427133780751498964842238650982976359736953654567288487694940230564769292298397759684630055091384876749698303915591084358566671856101564376699700392294336955627042165899589336900634182050515934614876820804363177575320916352342137470725187361510200023673178293392993509769439697265625000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e-321|9.999888671826830054133752367652800576668810404913933231973854213813672267149025137753668687959512485767082469435821326873955531817604221479111201871258225213276326434971902827643599339477263397778659665193793654309834532129281161268155283999204461560808953010434241919400457020315068567565301579569187340188105680700687048622572297011807295865142440458678820197825330390728703465639787631241688381084672868858070030425350029497774728423376227873672231502648785563207544427133780751498964842238650982976359736953654567288487694940230564769292298397759684630055091384876749698303915591084358566671856101564376699700392294336955627042165899589336900634182050515934614876820804363177575320916352342137470725187361510200023673178293392993509769439697265625e-321"
+    },
+    {
+      "template": "{{printf \"%.1200f|%.1200e\" 0.1 1.7e308}}",
+      "output": "0.100000000000000005551115123125782702118158340454101562500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000|1.699999999999999938830795788659981743333460743040758745027731191935377291781605658643300917875847079885722624679831889191699161055933571742683699620624736352964746365156604649356630406849578443035243678150285532727122989863863108286445132123539211232533116754998568756505124374154292179946233247948553395896320000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e+308"
+    },
+    {
+      "template": "{{printf \"%e|%g|%f\" 0.0 1.0 2.0}}",
+      "output": "0.000000e+00|1|2.000000"
+    },
+    {
+      "template": "{{printf \"%d|%+d|%x\" 0 0 0}}",
+      "output": "0|+0|0"
+    },
+    {
+      "template": "{{printf \"%08.3f|%+08.3f|%-8.3f|% 8.3f\" -3.14159 3.14159 -3.14159 3.14159}}",
+      "output": "-003.142|+003.142|-3.142  |   3.142"
+    },
+    {
+      "template": "{{printf \"%d%%|%5%|%-5%|\" 50}}",
+      "output": "50%|%|%|"
+    },
+    {
+      "template": "{{printf \"%2$d\" 1 2}}",
+      "output": "%!$(int= 1)d%!(EXTRA int=2)"
+    },
+    {
+      "template": "{{printf \"%.f|%5.f|%.d|%.s|\" 2.5 3.5 0 \"abc\"}}",
+      "output": "2|    4|||"
+    },
+    {
+      "template": "{{eq 1 1}} {{eq 1 2}} {{eq \"a\" \"a\"}} {{eq .n 3}} {{eq .title \"Hello\"}} {{eq 1 2 3 1}} {{eq 1 2 3}} {{ne 1 2}} {{ne 1 1}}",
+      "output": "true false true true true true false true false"
+    },
+    {
+      "template": "{{lt 1 2}} {{lt 2 1}} {{le 2 2}} {{le 3 2}} {{gt 2 1}} {{gt 1 2}} {{ge 1 2}} {{ge 2 2}} {{lt \"a\" \"b\"}} {{gt \"a\" \"b\"}} {{lt 1.5 2.5}} {{ge .pi 3.0}} {{lt .neg .zero}}",
+      "output": "true false true false true false false true true false true true true"
+    },
+    {
+      "template": "{{eq true true}} {{eq true false}} {{eq .yes true}} {{ne .yes .no}}",
+      "output": "true false true true"
+    },
+    {
+      "template": "{{eq .nothing nil}} {{eq .missing nil}} {{eq nil nil}} {{eq .nothing .nothing}} {{eq .title nil}} {{eq 1 nil}} {{eq nil 1}} {{ne .nothing nil}} {{ne .title nil}}",
+      "output": "true true true true false false false false true"
+    },
+    {
+      "template": "{{eq 1 \"a\"}}",
+      "execError": "template: test:1:2: executing \"test\" at <eq 1 \"a\">: error calling eq: incompatible types for comparison: int and string"
+    },
+    {
+      "template": "{{eq \"a\" 1}}",
+      "execError": "template: test:1:2: executing \"test\" at <eq \"a\" 1>: error calling eq: incompatible types for comparison: string and int"
+    },
+    {
+      "template": "{{eq true 1}}",
+      "execError": "template: test:1:2: executing \"test\" at <eq true 1>: error calling eq: incompatible types for comparison: bool and int"
+    },
+    {
+      "template": "{{lt 1 \"a\"}}",
+      "execError": "template: test:1:2: executing \"test\" at <lt 1 \"a\">: error calling lt: incompatible types for comparison: int and string"
+    },
+    {
+      "template": "{{lt true false}}",
+      "execError": "template: test:1:2: executing \"test\" at <lt true false>: error calling lt: invalid type for comparison"
+    },
+    {
+      "template": "{{eq .list .list}}",
+      "execError": "template: test:1:2: executing \"test\" at <eq .list .list>: error calling eq: non-comparable type [a b c]: []interface {}"
+    },
+    {
+      "template": "{{eq .map .map}}",
+      "execError": "template: test:1:2: executing \"test\" at <eq .map .map>: error calling eq: non-comparable type map[a:%!s(int=1) b:%!s(int=2) c:%!s(int=3)]: map[string]interface {}"
+    },
+    {
+      "template": "{{eq .list nil}} {{eq .map nil}} {{eq nil .list}}",
+      "output": "false false false"
+    },
+    {
+      "template": "{{eq}}",
+      "execError": "template: test:1:2: executing \"test\" at <eq>: wrong number of args for eq: want at least 1 got 0"
+    },
+    {
+      "template": "{{eq 1}}",
+      "execError": "template: test:1:2: executing \"test\" at <eq 1>: error calling eq: missing argument for comparison"
+    },
+    {
+      "template": "{{ne 1}}",
+      "execError": "template: test:1:2: executing \"test\" at <ne>: wrong number of args for ne: want 2 got 1"
+    },
+    {
+      "template": "{{ne 1 2 3}}",
+      "execError": "template: test:1:2: executing \"test\" at <ne>: wrong number of args for ne: want 2 got 3"
+    },
+    {
+      "template": "{{lt .nothing 1}}",
+      "execError": "template: test:1:2: executing \"test\" at <lt .nothing 1>: error calling lt: invalid type for comparison"
+    },
+    {
+      "template": "{{lt 1 .nothing}}",
+      "execError": "template: test:1:2: executing \"test\" at <lt 1 .nothing>: error calling lt: invalid type for comparison"
+    },
+    {
+      "template": "{{lt 1}}",
+      "execError": "template: test:1:2: executing \"test\" at <lt>: wrong number of args for lt: want 2 got 1"
+    },
+    {
+      "template": "{{lt .list .list}}",
+      "execError": "template: test:1:2: executing \"test\" at <lt .list .list>: error calling lt: invalid type for comparison"
+    },
+    {
+      "template": "{{gt \"a\" 1}}",
+      "execError": "template: test:1:2: executing \"test\" at <gt \"a\" 1>: error calling gt: incompatible types for comparison: string and int"
+    },
+    {
+      "template": "{{le true true}}",
+      "execError": "template: test:1:2: executing \"test\" at <le true true>: error calling le: invalid type for comparison"
+    },
+    {
+      "template": "{{ge .nothing .nothing}}",
+      "execError": "template: test:1:2: executing \"test\" at <ge .nothing .nothing>: error calling ge: invalid type for comparison"
+    },
+    {
+      "template": "{{1 | eq 1}} {{2 | lt 1}} {{.n | eq 3}} {{\"b\" | gt \"a\"}}",
+      "output": "true true true false"
+    },
+    {
+      "template": "{{eq .user.name \"Ada\" \"Bob\"}} {{eq .user.name \"Bob\" \"Ada\"}} {{eq .user.name \"x\" \"y\"}}",
+      "output": "true true false"
+    },
+    {
+      "template": "{{eq 1 2 \"a\"}}",
+      "execError": "template: test:1:2: executing \"test\" at <eq 1 2 \"a\">: error calling eq: incompatible types for comparison: int and string"
+    },
+    {
+      "template": "{{eq 1 1 \"a\"}}",
+      "output": "true"
+    },
+    {
+      "template": "{{eq \"\" .empty}} {{eq 'a' 97}} {{lt 'a' 'b'}} {{eq .pi 3.14159}} {{eq -0.25 -0.25}}",
+      "output": "true true true true true"
+    },
+    {
+      "template": "{{eq .list 1}}",
+      "execError": "template: test:1:2: executing \"test\" at <eq .list 1>: error calling eq: incompatible types for comparison: []interface {} and int"
+    },
+    {
+      "template": "{{eq 1 .list}}",
+      "execError": "template: test:1:2: executing \"test\" at <eq 1 .list>: error calling eq: incompatible types for comparison: int and []interface {}"
+    },
+    {
+      "template": "{{eq .user .user}}",
+      "execError": "template: test:1:2: executing \"test\" at <eq .user .user>: error calling eq: non-comparable type map[address:map[city:London] age:%!s(int=36) name:Ada tags:[x y]]: map[string]interface {}"
+    },
+    {
+      "template": "{{ne .list .list}}",
+      "execError": "template: test:1:2: executing \"test\" at <ne .list .list>: error calling ne: non-comparable type [a b c]: []interface {}"
+    },
+    {
+      "template": "{{lt \"abc\" \"abd\"}} {{lt \"Z\" \"a\"}} {{le \"a\" \"a\"}} {{gt \"b\" \"abc\"}}",
+      "output": "true true true true"
+    },
+    {
+      "template": "{{html .html}}",
+      "output": "&lt;a href=&#34;x&#34;&gt;T&amp;J&#39;s&lt;/a&gt;"
+    },
+    {
+      "template": "{{.html | html}}",
+      "output": "&lt;a href=&#34;x&#34;&gt;T&amp;J&#39;s&lt;/a&gt;"
+    },
+    {
+      "template": "{{html \"a\" 1 \"<\"}}",
+      "output": "a1&lt;"
+    },
+    {
+      "template": "{{html}}",
+      "output": ""
+    },
+    {
+      "template": "{{html .n}}",
+      "output": "3"
+    },
+    {
+      "template": "{{html nil}}",
+      "output": "&lt;no value&gt;"
+    },
+    {
+      "template": "{{html .list}}",
+      "output": "[a b c]"
+    },
+    {
+      "template": "{{html \"a\\x00b\"}}",
+      "output": "a�b"
+    },
+    {
+      "template": "{{html 1 2}}",
+      "output": "1 2"
+    },
+    {
+      "template": "{{html \"<\" \">\"}}",
+      "output": "&lt;&gt;"
+    },
+    {
+      "template": "{{html .nothing}}",
+      "output": "&lt;no value&gt;"
+    },
+    {
+      "template": "{{html .missing}}",
+      "output": "&lt;no value&gt;"
+    },
+    {
+      "template": "{{html \"plain\"}}",
+      "output": "plain"
+    },
+    {
+      "template": "{{js .js}}",
+      "output": "it\\'s \\\"q\\\" \\u003Cb\\u003E\\u0026\\u003D\\u000A\\u0009\\\\ é \\u2028"
+    },
+    {
+      "template": "{{js \"\\u2028 </script> \\x01\\x1f \\u00e9 \\U0001F600 \\U000E0001 =&'\"}}",
+      "output": "\\u2028 \\u003C/script\\u003E \\u0001\\u001F é 😀 \\uE0001 \\u003D\\u0026\\'"
+    },
+    {
+      "template": "{{js 1 2}}",
+      "output": "1 2"
+    },
+    {
+      "template": "{{js \"a\" \"<\"}}",
+      "output": "a\\u003C"
+    },
+    {
+      "template": "{{js}}",
+      "output": ""
+    },
+    {
+      "template": "{{js .list}}",
+      "output": "[a b c]"
+    },
+    {
+      "template": "{{js \"\\x7f\\u0080\\u00a0\\ufeff\"}}",
+      "output": "\\u0080\\u00A0\\uFEFF"
+    },
+    {
+      "template": "{{urlquery .url}}",
+      "output": "a+b%26c%3Dd%2F%C3%A9%3F~%21%2A%27%28%29"
+    },
+    {
+      "template": "{{urlquery \"a\" \"b\"}}",
+      "output": "ab"
+    },
+    {
+      "template": "{{urlquery 1 2}}",
+      "output": "1+2"
+    },
+    {
+      "template": "{{urlquery}}",
+      "output": ""
+    },
+    {
+      "template": "{{urlquery \"\\U0001F600 -_.~ +%\"}}",
+      "output": "%F0%9F%98%80+-_.~+%2B%25"
+    },
+    {
+      "template": "{{.url | urlquery | printf \"?q=%s\"}}",
+      "output": "?q=a+b%26c%3Dd%2F%C3%A9%3F~%21%2A%27%28%29"
+    },
+    {
+      "template": "{{.missing}}",
+      "options": [
+        "missingkey=default"
+      ],
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.user.zip}}",
+      "options": [
+        "missingkey=default"
+      ],
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.user.zip.code}}",
+      "options": [
+        "missingkey=default"
+      ],
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.title}}",
+      "options": [
+        "missingkey=default"
+      ],
+      "output": "Hello"
+    },
+    {
+      "template": "{{.nothing}}",
+      "options": [
+        "missingkey=default"
+      ],
+      "output": "<no value>"
+    },
+    {
+      "template": "{{index .map \"zz\"}}",
+      "options": [
+        "missingkey=default"
+      ],
+      "output": "<no value>"
+    },
+    {
+      "template": "{{with .missing}}a{{else}}b{{end}}",
+      "options": [
+        "missingkey=default"
+      ],
+      "output": "b"
+    },
+    {
+      "template": "{{if .user.zip}}a{{else}}b{{end}}",
+      "options": [
+        "missingkey=default"
+      ],
+      "output": "b"
+    },
+    {
+      "template": "{{range .missing}}{{end}}ok",
+      "options": [
+        "missingkey=default"
+      ],
+      "output": "ok"
+    },
+    {
+      "template": "{{$.missing}}",
+      "options": [
+        "missingkey=default"
+      ],
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.nothing.x}}",
+      "options": [
+        "missingkey=default"
+      ],
+      "execError": "template: test:1:10: executing \"test\" at <.nothing.x>: nil pointer evaluating interface {}.x"
+    },
+    {
+      "template": "{{print .missing}}",
+      "options": [
+        "missingkey=default"
+      ],
+      "output": "<nil>"
+    },
+    {
+      "template": "{{.x}}",
+      "data": null,
+      "options": [
+        "missingkey=default"
+      ],
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.}}",
+      "data": null,
+      "options": [
+        "missingkey=default"
+      ],
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.x.y}}",
+      "data": {},
+      "options": [
+        "missingkey=default"
+      ],
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.missing}}",
+      "options": [
+        "missingkey=invalid"
+      ],
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.user.zip}}",
+      "options": [
+        "missingkey=invalid"
+      ],
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.user.zip.code}}",
+      "options": [
+        "missingkey=invalid"
+      ],
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.title}}",
+      "options": [
+        "missingkey=invalid"
+      ],
+      "output": "Hello"
+    },
+    {
+      "template": "{{.nothing}}",
+      "options": [
+        "missingkey=invalid"
+      ],
+      "output": "<no value>"
+    },
+    {
+      "template": "{{index .map \"zz\"}}",
+      "options": [
+        "missingkey=invalid"
+      ],
+      "output": "<no value>"
+    },
+    {
+      "template": "{{with .missing}}a{{else}}b{{end}}",
+      "options": [
+        "missingkey=invalid"
+      ],
+      "output": "b"
+    },
+    {
+      "template": "{{if .user.zip}}a{{else}}b{{end}}",
+      "options": [
+        "missingkey=invalid"
+      ],
+      "output": "b"
+    },
+    {
+      "template": "{{range .missing}}{{end}}ok",
+      "options": [
+        "missingkey=invalid"
+      ],
+      "output": "ok"
+    },
+    {
+      "template": "{{$.missing}}",
+      "options": [
+        "missingkey=invalid"
+      ],
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.nothing.x}}",
+      "options": [
+        "missingkey=invalid"
+      ],
+      "execError": "template: test:1:10: executing \"test\" at <.nothing.x>: nil pointer evaluating interface {}.x"
+    },
+    {
+      "template": "{{print .missing}}",
+      "options": [
+        "missingkey=invalid"
+      ],
+      "output": "<nil>"
+    },
+    {
+      "template": "{{.x}}",
+      "data": null,
+      "options": [
+        "missingkey=invalid"
+      ],
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.}}",
+      "data": null,
+      "options": [
+        "missingkey=invalid"
+      ],
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.x.y}}",
+      "data": {},
+      "options": [
+        "missingkey=invalid"
+      ],
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.missing}}",
+      "options": [
+        "missingkey=zero"
+      ],
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.user.zip}}",
+      "options": [
+        "missingkey=zero"
+      ],
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.user.zip.code}}",
+      "options": [
+        "missingkey=zero"
+      ],
+      "execError": "template: test:1:7: executing \"test\" at <.user.zip.code>: nil pointer evaluating interface {}.code"
+    },
+    {
+      "template": "{{.title}}",
+      "options": [
+        "missingkey=zero"
+      ],
+      "output": "Hello"
+    },
+    {
+      "template": "{{.nothing}}",
+      "options": [
+        "missingkey=zero"
+      ],
+      "output": "<no value>"
+    },
+    {
+      "template": "{{index .map \"zz\"}}",
+      "options": [
+        "missingkey=zero"
+      ],
+      "output": "<no value>"
+    },
+    {
+      "template": "{{with .missing}}a{{else}}b{{end}}",
+      "options": [
+        "missingkey=zero"
+      ],
+      "output": "b"
+    },
+    {
+      "template": "{{if .user.zip}}a{{else}}b{{end}}",
+      "options": [
+        "missingkey=zero"
+      ],
+      "output": "b"
+    },
+    {
+      "template": "{{range .missing}}{{end}}ok",
+      "options": [
+        "missingkey=zero"
+      ],
+      "output": "ok"
+    },
+    {
+      "template": "{{$.missing}}",
+      "options": [
+        "missingkey=zero"
+      ],
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.nothing.x}}",
+      "options": [
+        "missingkey=zero"
+      ],
+      "execError": "template: test:1:10: executing \"test\" at <.nothing.x>: nil pointer evaluating interface {}.x"
+    },
+    {
+      "template": "{{print .missing}}",
+      "options": [
+        "missingkey=zero"
+      ],
+      "output": "<nil>"
+    },
+    {
+      "template": "{{.x}}",
+      "data": null,
+      "options": [
+        "missingkey=zero"
+      ],
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.}}",
+      "data": null,
+      "options": [
+        "missingkey=zero"
+      ],
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.x.y}}",
+      "data": {},
+      "options": [
+        "missingkey=zero"
+      ],
+      "execError": "template: test:1:4: executing \"test\" at <.x.y>: nil pointer evaluating interface {}.y"
+    },
+    {
+      "template": "{{.missing}}",
+      "options": [
+        "missingkey=error"
+      ],
+      "execError": "template: test:1:2: executing \"test\" at <.missing>: map has no entry for key \"missing\""
+    },
+    {
+      "template": "{{.user.zip}}",
+      "options": [
+        "missingkey=error"
+      ],
+      "execError": "template: test:1:7: executing \"test\" at <.user.zip>: map has no entry for key \"zip\""
+    },
+    {
+      "template": "{{.user.zip.code}}",
+      "options": [
+        "missingkey=error"
+      ],
+      "execError": "template: test:1:7: executing \"test\" at <.user.zip.code>: map has no entry for key \"zip\""
+    },
+    {
+      "template": "{{.title}}",
+      "options": [
+        "missingkey=error"
+      ],
+      "output": "Hello"
+    },
+    {
+      "template": "{{.nothing}}",
+      "options": [
+        "missingkey=error"
+      ],
+      "output": "<no value>"
+    },
+    {
+      "template": "{{index .map \"zz\"}}",
+      "options": [
+        "missingkey=error"
+      ],
+      "output": "<no value>"
+    },
+    {
+      "template": "{{with .missing}}a{{else}}b{{end}}",
+      "options": [
+        "missingkey=error"
+      ],
+      "execError": "template: test:1:7: executing \"test\" at <.missing>: map has no entry for key \"missing\""
+    },
+    {
+      "template": "{{if .user.zip}}a{{else}}b{{end}}",
+      "options": [
+        "missingkey=error"
+      ],
+      "execError": "template: test:1:10: executing \"test\" at <.user.zip>: map has no entry for key \"zip\""
+    },
+    {
+      "template": "{{range .missing}}{{end}}ok",
+      "options": [
+        "missingkey=error"
+      ],
+      "execError": "template: test:1:8: executing \"test\" at <.missing>: map has no entry for key \"missing\""
+    },
+    {
+      "template": "{{$.missing}}",
+      "options": [
+        "missingkey=error"
+      ],
+      "execError": "template: test:1:3: executing \"test\" at <$.missing>: map has no entry for key \"missing\""
+    },
+    {
+      "template": "{{.nothing.x}}",
+      "options": [
+        "missingkey=error"
+      ],
+      "execError": "template: test:1:10: executing \"test\" at <.nothing.x>: nil pointer evaluating interface {}.x"
+    },
+    {
+      "template": "{{print .missing}}",
+      "options": [
+        "missingkey=error"
+      ],
+      "execError": "template: test:1:8: executing \"test\" at <.missing>: map has no entry for key \"missing\""
+    },
+    {
+      "template": "{{.x}}",
+      "data": null,
+      "options": [
+        "missingkey=error"
+      ],
+      "execError": "template: test:1:2: executing \"test\" at <.x>: nil data; no entry for key \"x\""
+    },
+    {
+      "template": "{{.}}",
+      "data": null,
+      "options": [
+        "missingkey=error"
+      ],
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.x.y}}",
+      "data": {},
+      "options": [
+        "missingkey=error"
+      ],
+      "execError": "template: test:1:4: executing \"test\" at <.x.y>: map has no entry for key \"x\""
+    },
+    {
+      "template": "{{.}}",
+      "data": "str",
+      "output": "str"
+    },
+    {
+      "template": "{{.x}}",
+      "data": "str",
+      "execError": "template: test:1:2: executing \"test\" at <.x>: can't evaluate field x in type string"
+    },
+    {
+      "template": "{{if .}}T{{else}}F{{end}}",
+      "data": "str",
+      "output": "T"
+    },
+    {
+      "template": "{{len .}}",
+      "data": "str",
+      "output": "3"
+    },
+    {
+      "template": "{{range .}}[{{.}}]{{else}}E{{end}}",
+      "data": "str",
+      "execError": "template: test:1:8: executing \"test\" at <.>: range can't iterate over str"
+    },
+    {
+      "template": "{{$}}|{{printf \"%v %T\" . .}}",
+      "data": "str",
+      "output": "str|str string"
+    },
+    {
+      "template": "{{.}}",
+      "data": 42,
+      "output": "42"
+    },
+    {
+      "template": "{{.x}}",
+      "data": 42,
+      "execError": "template: test:1:2: executing \"test\" at <.x>: can't evaluate field x in type int"
+    },
+    {
+      "template": "{{if .}}T{{else}}F{{end}}",
+      "data": 42,
+      "output": "T"
+    },
+    {
+      "template": "{{len .}}",
+      "data": 42,
+      "execError": "template: test:1:2: executing \"test\" at <len .>: error calling len: len of type int"
+    },
+    {
+      "template": "{{range .}}[{{.}}]{{else}}E{{end}}",
+      "data": 42,
+      "output": "[0][1][2][3][4][5][6][7][8][9][10][11][12][13][14][15][16][17][18][19][20][21][22][23][24][25][26][27][28][29][30][31][32][33][34][35][36][37][38][39][40][41]"
+    },
+    {
+      "template": "{{$}}|{{printf \"%v %T\" . .}}",
+      "data": 42,
+      "output": "42|42 int"
+    },
+    {
+      "template": "{{.}}",
+      "data": 1.5,
+      "output": "1.5"
+    },
+    {
+      "template": "{{.x}}",
+      "data": 1.5,
+      "execError": "template: test:1:2: executing \"test\" at <.x>: can't evaluate field x in type float64"
+    },
+    {
+      "template": "{{if .}}T{{else}}F{{end}}",
+      "data": 1.5,
+      "output": "T"
+    },
+    {
+      "template": "{{len .}}",
+      "data": 1.5,
+      "execError": "template: test:1:2: executing \"test\" at <len .>: error calling len: len of type float64"
+    },
+    {
+      "template": "{{range .}}[{{.}}]{{else}}E{{end}}",
+      "data": 1.5,
+      "execError": "template: test:1:8: executing \"test\" at <.>: range can't iterate over 1.5"
+    },
+    {
+      "template": "{{$}}|{{printf \"%v %T\" . .}}",
+      "data": 1.5,
+      "output": "1.5|1.5 float64"
+    },
+    {
+      "template": "{{.}}",
+      "data": [
+        1,
+        2
+      ],
+      "output": "[1 2]"
+    },
+    {
+      "template": "{{.x}}",
+      "data": [
+        1,
+        2
+      ],
+      "execError": "template: test:1:2: executing \"test\" at <.x>: can't evaluate field x in type []interface {}"
+    },
+    {
+      "template": "{{if .}}T{{else}}F{{end}}",
+      "data": [
+        1,
+        2
+      ],
+      "output": "T"
+    },
+    {
+      "template": "{{len .}}",
+      "data": [
+        1,
+        2
+      ],
+      "output": "2"
+    },
+    {
+      "template": "{{range .}}[{{.}}]{{else}}E{{end}}",
+      "data": [
+        1,
+        2
+      ],
+      "output": "[1][2]"
+    },
+    {
+      "template": "{{$}}|{{printf \"%v %T\" . .}}",
+      "data": [
+        1,
+        2
+      ],
+      "output": "[1 2]|[1 2] []interface {}"
+    },
+    {
+      "template": "{{.}}",
+      "data": null,
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.x}}",
+      "data": null,
+      "output": "<no value>"
+    },
+    {
+      "template": "{{if .}}T{{else}}F{{end}}",
+      "data": null,
+      "output": "F"
+    },
+    {
+      "template": "{{len .}}",
+      "data": null,
+      "execError": "template: test:1:2: executing \"test\" at <len .>: error calling len: reflect: call of reflect.Value.Type on zero Value"
+    },
+    {
+      "template": "{{range .}}[{{.}}]{{else}}E{{end}}",
+      "data": null,
+      "output": "E"
+    },
+    {
+      "template": "{{$}}|{{printf \"%v %T\" . .}}",
+      "data": null,
+      "output": "<no value>|<nil> <nil>"
+    },
+    {
+      "template": "{{.}}",
+      "data": true,
+      "output": "true"
+    },
+    {
+      "template": "{{.x}}",
+      "data": true,
+      "execError": "template: test:1:2: executing \"test\" at <.x>: can't evaluate field x in type bool"
+    },
+    {
+      "template": "{{if .}}T{{else}}F{{end}}",
+      "data": true,
+      "output": "T"
+    },
+    {
+      "template": "{{len .}}",
+      "data": true,
+      "execError": "template: test:1:2: executing \"test\" at <len .>: error calling len: len of type bool"
+    },
+    {
+      "template": "{{range .}}[{{.}}]{{else}}E{{end}}",
+      "data": true,
+      "execError": "template: test:1:8: executing \"test\" at <.>: range can't iterate over true"
+    },
+    {
+      "template": "{{$}}|{{printf \"%v %T\" . .}}",
+      "data": true,
+      "output": "true|true bool"
+    },
+    {
+      "template": "{{.}}",
+      "data": {},
+      "output": "map[]"
+    },
+    {
+      "template": "{{.x}}",
+      "data": {},
+      "output": "<no value>"
+    },
+    {
+      "template": "{{if .}}T{{else}}F{{end}}",
+      "data": {},
+      "output": "F"
+    },
+    {
+      "template": "{{len .}}",
+      "data": {},
+      "output": "0"
+    },
+    {
+      "template": "{{range .}}[{{.}}]{{else}}E{{end}}",
+      "data": {},
+      "output": "E"
+    },
+    {
+      "template": "{{$}}|{{printf \"%v %T\" . .}}",
+      "data": {},
+      "output": "map[]|map[] map[string]interface {}"
+    },
+    {
+      "template": "{{.}}",
+      "data": [],
+      "output": "[]"
+    },
+    {
+      "template": "{{.x}}",
+      "data": [],
+      "execError": "template: test:1:2: executing \"test\" at <.x>: can't evaluate field x in type []interface {}"
+    },
+    {
+      "template": "{{if .}}T{{else}}F{{end}}",
+      "data": [],
+      "output": "F"
+    },
+    {
+      "template": "{{len .}}",
+      "data": [],
+      "output": "0"
+    },
+    {
+      "template": "{{range .}}[{{.}}]{{else}}E{{end}}",
+      "data": [],
+      "output": "E"
+    },
+    {
+      "template": "{{$}}|{{printf \"%v %T\" . .}}",
+      "data": [],
+      "output": "[]|[] []interface {}"
+    },
+    {
+      "template": "{{.}}",
+      "data": {
+        "a": {
+          "b": [
+            10,
+            {
+              "c": "deep"
+            }
+          ]
+        }
+      },
+      "output": "map[a:map[b:[10 map[c:deep]]]]"
+    },
+    {
+      "template": "{{.x}}",
+      "data": {
+        "a": {
+          "b": [
+            10,
+            {
+              "c": "deep"
+            }
+          ]
+        }
+      },
+      "output": "<no value>"
+    },
+    {
+      "template": "{{if .}}T{{else}}F{{end}}",
+      "data": {
+        "a": {
+          "b": [
+            10,
+            {
+              "c": "deep"
+            }
+          ]
+        }
+      },
+      "output": "T"
+    },
+    {
+      "template": "{{len .}}",
+      "data": {
+        "a": {
+          "b": [
+            10,
+            {
+              "c": "deep"
+            }
+          ]
+        }
+      },
+      "output": "1"
+    },
+    {
+      "template": "{{range .}}[{{.}}]{{else}}E{{end}}",
+      "data": {
+        "a": {
+          "b": [
+            10,
+            {
+              "c": "deep"
+            }
+          ]
+        }
+      },
+      "output": "[map[b:[10 map[c:deep]]]]"
+    },
+    {
+      "template": "{{$}}|{{printf \"%v %T\" . .}}",
+      "data": {
+        "a": {
+          "b": [
+            10,
+            {
+              "c": "deep"
+            }
+          ]
+        }
+      },
+      "output": "map[a:map[b:[10 map[c:deep]]]]|map[a:map[b:[10 map[c:deep]]]] map[string]interface {}"
+    },
+    {
+      "template": "{{(index .a.b 1).c}}|{{index .a.b 0}}|{{index .a \"b\" 1 \"c\"}}|{{with index .a.b 1}}{{.c}}{{end}}",
+      "data": {
+        "a": {
+          "b": [
+            10,
+            {
+              "c": "deep"
+            }
+          ]
+        }
+      },
+      "output": "deep|10|deep|deep"
+    },
+    {
+      "template": "{{",
+      "parseError": "template: test:1: unclosed action"
+    },
+    {
+      "template": "{{.title",
+      "parseError": "template: test:1: unclosed action"
+    },
+    {
+      "template": "{{end}}",
+      "parseError": "template: test:1: unexpected {{end}}"
+    },
+    {
+      "template": "{{else}}",
+      "parseError": "template: test:1: unexpected {{else}}"
+    },
+    {
+      "template": "{{if}}",
+      "parseError": "template: test:1: missing value for if"
+    },
+    {
+      "template": "{{if .x}}",
+      "parseError": "template: test:1: unexpected EOF"
+    },
+    {
+      "template": "{{if .x}}{{else}}",
+      "parseError": "template: test:1: unexpected EOF"
+    },
+    {
+      "template": "{{range}}",
+      "parseError": "template: test:1: missing value for range"
+    },
+    {
+      "template": "{{with}}",
+      "parseError": "template: test:1: missing value for with"
+    },
+    {
+      "template": "{{\"unterminated}}",
+      "parseError": "template: test:1: unterminated quoted string"
+    },
+    {
+      "template": "{{`raw}}",
+      "parseError": "template: test:1: unterminated raw quoted string"
+    },
+    {
+      "template": "{{.a .}}",
+      "execError": "template: test:1:2: executing \"test\" at <.a>: a is not a method but has arguments"
+    },
+    {
+      "template": "{{.a..b}}",
+      "parseError": "template: test:1: unexpected <.> in operand"
+    },
+    {
+      "template": "{{.a.}}",
+      "parseError": "template: test:1: unexpected <.> in operand"
+    },
+    {
+      "template": "{{$}}{{$x}}",
+      "parseError": "template: test:1: undefined variable \"$x\""
+    },
+    {
+      "template": "{{1 +}}",
+      "parseError": "template: test:1: illegal number syntax: \"+\""
+    },
+    {
+      "template": "{{(1}}",
+      "parseError": "template: test:1: unclosed left paren"
+    },
+    {
+      "template": "{{1)}}",
+      "parseError": "template: test:1: unexpected right paren"
+    },
+    {
+      "template": "{{'ab'}}",
+      "parseError": "template: test:1: malformed character constant: 'ab'"
+    },
+    {
+      "template": "{{'}}",
+      "parseError": "template: test:1: unterminated character constant"
+    },
+    {
+      "template": "{{1e}}",
+      "parseError": "template: test:1: illegal number syntax: \"1e\""
+    },
+    {
+      "template": "{{0x}}",
+      "parseError": "template: test:1: illegal number syntax: \"0x\""
+    },
+    {
+      "template": "{{.title | }}",
+      "output": "Hello"
+    },
+    {
+      "template": "{{| .title}}",
+      "parseError": "template: test:1: unexpected \"|\" in command"
+    },
+    {
+      "template": "{{.title || len}}",
+      "parseError": "template: test:1: unexpected \"|\" in command"
+    },
+    {
+      "template": "a\n{{if .x}}\n{{nope}}",
+      "parseError": "template: test:3: function \"nope\" not defined"
+    },
+    {
+      "template": "a\n\n{{range .list}}\nb",
+      "parseError": "template: test:4: unexpected EOF"
+    },
+    {
+      "template": "{{if .x}}a{{else}}b{{else}}c{{end}}",
+      "parseError": "template: test:1: expected end; found {{else}}"
+    },
+    {
+      "template": "{{if .x}}a{{else if}}b{{end}}",
+      "parseError": "template: test:1: missing value for if"
+    },
+    {
+      "template": "{{range .x}}{{else}}{{else}}{{end}}",
+      "parseError": "template: test:1: expected end; found {{else}}"
+    },
+    {
+      "template": "{{with .x}}{{else if .y}}{{end}}",
+      "parseError": "template: test:1: unexpected <if> in input"
+    },
+    {
+      "template": "{{if .x}}{{else with .y}}{{end}}",
+      "parseError": "template: test:1: unexpected <with> in input"
+    },
+    {
+      "template": "{{if .x}}{{end}}{{end}}",
+      "parseError": "template: test:1: unexpected {{end}}"
+    },
+    {
+      "template": "{{end}}x",
+      "parseError": "template: test:1: unexpected {{end}}"
+    },
+    {
+      "template": "{{$x, $y := 1}}",
+      "parseError": "template: test:1: too many declarations in command"
+    },
+    {
+      "template": "{{range $x, $y, $z := .list}}{{end}}",
+      "parseError": "template: test:1: too many declarations in range"
+    },
+    {
+      "template": "{{$x := }}",
+      "parseError": "template: test:1: missing value for command"
+    },
+    {
+      "template": "{{$x :=}}",
+      "parseError": "template: test:1: missing value for command"
+    },
+    {
+      "template": "{{$ := 1}}{{$}}",
+      "output": "1"
+    },
+    {
+      "template": "{{$x := 1 2}}",
+      "execError": "template: test:1:8: executing \"test\" at <1>: can't give argument to non-function 1"
+    },
+    {
+      "template": "{{$x.y := 1}}",
+      "parseError": "template: test:1: undefined variable \"$x\""
+    },
+    {
+      "template": "{{.x := 1}}",
+      "parseError": "template: test:1: unexpected \":=\" in operand"
+    },
+    {
+      "template": "{{x := 1}}",
+      "parseError": "template: test:1: function \"x\" not defined"
+    },
+    {
+      "template": "{{$x := 1}}{{$x := 2}}{{$x}}",
+      "output": "2"
+    },
+    {
+      "template": "{{$1 := 5}}{{$1}}",
+      "output": "5"
+    },
+    {
+      "template": "{{$x: 1}}",
+      "parseError": "template: test:1: undefined variable \"$x\""
+    },
+    {
+      "template": "{{$x = 1}}",
+      "execError": "template: test:1:7: executing \"test\" at <1>: undefined variable: $x"
+    },
+    {
+      "template": "{{template \"a\" \"b\" \"c\"}}",
+      "execError": "template: test:1:11: executing \"test\" at <{{template \"a\" \"b\" \"c\"}}>: template \"a\" not defined"
+    },
+    {
+      "template": "{{break 1}}",
+      "parseError": "template: test:1: unexpected \"1\" in {{break}}"
+    },
+    {
+      "template": "{{/* unclosed }}",
+      "parseError": "template: test:1: unclosed comment"
+    },
+    {
+      "template": "{{/* a */ }}",
+      "parseError": "template: test:1: comment ends before closing delimiter"
+    },
+    {
+      "template": "{{- /* a */ -}}",
+      "output": ""
+    },
+    {
+      "template": "{{ /* a */ }}",
+      "parseError": "template: test:1: unexpected \"/\" in command"
+    },
+    {
+      "template": "{{.a /* c */}}",
+      "parseError": "template: test:1: unexpected \"/\" in operand"
+    },
+    {
+      "template": "{{#}}",
+      "parseError": "template: test:1: unexpected \"#\" in command"
+    },
+    {
+      "template": "{{.a,b}}",
+      "parseError": "template: test:1: unexpected \",\" in operand"
+    },
+    {
+      "template": "{{.a b}}",
+      "parseError": "template: test:1: function \"b\" not defined"
+    },
+    {
+      "template": "{{a.b}}",
+      "parseError": "template: test:1: function \"a\" not defined"
+    },
+    {
+      "template": "{{.Ünï}}",
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.a-b}}",
+      "parseError": "template: test:1: bad character U+002D '-'"
+    },
+    {
+      "template": "{{.a -}}",
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.a - }}",
+      "parseError": "template: test:1: illegal number syntax: \"-\""
+    },
+    {
+      "template": "x{{-}}y",
+      "parseError": "template: test:1: illegal number syntax: \"-\""
+    },
+    {
+      "template": "x{{- -}}y",
+      "parseError": "template: test:1: illegal number syntax: \"-\""
+    },
+    {
+      "template": "{{- }}",
+      "parseError": "template: test:1: missing value for command"
+    },
+    {
+      "template": "{{ -}}",
+      "parseError": "template: test:1: missing value for command"
+    },
+    {
+      "template": "{{.title -}} x",
+      "output": "Hellox"
+    },
+    {
+      "template": "{{--}}",
+      "parseError": "template: test:1: bad number syntax: \"--\""
+    },
+    {
+      "template": "{{printf `%d` (len .list)}}",
+      "output": "3"
+    },
+    {
+      "template": "{{printf \"%d\" (len .list) | printf \"[%s]\"}}",
+      "output": "[3]"
+    },
+    {
+      "template": "{{print (print (print 1))}}",
+      "output": "1"
+    },
+    {
+      "template": "{{(print 1).x}}",
+      "execError": "template: test:1:9: executing \"test\" at <1>: can't evaluate field x in type string"
+    },
+    {
+      "template": "{{(1).x}}",
+      "execError": "template: test:1:3: executing \"test\" at <1>: can't evaluate field x in type int"
+    },
+    {
+      "template": "{{(.user).name.x}}",
+      "execError": "template: test:1:3: executing \"test\" at <.user>: can't evaluate field x in type interface {}"
+    },
+    {
+      "template": "{{(.).title}}",
+      "output": "Hello"
+    },
+    {
+      "template": "{{.user | (.title)}}",
+      "execError": "template: test:1:2: executing \"test\" at <.user>: can't give argument to non-function .title"
+    },
+    {
+      "template": "{{().x}}",
+      "parseError": "template: test:1: missing value for parenthesized pipeline"
+    },
+    {
+      "template": "{{()}}",
+      "parseError": "template: test:1: missing value for parenthesized pipeline"
+    },
+    {
+      "template": "{{ ( .title ) }}",
+      "output": "Hello"
+    },
+    {
+      "template": "line1\n  {{.title.x}}",
+      "execError": "template: test:2:10: executing \"test\" at <.title.x>: can't evaluate field x in type interface {}"
+    },
+    {
+      "template": "line1\nline2\n    {{index .list 9}}",
+      "execError": "template: test:3:6: executing \"test\" at <index .list 9>: error calling index: index out of range: 9"
+    },
+    {
+      "template": "{{.user.name}} {{.user.name.x}}",
+      "execError": "template: test:1:22: executing \"test\" at <.user.name.x>: can't evaluate field x in type interface {}"
+    },
+    {
+      "template": "ab{{range .list}}\n  {{.x}}{{end}}",
+      "execError": "template: test:2:4: executing \"test\" at <.x>: can't evaluate field x in type interface {}"
+    },
+    {
+      "template": "{{if .title.x}}{{end}}",
+      "execError": "template: test:1:11: executing \"test\" at <.title.x>: can't evaluate field x in type interface {}"
+    },
+    {
+      "template": "{{with .title.x}}{{end}}",
+      "execError": "template: test:1:13: executing \"test\" at <.title.x>: can't evaluate field x in type interface {}"
+    },
+    {
+      "template": "{{range .title.x}}{{end}}",
+      "execError": "template: test:1:14: executing \"test\" at <.title.x>: can't evaluate field x in type interface {}"
+    },
+    {
+      "template": "{{template \"T\" .title.x}}{{define \"T\"}}{{end}}",
+      "execError": "template: test:1:21: executing \"test\" at <.title.x>: can't evaluate field x in type interface {}"
+    },
+    {
+      "template": "{{$x := .title.x}}",
+      "execError": "template: test:1:14: executing \"test\" at <.title.x>: can't evaluate field x in type interface {}"
+    },
+    {
+      "template": "{{print 1 (index .list 9) 2}}",
+      "execError": "template: test:1:11: executing \"test\" at <index .list 9>: error calling index: index out of range: 9"
+    },
+    {
+      "template": "{{print .title.x}}",
+      "execError": "template: test:1:14: executing \"test\" at <.title.x>: can't evaluate field x in type interface {}"
+    },
+    {
+      "template": "{{.title | print | len | index .list}}",
+      "execError": "template: test:1:25: executing \"test\" at <index .list>: error calling index: index out of range: 5"
+    },
+    {
+      "template": "{{true}}{{false}}{{if true}}t{{end}}{{if false}}f{{end}}",
+      "output": "truefalset"
+    },
+    {
+      "template": "{{.true}}",
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.nil}}",
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.if}}",
+      "output": "<no value>"
+    },
+    {
+      "template": "{{.range}}{{.end}}",
+      "output": "<no value><no value>"
+    },
+    {
+      "template": "{{$true := 1}}{{$true}}",
+      "output": "1"
+    },
+    {
+      "template": "{{nil | print}}",
+      "execError": "template: test:1:2: executing \"test\" at <nil>: nil is not a command"
+    },
+    {
+      "template": "{{print | print}}",
+      "output": ""
+    },
+    {
+      "template": "{{.title | print | printf \"%.5s\"}}",
+      "output": "Hello"
+    },
+    {
+      "template": "{{.title|printf \"%s\"|len}}",
+      "output": "5"
+    },
+    {
+      "template": "{{.user.address.city | len | add 1 | printf \"%d chars\"}}",
+      "output": "7 chars"
+    },
+    {
+      "template": "{{with .users}}{{range .}}{{.name}},{{end}}{{len .}}{{end}}",
+      "output": "Ada,Bob,2"
+    },
+    {
+      "template": "{{range $i, $u := .users}}{{$i}}:{{$u.name}}:{{with $u.admin}}A{{else}}-{{end}} {{end}}",
+      "output": "0:Ada:A 1:Bob:- "
+    },
+    {
+      "template": "{{if .users}}{{(index .users 0).name}}{{end}}",
+      "output": "Ada"
+    },
+    {
+      "template": "{{$first := index .users 0}}{{$first.name}} {{$first.admin}}",
+      "output": "Ada true"
+    },
+    {
+      "template": "{{range .users}}{{if .admin}}{{break}}{{end}}{{end}}x",
+      "output": "x"
+    },
+    {
+      "template": "<<.title>> {{.n}} <<if .yes>>y<<end>>",
+      "delims": [
+        "<<",
+        ">>"
+      ],
+      "output": "Hello {{.n}} y"
+    },
+    {
+      "template": "[[.title]] {{.n}} [[- /* c */ -]] [[range .list]][[.]][[end]]",
+      "delims": [
+        "[[",
+        "]]"
+      ],
+      "output": "Hello {{.n}}abc"
+    },
+    {
+      "template": "<?= .title ?>|<?= if .no ?>a<?= else ?>b<?= end ?>",
+      "delims": [
+        "<?=",
+        "?>"
+      ],
+      "output": "Hello|b"
+    },
+    {
+      "template": "{{.title}} $.n$",
+      "delims": [
+        "$",
+        "$"
+      ],
+      "output": "{{.title}} 3"
+    },
+    {
+      "template": "{{define \"deep\"}}{{if .}}{{template \"deep\" (slice . 1)}}{{end}}{{end}}{{template \"deep\" .nums}}ok",
+      "output": "ok"
+    },
+    {
+      "template": "{{.nothing | printf \"%v\"}}",
+      "output": "<nil>"
+    },
+    {
+      "template": "{{.missing | printf \"%v\"}}",
+      "output": "<nil>"
+    },
+    {
+      "template": "{{print (index .map \"zz\")}}",
+      "output": "<nil>"
+    },
+    {
+      "template": "{{len (index .map \"zz\")}}",
+      "execError": "template: test:1:2: executing \"test\" at <len (index .map \"zz\")>: error calling len: reflect: call of reflect.Value.Type on zero Value"
+    },
+    {
+      "template": "{{eq (index .map \"zz\") nil}}",
+      "output": "true"
+    },
+    {
+      "template": "{{not (index .map \"zz\")}}",
+      "output": "true"
+    },
+    {
+      "template": "{{printf \"%d\" nil}}",
+      "output": "%!d(<nil>)"
+    },
+    {
+      "template": "{{index .nothing}}",
+      "execError": "template: test:1:2: executing \"test\" at <index .nothing>: error calling index: index of untyped nil"
+    },
+    {
+      "template": "{{index .missing}}",
+      "execError": "template: test:1:2: executing \"test\" at <index .missing>: error calling index: index of untyped nil"
+    },
+    {
+      "template": "{{slice .title 1 1}}|",
+      "output": "|"
+    },
+    {
+      "template": "{{and nil 1}}",
+      "output": "<no value>"
+    },
+    {
+      "template": "{{or nil \"x\"}}",
+      "output": "x"
+    },
+    {
+      "template": "{{and 1 nil}}",
+      "output": "<no value>"
+    },
+    {
+      "template": "{{$x := nil}}",
+      "execError": "template: test:1:8: executing \"test\" at <nil>: nil is not a command"
+    },
+    {
+      "template": "{{if nil}}a{{end}}",
+      "execError": "template: test:1:5: executing \"test\" at <nil>: nil is not a command"
+    },
+    {
+      "template": "{{1.5 | printf \"%d\"}}",
+      "output": "%!d(float64=1.5)"
+    },
+    {
+      "template": "{{printf \"%s\" .list | len}}",
+      "output": "7"
+    },
+    {
+      "template": "{{- \"a\" -}} {{- \"b\" -}}",
+      "output": "ab"
+    },
+    {
+      "template": "x {{-  /* c */  -}} y",
+      "parseError": "template: test:1: unexpected \"/\" in command"
+    },
+    {
+      "template": "{{range $i, $c := \"ab\"}}{{end}}",
+      "execError": "template: test:1:18: executing \"test\" at <\"ab\">: range can't iterate over ab"
+    },
+    {
+      "template": "{{template \"x\" .}}{{define \"x\"}}{{range .list}}{{break}}{{end}}done{{end}}",
+      "output": "done"
+    },
+    {
+      "template": "{{if $x := .zero}}a{{else if $y := .n}}{{$x}}{{$y}}{{end}}",
+      "output": "03"
+    },
+    {
+      "template": "{{with $x := .zero}}a{{else}}{{$x}}{{end}}",
+      "output": "0"
+    },
+    {
+      "template": "{{if $x := .n}}{{$x}}{{end}}",
+      "output": "3"
+    },
+    {
+      "template": "{{template abcdefghijklmnop}}",
+      "parseError": "template: test:1: unexpected \"abcdefghij\"... in template clause"
+    },
+    {
+      "template": "{{.a \"abcdefghijklmnopqrstuvwxyz\" :}}",
+      "parseError": "template: test:1: expected :="
+    },
+    {
+      "template": "a\n{{define \"x\"}}\n{{nope}}\n{{end}}",
+      "parseError": "template: test:3: function \"nope\" not defined"
+    },
+    {
+      "template": "{{define \"x\"}}\n\n{{end}}\n{{end}}",
+      "parseError": "template: test:4: unexpected {{end}}"
+    },
+    {
+      "template": "{{range .list}}{{template \"row\" .}}{{end}}{{define \"row\"}}[{{.}}]{{end}}",
+      "output": "[a][b][c]"
+    },
+    {
+      "template": "{{range $i, $u := .users}}{{template \"u\" $u}}{{end}}{{define \"u\"}}{{.name}}={{$.admin}};{{end}}",
+      "output": "Ada=true;Bob=false;"
+    },
+    {
+      "template": "{{with .list}}{{index . 0}}{{end}}",
+      "output": "a"
+    },
+    {
+      "template": "{{with index .users 1}}{{.name}}{{end}}",
+      "output": "Bob"
+    },
+    {
+      "template": "{{$l := .list}}{{index $l 2}}{{len $l}}",
+      "output": "c3"
+    },
+    {
+      "template": "{{$m := .map}}{{$m.b}}{{index $m \"c\"}}",
+      "output": "23"
+    },
+    {
+      "template": "{{(index .users 0).name | printf \"%s!\" | upper}}",
+      "output": "ADA!"
+    },
+    {
+      "template": "{{index (index .matrix 1) 1}}",
+      "output": "4"
+    },
+    {
+      "template": "{{len (slice .list 1)}}",
+      "output": "2"
+    },
+    {
+      "template": "{{slice (slice .nums 1) 1 3}}",
+      "output": "[3 4]"
+    },
+    {
+      "template": "{{printf \"%v %v %v\" 1 \"a\"}}",
+      "output": "1 a %!v(MISSING)"
+    },
+    {
+      "template": "{{printf \"%5.1f%%\" .pi}}",
+      "output": "  3.1%"
+    },
+    {
+      "template": "{{printf \"%-5d|%5s|%05.1f\" .n .title .pi}}",
+      "output": "3    |Hello|003.1"
+    },
+    {
+      "template": "{{printf \"%q\" .list}}",
+      "output": "[\"a\" \"b\" \"c\"]"
+    },
+    {
+      "template": "{{printf \"%v\" .matrix}}",
+      "output": "[[1 2] [3 4]]"
+    },
+    {
+      "template": "{{printf \"%d items\" (len .list)}}",
+      "output": "3 items"
+    },
+    {
+      "template": "{{printf \"%03d-%s\" .n (upper .title)}}",
+      "output": "003-HELLO"
+    },
+    {
+      "template": "{{printf \"%t %t\" .yes .no}}",
+      "output": "true false"
+    },
+    {
+      "template": "{{printf \"%.3s\" .title}}",
+      "output": "Hel"
+    },
+    {
+      "template": "{{printf \"%x %X %o %b\" .n .n .n .n}}",
+      "output": "3 3 3 11"
+    },
+    {
+      "template": "{{printf \"%c%c%c\" 72 105 33}}",
+      "output": "Hi!"
+    },
+    {
+      "template": "{{printf \"%8.3f|%-8.2f|%+d\" .pi .pi .n}}",
+      "output": "   3.142|3.14    |+3"
+    },
+    {
+      "template": "{{printf \"%e\" .big}}",
+      "output": "1.234568e+06"
+    },
+    {
+      "template": "{{printf \"%g %g %g\" .half .big .small}}",
+      "output": "0.5 1.2345675e+06 1.234e-05"
+    },
+    {
+      "template": "{{html \"<script>alert('x')</script>\"}}",
+      "output": "&lt;script&gt;alert(&#39;x&#39;)&lt;/script&gt;"
+    },
+    {
+      "template": "{{js \"</script>\"}}",
+      "output": "\\u003C/script\\u003E"
+    },
+    {
+      "template": "{{urlquery \"a=1&b=2 c\"}}",
+      "output": "a%3D1%26b%3D2+c"
+    },
+    {
+      "template": "{{.html | html | len}}",
+      "output": "49"
+    },
+    {
+      "template": "{{print .html | js}}",
+      "output": "\\u003Ca href\\u003D\\\"x\\\"\\u003ET\\u0026J\\'s\\u003C/a\\u003E"
+    },
+    {
+      "template": "{{if eq .user.name \"Ada\"}}hi Ada{{else}}who{{end}}",
+      "output": "hi Ada"
+    },
+    {
+      "template": "{{if ne .n 3}}x{{else}}three{{end}}",
+      "output": "three"
+    },
+    {
+      "template": "{{if lt .n 5}}small{{end}}{{if ge .n 3}} ok{{end}}",
+      "output": "small ok"
+    },
+    {
+      "template": "{{if and .yes (not .no) (eq .n 3)}}all{{end}}",
+      "output": "all"
+    },
+    {
+      "template": "{{if or .no .zero .empty .nothing}}x{{else}}none{{end}}",
+      "output": "none"
+    },
+    {
+      "template": "{{if not (eq .n 3)}}x{{else}}y{{end}}",
+      "output": "y"
+    },
+    {
+      "template": "{{if eq .user.age 36 37}}match{{end}}",
+      "output": "match"
+    },
+    {
+      "template": "{{if (and (gt .n 0) (le .n 3))}}in{{end}}",
+      "output": "in"
+    },
+    {
+      "template": "{{if .yes | not}}x{{else}}y{{end}}",
+      "output": "y"
+    },
+    {
+      "template": "{{if .list | len | eq 3}}three{{end}}",
+      "output": "three"
+    },
+    {
+      "template": "{{range $i, $e := .list}}{{if eq $i 1}}{{continue}}{{end}}{{$i}}{{$e}}{{end}}",
+      "output": "0a2c"
+    },
+    {
+      "template": "{{range $i, $e := .nums}}{{if ge $i 2}}{{break}}{{end}}{{$e}}{{end}}",
+      "output": "12"
+    },
+    {
+      "template": "{{range .users}}{{range $k, $v := .}}{{$k}}={{$v}},{{end}};{{end}}",
+      "output": "admin=true,name=Ada,;admin=false,name=Bob,;"
+    },
+    {
+      "template": "{{range .matrix}}{{len .}}{{end}}",
+      "output": "22"
+    },
+    {
+      "template": "{{range .list}}{{else}}{{end}}x",
+      "output": "x"
+    },
+    {
+      "template": "{{range $i, $e := .list}}{{$i}}{{else}}none{{end}}",
+      "output": "012"
+    },
+    {
+      "template": "{{range .nums}}{{if eq . 3}}{{break}}{{end}}{{range $.list}}{{if eq . \"b\"}}{{continue}}{{end}}{{.}}{{end}}{{end}}",
+      "output": "acac"
+    },
+    {
+      "template": "{{$n := 0}}{{range .nums}}{{$n = add $n .}}{{end}}{{$n}}",
+      "output": "15"
+    },
+    {
+      "template": "{{$s := \"\"}}{{range .list}}{{$s = print $s .}}{{end}}{{$s}}",
+      "output": "abc"
+    },
+    {
+      "template": "{{$x := 1}}{{range .list}}{{$x := 2}}{{end}}{{$x}}",
+      "output": "1"
+    },
+    {
+      "template": "{{$x := 1}}{{if .yes}}{{$x = 2}}{{end}}{{$x}}{{with .n}}{{$x = .}}{{end}}{{$x}}",
+      "output": "23"
+    },
+    {
+      "template": "  {{- .title -}}  ",
+      "output": "Hello"
+    },
+    {
+      "template": "\n{{- .title }}\n",
+      "output": "Hello\n"
+    },
+    {
+      "template": "{{.title -}}\n\n{{- .n}}",
+      "output": "Hello3"
+    },
+    {
+      "template": "a\n\t {{- /* x */ -}} \n\tb",
+      "output": "ab"
+    },
+    {
+      "template": "{{\"a\" -}} {{- \"b\"}}",
+      "output": "ab"
+    },
+    {
+      "template": "{{`a\nb`}}",
+      "output": "a\nb"
+    },
+    {
+      "template": "{{\"\\\\\"}}",
+      "output": "\\"
+    },
+    {
+      "template": "{{\"'\"}}{{`\"`}}",
+      "output": "'\""
+    },
+    {
+      "template": "{{'\\''}}",
+      "output": "39"
+    },
+    {
+      "template": "{{.title}}{{/* c */}}{{.n}}",
+      "output": "Hello3"
+    },
+    {
+      "template": "{{/* multi\nline\ncomment */}}x{{.nope.x}}",
+      "output": "x<no value>"
+    },
+    {
+      "template": "{{ /*c*/ }}",
+      "parseError": "template: test:1: unexpected \"/\" in command"
+    },
+    {
+      "template": "{{len .title | printf \"%d\"}}",
+      "output": "5"
+    },
+    {
+      "template": "{{.n | printf \"%d %d\" 1}}",
+      "output": "1 3"
+    },
+    {
+      "template": "{{.title | printf \"%s %s\" \"a\" | upper}}",
+      "output": "A HELLO"
+    },
+    {
+      "template": "{{3 | repeat \"ab\"}}",
+      "output": "ababab"
+    },
+    {
+      "template": "{{list | len}}",
+      "output": "0"
+    },
+    {
+      "template": "{{list 1 2 | index}}",
+      "output": "[1 2]"
+    },
+    {
+      "template": "{{1 | list 2 3 | len}}",
+      "output": "3"
+    },
+    {
+      "template": "{{list 1 2 3 | printf \"%v\"}}",
+      "output": "[1 2 3]"
+    },
+    {
+      "template": "{{nil | list | len}}",
+      "execError": "template: test:1:2: executing \"test\" at <nil>: nil is not a command"
+    },
+    {
+      "template": "{{.a.b.c}}|{{.a.x}}|{{.z}}",
+      "data": {
+        "a": {
+          "b": {
+            "c": "deep"
+          }
+        }
+      },
+      "output": "deep|<no value>|<no value>"
+    },
+    {
+      "template": "{{range .}}{{.name}}:{{range .tags}}{{.}} {{end}};{{end}}",
+      "data": [
+        {
+          "name": "a",
+          "tags": [
+            "x",
+            "y"
+          ]
+        },
+        {
+          "name": "b",
+          "tags": []
+        }
+      ],
+      "output": "a:x y ;b:;"
+    },
+    {
+      "template": "{{index . 0 0 0}}",
+      "data": [
+        [
+          [
+            42
+          ]
+        ]
+      ],
+      "output": "42"
+    },
+    {
+      "template": "{{.k1}}{{.k_2}}{{._k}}{{.K}}",
+      "data": {
+        "k1": 1,
+        "k_2": 2,
+        "_k": 3,
+        "K": 4
+      },
+      "output": "1234"
+    },
+    {
+      "template": "{{index . \"a-b\"}}{{index . \"\"}}{{index . \"with space\"}}",
+      "data": {
+        "a-b": 1,
+        "": 2,
+        "with space": 3
+      },
+      "output": "123"
+    },
+    {
+      "template": "{{.}} {{printf \"%v %d %5.2f %e\" . . . .}}",
+      "data": 2.5,
+      "output": "2.5 2.5 %!d(float64=2.5)  2.50 2.500000e+00"
+    },
+    {
+      "template": "{{.}} {{printf \"%v %d %x %c %q %U\" . . . . . .}}",
+      "data": 97,
+      "output": "97 97 97 61 a 'a' U+0061"
+    },
+    {
+      "template": "{{.}}|{{len .}}|{{printf \"%q %x %5s|%-5s|\" . . . .}}",
+      "data": "hi",
+      "output": "hi|2|\"hi\" 6869    hi|hi   |"
+    },
+    {
+      "template": "{{.}} {{not .}} {{printf \"%v %t\" . .}}",
+      "data": false,
+      "output": "false true false false"
+    },
+    {
+      "template": "{{range $i, $e := .}}{{$i}}{{$e}}{{end}}|{{len .}}|{{index . 0}}|{{slice . 1}}",
+      "data": [
+        "x",
+        "y",
+        "z"
+      ],
+      "output": "0x1y2z|3|x|[y z]"
+    },
+    {
+      "template": "{{.a}}|{{.b}}|{{.c}}|{{.d}}|{{.e}}",
+      "data": {
+        "a": 0.1,
+        "b": 100000.5,
+        "c": 1e-9,
+        "d": -25000000000.5,
+        "e": 123456789.125
+      },
+      "output": "0.1|100000.5|1e-09|-2.50000000005e+10|1.23456789125e+08"
+    },
+    {
+      "template": "{{.a}}|{{.b}}|{{.c}}|{{printf \"%d %v\" .a .a}}",
+      "data": {
+        "a": 9007199254740991,
+        "b": -9007199254740991,
+        "c": 1000000
+      },
+      "output": "9007199254740991|-9007199254740991|1000000|9007199254740991 9007199254740991"
+    },
+    {
+      "template": "{{template \"t\" .}}{{define \"t\"}}{{if .next}}{{.v}},{{template \"t\" .next}}{{else}}{{.v}}{{end}}{{end}}",
+      "data": {
+        "v": 1,
+        "next": {
+          "v": 2,
+          "next": {
+            "v": 3
+          }
+        }
+      },
+      "output": "1,2,3"
+    },
+    {
+      "template": "{{with .a}}{{with .b}}{{.c}}{{$.a.b.c}}{{end}}{{end}}",
+      "data": {
+        "a": {
+          "b": {
+            "c": "x"
+          }
+        }
+      },
+      "output": "xx"
+    },
+    {
+      "template": "{{.title}}",
+      "options": [
+        "missingkey=error",
+        "missingkey=default"
+      ],
+      "output": "Hello"
+    },
+    {
+      "template": "{{.missing}}",
+      "options": [
+        "missingkey=default",
+        "missingkey=error"
+      ],
+      "execError": "template: test:1:2: executing \"test\" at <.missing>: map has no entry for key \"missing\""
+    }
+  ]
+}

@@ -1,0 +1,2736 @@
+{
+  "data": {
+    "title": "Hello",
+    "empty": "",
+    "n": 3,
+    "zero": 0,
+    "neg": -7,
+    "pi": 3.14159,
+    "big": 1234567.5,
+    "small": 1.234e-5,
+    "half": 0.5,
+    "yes": true,
+    "no": false,
+    "nothing": null,
+    "list": ["a", "b", "c"],
+    "nums": [1, 2, 3, 4, 5],
+    "none": [],
+    "mixed": [1, "two", null, true, 2.5],
+    "user": {
+      "address": {
+        "city": "London"
+      },
+      "age": 36,
+      "name": "Ada",
+      "tags": ["x", "y"]
+    },
+    "map": {
+      "a": 1,
+      "b": 2,
+      "c": 3
+    },
+    "emptyMap": {},
+    "html": "<a href=\"x\">T&J's</a>",
+    "js": "it's \"q\" <b>&=\n\t\\ é  ",
+    "url": "a b&c=d/é?~!*'()",
+    "users": [
+      {
+        "admin": true,
+        "name": "Ada"
+      },
+      {
+        "admin": false,
+        "name": "Bob"
+      }
+    ],
+    "matrix": [
+      [1, 2],
+      [3, 4]
+    ]
+  },
+  "cases": [
+    {
+      "template": "plain text"
+    },
+    {
+      "template": ""
+    },
+    {
+      "template": "{{.title}}"
+    },
+    {
+      "template": "{{.missing}}"
+    },
+    {
+      "template": "{{.user.name}}"
+    },
+    {
+      "template": "{{.user.address.city}}"
+    },
+    {
+      "template": "{{.user.missing.deep}}"
+    },
+    {
+      "template": "{{.nothing}}"
+    },
+    {
+      "template": "{{.nothing.x}}"
+    },
+    {
+      "template": "{{.title.x}}"
+    },
+    {
+      "template": "{{.n.x}}"
+    },
+    {
+      "template": "{{.yes.x}}"
+    },
+    {
+      "template": "{{.list.x}}"
+    },
+    {
+      "template": "{{.user.name.first}}"
+    },
+    {
+      "template": "{{.n}} {{.pi}} {{.big}} {{.small}} {{.neg}} {{.zero}} {{.half}}"
+    },
+    {
+      "template": "{{.yes}} {{.no}}"
+    },
+    {
+      "template": "{{.list}}"
+    },
+    {
+      "template": "{{.mixed}}"
+    },
+    {
+      "template": "{{.map}}"
+    },
+    {
+      "template": "{{.emptyMap}}"
+    },
+    {
+      "template": "{{.none}}"
+    },
+    {
+      "template": "{{.users}}"
+    },
+    {
+      "template": "{{.matrix}}"
+    },
+    {
+      "template": "{{.user.tags}}"
+    },
+    {
+      "template": "{{1}} {{-1}} {{+1}} {{0x10}} {{0o17}} {{0b101}} {{017}} {{1_000}} {{'a'}} {{'\\n'}} {{1.5}} {{-0.25}} {{.5}} {{2.5e-7}} {{1.5e2}}"
+    },
+    {
+      "template": "{{\"str\"}} {{`raw \\n`}} {{\"a\\tb\\n\\\"c\\\" \\u00e9 \\x41\"}}"
+    },
+    {
+      "template": "{{true}} {{false}}"
+    },
+    {
+      "template": "{{nil}}"
+    },
+    {
+      "template": "{{print nil}}"
+    },
+    {
+      "template": "a  {{- 1 -}}  b"
+    },
+    {
+      "template": "{{ 1 }}"
+    },
+    {
+      "template": "a {{- /* c */ -}} b"
+    },
+    {
+      "template": "a\n  {{- .title }}\n{{ .n -}}\n  b"
+    },
+    {
+      "template": "{{/* only a comment */}}"
+    },
+    {
+      "template": "a {{-1}} b"
+    },
+    {
+      "template": "{{- .title -}}"
+    },
+    {
+      "template": "x {{- \"y\" }} z"
+    },
+    {
+      "template": "{{$x := 1}}{{$x}}"
+    },
+    {
+      "template": "{{$x := 1}}{{$x = 2}}{{$x}}"
+    },
+    {
+      "template": "{{$x := 1}}{{if true}}{{$x = 3}}{{$x := 4}}{{$x}}{{end}}{{$x}}"
+    },
+    {
+      "template": "{{$.title}}"
+    },
+    {
+      "template": "{{with .user}}{{$.title}} {{.name}}{{end}}"
+    },
+    {
+      "template": "{{$x := .user}}{{$x.name}} {{$x.address.city}}"
+    },
+    {
+      "template": "{{$y = 1}}"
+    },
+    {
+      "template": "{{$x := 1}}{{with 2}}{{$x := .}}{{$x}}{{end}}{{$x}}"
+    },
+    {
+      "template": "{{with $x := 5}}{{$x}}{{end}}{{$x}}"
+    },
+    {
+      "template": "{{$x := .list | len}}{{$x}}"
+    },
+    {
+      "template": "{{$a := 1}}{{$b := 2}}{{$a}}{{$b}}{{$a = $b}}{{$a}}"
+    },
+    {
+      "template": "{{if .yes}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{with .yes}}[{{.}}]{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if .no}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{with .no}}[{{.}}]{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if .empty}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{with .empty}}[{{.}}]{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if .title}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{with .title}}[{{.}}]{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if .zero}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{with .zero}}[{{.}}]{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if .n}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{with .n}}[{{.}}]{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if .neg}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{with .neg}}[{{.}}]{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if .pi}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{with .pi}}[{{.}}]{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if .none}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{with .none}}[{{.}}]{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if .list}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{with .list}}[{{.}}]{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if .emptyMap}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{with .emptyMap}}[{{.}}]{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if .map}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{with .map}}[{{.}}]{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if .user}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{with .user}}[{{.}}]{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if .nothing}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{with .nothing}}[{{.}}]{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if .missing}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{with .missing}}[{{.}}]{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if 0}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{with 0}}[{{.}}]{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if 1}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{with 1}}[{{.}}]{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if 0.0}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{with 0.0}}[{{.}}]{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if 0.1}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{with 0.1}}[{{.}}]{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if \"\"}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{with \"\"}}[{{.}}]{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if \"x\"}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{with \"x\"}}[{{.}}]{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if true}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{with true}}[{{.}}]{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if false}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{with false}}[{{.}}]{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if .user.tags}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{with .user.tags}}[{{.}}]{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if .user.zip}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{with .user.zip}}[{{.}}]{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if (not .yes)}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{with (not .yes)}}[{{.}}]{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if (len .none)}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{with (len .none)}}[{{.}}]{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if 'a'}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{with 'a'}}[{{.}}]{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if .no}}a{{else if .zero}}b{{else if .title}}c{{else}}d{{end}}"
+    },
+    {
+      "template": "{{if .no}}a{{else if .zero}}b{{else}}d{{end}}"
+    },
+    {
+      "template": "{{if .yes}}a{{end}}"
+    },
+    {
+      "template": "{{if .no}}a{{end}}"
+    },
+    {
+      "template": "{{if and .yes .no}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if or .no .title}}T{{else}}F{{end}}"
+    },
+    {
+      "template": "{{if not .missing}}T{{end}}"
+    },
+    {
+      "template": "{{and 1 0 2}}|{{and 1 2 3}}|{{or 0 \"\" \"x\"}}|{{or 0 \"\"}}|{{and .yes .title}}|{{or .missing \"default\"}}|{{and .title}}|{{or .zero}}"
+    },
+    {
+      "template": "{{or 1 (index .list 99)}}"
+    },
+    {
+      "template": "{{and 0 (index .list 99)}}"
+    },
+    {
+      "template": "{{or 0 (index .list 99)}}"
+    },
+    {
+      "template": "{{and}}"
+    },
+    {
+      "template": "{{or}}"
+    },
+    {
+      "template": "{{1 | and 0}}"
+    },
+    {
+      "template": "{{0 | or 0}}"
+    },
+    {
+      "template": "{{1 | and 2}}"
+    },
+    {
+      "template": "{{.title | or .empty}}"
+    },
+    {
+      "template": "{{not 0}}{{not 1}}{{not \"\"}}{{not .list}}{{not .none}}{{not nil}}"
+    },
+    {
+      "template": "{{not}}"
+    },
+    {
+      "template": "{{not 1 2}}"
+    },
+    {
+      "template": "{{.yes | not}}"
+    },
+    {
+      "template": "{{if .yes}}{{if .no}}a{{else}}b{{end}}{{end}}"
+    },
+    {
+      "template": "{{if eq .n 3}}three{{end}}"
+    },
+    {
+      "template": "{{if and (gt .n 1) (lt .n 5)}}in{{end}}"
+    },
+    {
+      "template": "{{with .user}}{{.name}}{{end}}"
+    },
+    {
+      "template": "{{with $u := .user}}{{$u.age}}{{.age}}{{end}}"
+    },
+    {
+      "template": "{{with .empty}}a{{else with .title}}{{.}}{{else}}c{{end}}"
+    },
+    {
+      "template": "{{with .empty}}a{{else with .zero}}b{{else}}c{{end}}"
+    },
+    {
+      "template": "{{with .user.address}}{{.city}}{{end}}"
+    },
+    {
+      "template": "{{with .user}}{{with .address}}{{.city}}{{end}}{{.name}}{{end}}"
+    },
+    {
+      "template": "{{with 1 2}}x{{end}}"
+    },
+    {
+      "template": "{{range .list}}{{.}},{{end}}"
+    },
+    {
+      "template": "{{range $i, $e := .list}}{{$i}}={{$e}};{{end}}"
+    },
+    {
+      "template": "{{range $e := .list}}{{$e}}{{end}}"
+    },
+    {
+      "template": "{{range .none}}x{{else}}empty{{end}}"
+    },
+    {
+      "template": "{{range .missing}}x{{else}}empty{{end}}"
+    },
+    {
+      "template": "{{range .nothing}}x{{else}}empty{{end}}"
+    },
+    {
+      "template": "{{range .missing}}x{{end}}"
+    },
+    {
+      "template": "{{range .map}}{{.}}{{end}}"
+    },
+    {
+      "template": "{{range $k, $v := .map}}{{$k}}={{$v}} {{end}}"
+    },
+    {
+      "template": "{{range $v := .map}}{{$v}}{{end}}"
+    },
+    {
+      "template": "{{range .emptyMap}}x{{else}}e{{end}}"
+    },
+    {
+      "template": "{{range $k, $v := .user}}{{$k}}:{{$v}};{{end}}"
+    },
+    {
+      "template": "{{range 3}}{{.}}{{end}}"
+    },
+    {
+      "template": "{{range $i := 3}}{{$i}}{{end}}"
+    },
+    {
+      "template": "{{range $i, $v := 3}}{{$i}}{{end}}"
+    },
+    {
+      "template": "{{range .n}}{{.}}{{end}}"
+    },
+    {
+      "template": "{{range 0}}x{{else}}none{{end}}"
+    },
+    {
+      "template": "{{range -1}}x{{else}}neg{{end}}"
+    },
+    {
+      "template": "{{range .zero}}x{{else}}none{{end}}"
+    },
+    {
+      "template": "{{range .title}}x{{end}}"
+    },
+    {
+      "template": "{{range .pi}}x{{end}}"
+    },
+    {
+      "template": "{{range .yes}}x{{end}}"
+    },
+    {
+      "template": "{{range \"abc\"}}{{.}}{{end}}"
+    },
+    {
+      "template": "{{range 1.5}}x{{end}}"
+    },
+    {
+      "template": "{{range .nums}}{{if eq . 2}}{{continue}}{{end}}{{if eq . 4}}{{break}}{{end}}{{.}}{{end}}"
+    },
+    {
+      "template": "{{range .matrix}}{{range .}}{{if eq . 3}}{{break}}{{end}}{{.}}{{end}};{{end}}"
+    },
+    {
+      "template": "{{range .nums}}{{break}}{{else}}e{{end}}done"
+    },
+    {
+      "template": "{{range .nums}}{{continue}}x{{end}}done"
+    },
+    {
+      "template": "{{range $i, $x := .nums}}{{with $v := $x}}{{if $w := eq $v 2}}{{continue}}{{end}}{{if eq $v 4}}{{break}}{{end}}{{end}}{{$i}}{{$x}};{{end}}"
+    },
+    {
+      "template": "{{range $i, $e := .list}}{{if $i}}, {{end}}{{$e}}{{end}}"
+    },
+    {
+      "template": "{{$last := \"\"}}{{range .list}}{{$last = .}}{{end}}{{$last}}"
+    },
+    {
+      "template": "{{$i := 9}}{{$e := 9}}{{range $i, $e = .list}}{{end}}{{$i}}{{$e}}"
+    },
+    {
+      "template": "{{$e := 9}}{{range $e = .list}}{{end}}{{$e}}"
+    },
+    {
+      "template": "{{range .users}}{{.name}}{{if .admin}}*{{end}} {{end}}"
+    },
+    {
+      "template": "{{range .matrix}}{{range .}}{{.}}{{end}};{{end}}"
+    },
+    {
+      "template": "{{range $i, $row := .matrix}}{{range $j, $v := $row}}{{$i}}{{$j}}={{$v}} {{end}}{{end}}"
+    },
+    {
+      "template": "{{range $x := .list}}{{end}}{{$x}}"
+    },
+    {
+      "template": "{{range .list}}{{$.title}}{{end}}"
+    },
+    {
+      "template": "{{range .mixed}}[{{.}}]{{end}}"
+    },
+    {
+      "template": "{{range .users}}{{with .name}}{{.}}{{end}}{{end}}"
+    },
+    {
+      "template": "{{range $i, $e := .none}}x{{else}}{{$i}}{{end}}"
+    },
+    {
+      "template": "{{range .list}}{{range $.nums}}{{if gt . 2}}{{break}}{{end}}{{.}}{{end}}{{.}}{{end}}"
+    },
+    {
+      "template": "{{range .nums}}{{if gt . 1}}{{continue}}{{end}}{{.}}{{else}}e{{end}}"
+    },
+    {
+      "template": "{{range $i, $_ := .list}}{{$i}}{{end}}"
+    },
+    {
+      "template": "{{range .list | len}}{{.}}{{end}}"
+    },
+    {
+      "template": "{{range $i, $e := slice .list 1}}{{$i}}{{$e}}{{end}}"
+    },
+    {
+      "template": "{{break}}"
+    },
+    {
+      "template": "{{range .list}}{{end}}{{continue}}"
+    },
+    {
+      "template": "{{range .list}}{{define \"x\"}}{{break}}{{end}}{{end}}"
+    },
+    {
+      "template": "{{define \"T\"}}[{{.}}]{{end}}{{template \"T\" .title}}"
+    },
+    {
+      "template": "{{define \"T\"}}[{{.}}]{{end}}{{template \"T\"}}"
+    },
+    {
+      "template": "{{template \"nope\"}}"
+    },
+    {
+      "template": "{{template \"nope\" .}}"
+    },
+    {
+      "template": "{{block \"B\" .list}}{{range .}}{{.}}{{end}}{{end}}"
+    },
+    {
+      "template": "{{define \"B\"}}override{{end}}{{block \"B\" .list}}default{{end}}"
+    },
+    {
+      "template": "{{define \"r\"}}{{if .}}{{index . 0}} {{template \"r\" (slice . 1)}}{{end}}{{end}}{{template \"r\" .nums}}"
+    },
+    {
+      "template": "{{define \"T\"}}{{$.name}}/{{.name}}{{end}}{{template \"T\" .user}}"
+    },
+    {
+      "template": "{{$x := 1}}{{define \"T\"}}{{$x}}{{end}}{{template \"T\"}}"
+    },
+    {
+      "template": "{{define \"a\"}}x{{end}}{{define \"a\"}}{{end}}{{template \"a\"}}"
+    },
+    {
+      "template": "{{define \"a\"}}x{{end}}{{define \"a\"}}y{{end}}"
+    },
+    {
+      "template": "{{define \"a\"}}  {{end}}{{define \"a\"}}y{{end}}{{template \"a\"}}"
+    },
+    {
+      "template": "{{define \"a\"}}A{{template \"b\" .}}{{end}}{{define \"b\"}}B{{.n}}{{end}}{{template \"a\" .}}"
+    },
+    {
+      "template": "{{define \"loop\"}}{{template \"loop\"}}{{end}}{{template \"loop\"}}"
+    },
+    {
+      "template": "{{define \"T\"}}{{.missing.x}}{{end}}a\n{{template \"T\" .title}}"
+    },
+    {
+      "template": "{{define \"T\"}}\n {{.x}}{{end}}{{template \"T\" .n}}"
+    },
+    {
+      "template": "{{template \"T\" 1 2}}{{define \"T\"}}{{end}}"
+    },
+    {
+      "template": "{{template .title}}"
+    },
+    {
+      "template": "{{define \"T\"}}{{.}}{{end}}{{template \"T\" 5}}|{{template \"T\" \"s\"}}|{{template \"T\" .list}}|{{template \"T\" nil}}"
+    },
+    {
+      "template": "{{define \"item\"}}<li>{{.}}</li>{{end}}<ul>{{range .list}}{{template \"item\" .}}{{end}}</ul>"
+    },
+    {
+      "template": "{{define}}"
+    },
+    {
+      "template": "{{define \"x\"}}"
+    },
+    {
+      "template": "{{block}}"
+    },
+    {
+      "template": "{{block \"x\"}}{{end}}"
+    },
+    {
+      "template": "{{template}}"
+    },
+    {
+      "template": "  {{define \"a\"}}x{{end}}  "
+    },
+    {
+      "template": "{{define \"test\"}}inner{{end}}"
+    },
+    {
+      "template": "{{template \"header\" .title}}|{{template \"footer\" .}}",
+      "templates": {
+        "header": "<h1>{{.}}</h1>",
+        "footer": "{{.n}} items{{template \"header\" \"nested\"}}"
+      }
+    },
+    {
+      "template": "{{template \"T\" .}}",
+      "templates": {
+        "T": "{{define \"U\"}}u{{.title}}{{end}}t{{template \"U\" .}}"
+      }
+    },
+    {
+      "template": "{{template \"bad\" .}}",
+      "templates": {
+        "bad": "line1\nline2 {{.title.nope}}"
+      }
+    },
+    {
+      "template": "x",
+      "templates": {
+        "bad": "{{nope}}"
+      }
+    },
+    {
+      "template": "{{block \"content\" .}}default{{end}}",
+      "templates": {
+        "content": "custom {{.title}}"
+      }
+    },
+    {
+      "template": "{{template \"layout\" .}}{{define \"body\"}}B:{{.title}}{{end}}",
+      "templates": {
+        "layout": "<{{block \"body\" .}}fallback{{end}}>"
+      }
+    },
+    {
+      "template": "{{.title | printf \"%s!\"}}"
+    },
+    {
+      "template": "{{\"a\" | printf \"%s-%s\" \"b\"}}"
+    },
+    {
+      "template": "{{.title | len}}"
+    },
+    {
+      "template": "{{.list | len | printf \"%03d\"}}"
+    },
+    {
+      "template": "{{(len .list) | print}}"
+    },
+    {
+      "template": "{{.title | .user.name}}"
+    },
+    {
+      "template": "{{1 | 2}}"
+    },
+    {
+      "template": "{{.title | upper | printf \"%q\"}}"
+    },
+    {
+      "template": "{{upper .title}}"
+    },
+    {
+      "template": "{{add 1 2}}"
+    },
+    {
+      "template": "{{add .n (len .list)}}"
+    },
+    {
+      "template": "{{repeat \"ab\" 3}}"
+    },
+    {
+      "template": "{{list 1 \"a\" nil}}"
+    },
+    {
+      "template": "{{range list 1 2 3}}{{.}}{{end}}"
+    },
+    {
+      "template": "{{fail \"boom\"}}"
+    },
+    {
+      "template": "a\nb {{.title | fail}}"
+    },
+    {
+      "template": "{{upper}}"
+    },
+    {
+      "template": "{{1 | add 2 | add 3}}"
+    },
+    {
+      "template": "{{len (list 1 2)}}"
+    },
+    {
+      "template": "{{index (list 1 2) 1}}"
+    },
+    {
+      "template": "{{nope}}"
+    },
+    {
+      "template": "{{.title | nope}}"
+    },
+    {
+      "template": "{{(index .users 0).name}}"
+    },
+    {
+      "template": "{{(.user).address.city}}"
+    },
+    {
+      "template": "{{(index .users 5).name}}"
+    },
+    {
+      "template": "{{(index .matrix 1)}}"
+    },
+    {
+      "template": "{{(.user.address).city | upper}}"
+    },
+    {
+      "template": "{{((.user)).name}}"
+    },
+    {
+      "template": "{{(print 1 2)}}"
+    },
+    {
+      "template": "{{(.title)}}"
+    },
+    {
+      "template": "{{.title 1}}"
+    },
+    {
+      "template": "{{$x := 1}}{{$x 2}}"
+    },
+    {
+      "template": "{{1 2}}"
+    },
+    {
+      "template": "{{. 1}}"
+    },
+    {
+      "template": "{{(.title) 1}}"
+    },
+    {
+      "template": "{{\"a\" 1}}"
+    },
+    {
+      "template": "{{true 1}}"
+    },
+    {
+      "template": "{{.user.name 1}}"
+    },
+    {
+      "template": "{{1 | .title}}"
+    },
+    {
+      "template": "{{$x := 1}}{{2 | $x}}"
+    },
+    {
+      "template": "{{1 | (.title)}}"
+    },
+    {
+      "template": "{{.user.name | print \"hi \"}}"
+    },
+    {
+      "template": "{{$u := .user}}{{$u.name | upper}}"
+    },
+    {
+      "template": "{{$u := .user}}{{$u.name 1}}"
+    },
+    {
+      "template": "{{.map.constructor}}|{{.map.__proto__}}|{{.map.toString}}|{{.map.hasOwnProperty}}|{{.map.length}}"
+    },
+    {
+      "template": "{{.list.constructor}}"
+    },
+    {
+      "template": "{{.title.constructor}}"
+    },
+    {
+      "template": "{{.title.length}}"
+    },
+    {
+      "template": "{{index .list 1}}"
+    },
+    {
+      "template": "{{index .map \"b\"}}"
+    },
+    {
+      "template": "{{index .matrix 1 0}}"
+    },
+    {
+      "template": "{{index .list 10}}"
+    },
+    {
+      "template": "{{index .list -1}}"
+    },
+    {
+      "template": "{{index .list 3}}"
+    },
+    {
+      "template": "{{index .map \"zz\"}}"
+    },
+    {
+      "template": "{{index .title 1}}"
+    },
+    {
+      "template": "{{index .list \"x\"}}"
+    },
+    {
+      "template": "{{index .map 1}}"
+    },
+    {
+      "template": "{{index .nothing 0}}"
+    },
+    {
+      "template": "{{index .missing 0}}"
+    },
+    {
+      "template": "{{index .n 0}}"
+    },
+    {
+      "template": "{{index .list}}"
+    },
+    {
+      "template": "{{index .list nil}}"
+    },
+    {
+      "template": "{{index .list 1.5}}"
+    },
+    {
+      "template": "{{index .users 1 \"name\"}}"
+    },
+    {
+      "template": "{{index .user \"address\" \"city\"}}"
+    },
+    {
+      "template": "{{index}}"
+    },
+    {
+      "template": "{{index .map nil}}"
+    },
+    {
+      "template": "{{index .list true}}"
+    },
+    {
+      "template": "{{.list | index}}"
+    },
+    {
+      "template": "{{1 | index .list}}"
+    },
+    {
+      "template": "{{index .user.tags 0}}"
+    },
+    {
+      "template": "{{index .matrix 0 5}}"
+    },
+    {
+      "template": "{{index .map \"a\" 0}}"
+    },
+    {
+      "template": "{{slice .list 1}}"
+    },
+    {
+      "template": "{{slice .list 1 2}}"
+    },
+    {
+      "template": "{{slice .title 1 3}}"
+    },
+    {
+      "template": "{{slice .list 0 2 3}}"
+    },
+    {
+      "template": "{{slice .title 0 1 2}}"
+    },
+    {
+      "template": "{{slice .list 2 1}}"
+    },
+    {
+      "template": "{{slice .list 4}}"
+    },
+    {
+      "template": "{{slice .n 1}}"
+    },
+    {
+      "template": "{{slice .list}}"
+    },
+    {
+      "template": "{{slice .list 1 2 3 4}}"
+    },
+    {
+      "template": "{{slice .title}}"
+    },
+    {
+      "template": "{{slice .title 5}}"
+    },
+    {
+      "template": "{{slice .title 6}}"
+    },
+    {
+      "template": "{{slice .list 3}}"
+    },
+    {
+      "template": "{{slice .nothing 1}}"
+    },
+    {
+      "template": "{{slice .map 1}}"
+    },
+    {
+      "template": "{{slice .list -1}}"
+    },
+    {
+      "template": "{{slice .list 1 5}}"
+    },
+    {
+      "template": "{{slice .list 0 1 5}}"
+    },
+    {
+      "template": "{{slice .list 1 1}}"
+    },
+    {
+      "template": "{{slice .list \"a\"}}"
+    },
+    {
+      "template": "{{slice .list 1 2 1}}"
+    },
+    {
+      "template": "{{slice}}"
+    },
+    {
+      "template": "{{len .list}} {{len .title}} {{len .map}} {{len .none}} {{len .empty}} {{len .emptyMap}}"
+    },
+    {
+      "template": "{{len .n}}"
+    },
+    {
+      "template": "{{len .nothing}}"
+    },
+    {
+      "template": "{{len .missing}}"
+    },
+    {
+      "template": "{{len}}"
+    },
+    {
+      "template": "{{len .list .list}}"
+    },
+    {
+      "template": "{{len .yes}}"
+    },
+    {
+      "template": "{{len \"abc\"}}"
+    },
+    {
+      "template": "{{len nil}}"
+    },
+    {
+      "template": "{{print 1 2 \"a\" \"b\" 3 4}}"
+    },
+    {
+      "template": "{{println 1 \"a\"}}|"
+    },
+    {
+      "template": "{{print}}|{{println}}|"
+    },
+    {
+      "template": "{{print .list .map}}"
+    },
+    {
+      "template": "{{print .nothing}}"
+    },
+    {
+      "template": "{{print true 1.5}}"
+    },
+    {
+      "template": "{{print .missing}}"
+    },
+    {
+      "template": "{{print \"a\" 1 2 \"b\" \"c\" 3.5 4.5}}"
+    },
+    {
+      "template": "{{print .list .list}}"
+    },
+    {
+      "template": "{{println .list .map .n}}"
+    },
+    {
+      "template": "{{print .pi .big .small}}"
+    },
+    {
+      "template": "{{print 1 nil 2}}"
+    },
+    {
+      "template": "{{print nil nil}}"
+    },
+    {
+      "template": "{{print .title .title}}"
+    },
+    {
+      "template": "{{print 'a' \"b\"}}"
+    },
+    {
+      "template": "{{println \"a\" \"b\"}}"
+    },
+    {
+      "template": "{{print .users}}"
+    },
+    {
+      "template": "{{print .mixed}}"
+    },
+    {
+      "template": "{{print true false}}"
+    },
+    {
+      "template": "{{print \"\" 1 \"\" 2}}"
+    },
+    {
+      "template": "{{printf \"%d|%5d|%-5d|%05d|%+d|%x|%X|%o|%b|%c|%U|%q|% d|%#x|%#o|%3c|%-4q|\" 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65 65}}"
+    },
+    {
+      "template": "{{printf \"%d|%5d|%-5d|%05d|%+d|%x|%X|% d|%+05d|%.3d|%8.3d|%-8.3d|\" -42 -42 -42 -42 -42 -42 -42 -42 -42 -42 -42 -42}}"
+    },
+    {
+      "template": "{{printf \"%s|%10s|%-10s|%.2s|%q|%x|%X|% x|%#x|%5.1s|%v|%010s|%#q|\" \"hello\" \"hello\" \"hello\" \"hello\" \"hello\" \"hello\" \"hello\" \"hello\" \"hello\" \"hello\" \"hello\" \"hello\" \"hello\"}}"
+    },
+    {
+      "template": "{{printf \"%f|%.2f|%8.3f|%-8.3f|%08.3f|%+.1f|%e|%E|%.2e|%g|%G|%.3g|%v|%.0f|% f|%6.2f%%|%10.4v|\" .pi .pi .pi .pi .pi .pi .pi .pi .pi .pi .pi .pi .pi .pi .pi .pi .pi}}"
+    },
+    {
+      "template": "{{printf \"%f|%e|%g|%v|%.2f|%.3g|%G|\" .big .big .big .big .big .big .big}}"
+    },
+    {
+      "template": "{{printf \"%f|%e|%g|%v|%.2f|%.3g|%.10f|\" .small .small .small .small .small .small .small}}"
+    },
+    {
+      "template": "{{printf \"%f|%e|%g|%v|%.2f|%.0f|%.1f|\" .half .half .half .half .half .half .half}}"
+    },
+    {
+      "template": "{{printf \"%.1f|%.1f|%.1f|%.0f|%.0f|%.2f|%.2f|%.3f\" 0.25 0.35 -0.25 1.5 2.5 1.005 2.675 1e-7}}"
+    },
+    {
+      "template": "{{printf \"%g|%g|%g|%g|%g|%g|%e|%.3e|%g\" 100000.5 1000000.5 0.0001 0.00001 1.5e21 1.5e-7 0.0 123456.789 1e-320}}"
+    },
+    {
+      "template": "{{printf \"%t|%5t|%-6t|%v|%q|%d|%s\" true false true false true true false}}"
+    },
+    {
+      "template": "{{printf \"%v|%+v|%#v|%s|%d|%q\" .list .list .list .list .list .list}}"
+    },
+    {
+      "template": "{{printf \"%v|%d|%s|%x|%5d|%q\" .nums .nums .nums .nums .nums .nums}}"
+    },
+    {
+      "template": "{{printf \"%v|%+v|%s|%d\" .map .map .map .map}}"
+    },
+    {
+      "template": "{{printf \"%v|%s|%d\" .mixed .mixed .mixed}}"
+    },
+    {
+      "template": "{{printf \"%v|%s|%d|%q|%t|%x\" nil nil nil nil nil nil}}"
+    },
+    {
+      "template": "{{printf \"%v|%s|%v\" .nothing .missing .users}}"
+    },
+    {
+      "template": "{{printf \"%T|%T|%T|%T|%T|%T|%T|%T|%T\" 1 1.5 \"s\" true nil .list .map .n .pi}}"
+    },
+    {
+      "template": "{{printf \"%d|%s|%d|%z|%!|%d\" \"hi\" 1 1.5 1 2}}"
+    },
+    {
+      "template": "{{printf \"%d %d\" 1}}"
+    },
+    {
+      "template": "{{printf \"%d\" 1 2 \"x\"}}"
+    },
+    {
+      "template": "{{printf \"no verbs\" 1}}"
+    },
+    {
+      "template": "{{printf \"%\"}}"
+    },
+    {
+      "template": "{{printf \"100%%\"}}"
+    },
+    {
+      "template": "{{printf \"%s\"}}"
+    },
+    {
+      "template": "{{printf}}"
+    },
+    {
+      "template": "{{printf 1}}"
+    },
+    {
+      "template": "{{printf .title}}"
+    },
+    {
+      "template": "{{printf \"%*d|%-*d|%.*f|%[2]d %[1]d|%[1]d %[1]d|%[5]d|%[1]s %d\" 5 42 5 42 2 .pi 1 2 3.14159 2 8}}"
+    },
+    {
+      "template": "{{printf \"%*d|%[2]d %[1]d|%[1]d %[1]d|\" 5 42 1 2 7}}"
+    },
+    {
+      "template": "{{printf \"%[3]*.[2]*[1]f|%[2]d %d|%[9]d|%[0]d|%[x]d|\" 3.14159 2 8}}"
+    },
+    {
+      "template": "{{printf \"%c|%c|%U|%#U|%q|%x|%X|%o|%b|%08b|%#b|%c\" 0x65e5 0x1F600 0x65e5 0x65e5 0x65e5 255 255 8 5 5 5 -1}}"
+    },
+    {
+      "template": "{{printf \"%5v|%-5v|%05v|%v|%v|%6.2v|%+v|%v\" 42 42 42 -1 0 3.14159 7 \"s\"}}"
+    },
+    {
+      "template": "{{printf \"%s %s\" .title .user.name | printf \"%q\"}}"
+    },
+    {
+      "template": "{{printf \"%v %v\" .yes .n}}"
+    },
+    {
+      "template": "{{printf \"%3d|%-3d|%03d\" 12345 12345 12345}}"
+    },
+    {
+      "template": "{{printf \"%x|%X|%x|% X|%#X\" \"\\u00e9\\x00\" \"hi\" \"\" \"hi\" \"hi\"}}"
+    },
+    {
+      "template": "{{printf \"%q|%q|%q|%+q|%#q|%#q\" \"a\\tb\" \"\\u00e9\\u2028\" \"\\\"\" \"\\u00e9\" \"a`b\" \"x\\ny\"}}"
+    },
+    {
+      "template": "{{printf \"%v|%s\" (list 1 (list 2 3) \"x\") (list \"a\" (list \"b\"))}}"
+    },
+    {
+      "template": "{{printf \"%v\" .user}}"
+    },
+    {
+      "template": "{{printf \"%6.2f|%-8s|%8s|\" 3.14159 \"ab\" \"cd\"}}"
+    },
+    {
+      "template": "{{printf \"%.\" 5}}"
+    },
+    {
+      "template": "{{printf \"%5.\" 5}}"
+    },
+    {
+      "template": "{{printf \"%[]\" 5}}"
+    },
+    {
+      "template": "{{printf \"%.*d|%.*d|\" -1 5 \"x\" 5}}"
+    },
+    {
+      "template": "{{printf \"%-*d|%0*d|\" -3 1 -3 1}}"
+    },
+    {
+      "template": "{{printf \"%99999999999d|\" 5}}"
+    },
+    {
+      "template": "{{printf \"%.99999999f|\" 5.5}}"
+    },
+    {
+      "template": "{{printf \"%[99999999999]d|\" 5}}"
+    },
+    {
+      "template": "{{printf \"%+v|%+v|%+v|%+v|%#v\" 1.5 (list 1.5) (list .pi .n) 7 1.5}}"
+    },
+    {
+      "template": "{{printf \"%+z|%#z|%+z\" 1 (list \"a\") 1.5}}"
+    },
+    {
+      "template": "{{printf \"%.1200f|%.1200e|%.1200g\" 1e-320 1e-320 1e-320}}"
+    },
+    {
+      "template": "{{printf \"%.1200f|%.1200e\" 0.1 1.7e308}}"
+    },
+    {
+      "template": "{{printf \"%e|%g|%f\" 0.0 1.0 2.0}}"
+    },
+    {
+      "template": "{{printf \"%d|%+d|%x\" 0 0 0}}"
+    },
+    {
+      "template": "{{printf \"%08.3f|%+08.3f|%-8.3f|% 8.3f\" -3.14159 3.14159 -3.14159 3.14159}}"
+    },
+    {
+      "template": "{{printf \"%d%%|%5%|%-5%|\" 50}}"
+    },
+    {
+      "template": "{{printf \"%2$d\" 1 2}}"
+    },
+    {
+      "template": "{{printf \"%.f|%5.f|%.d|%.s|\" 2.5 3.5 0 \"abc\"}}"
+    },
+    {
+      "template": "{{eq 1 1}} {{eq 1 2}} {{eq \"a\" \"a\"}} {{eq .n 3}} {{eq .title \"Hello\"}} {{eq 1 2 3 1}} {{eq 1 2 3}} {{ne 1 2}} {{ne 1 1}}"
+    },
+    {
+      "template": "{{lt 1 2}} {{lt 2 1}} {{le 2 2}} {{le 3 2}} {{gt 2 1}} {{gt 1 2}} {{ge 1 2}} {{ge 2 2}} {{lt \"a\" \"b\"}} {{gt \"a\" \"b\"}} {{lt 1.5 2.5}} {{ge .pi 3.0}} {{lt .neg .zero}}"
+    },
+    {
+      "template": "{{eq true true}} {{eq true false}} {{eq .yes true}} {{ne .yes .no}}"
+    },
+    {
+      "template": "{{eq .nothing nil}} {{eq .missing nil}} {{eq nil nil}} {{eq .nothing .nothing}} {{eq .title nil}} {{eq 1 nil}} {{eq nil 1}} {{ne .nothing nil}} {{ne .title nil}}"
+    },
+    {
+      "template": "{{eq 1 \"a\"}}"
+    },
+    {
+      "template": "{{eq \"a\" 1}}"
+    },
+    {
+      "template": "{{eq true 1}}"
+    },
+    {
+      "template": "{{lt 1 \"a\"}}"
+    },
+    {
+      "template": "{{lt true false}}"
+    },
+    {
+      "template": "{{eq .list .list}}"
+    },
+    {
+      "template": "{{eq .map .map}}"
+    },
+    {
+      "template": "{{eq .list nil}} {{eq .map nil}} {{eq nil .list}}"
+    },
+    {
+      "template": "{{eq}}"
+    },
+    {
+      "template": "{{eq 1}}"
+    },
+    {
+      "template": "{{ne 1}}"
+    },
+    {
+      "template": "{{ne 1 2 3}}"
+    },
+    {
+      "template": "{{lt .nothing 1}}"
+    },
+    {
+      "template": "{{lt 1 .nothing}}"
+    },
+    {
+      "template": "{{lt 1}}"
+    },
+    {
+      "template": "{{lt .list .list}}"
+    },
+    {
+      "template": "{{gt \"a\" 1}}"
+    },
+    {
+      "template": "{{le true true}}"
+    },
+    {
+      "template": "{{ge .nothing .nothing}}"
+    },
+    {
+      "template": "{{1 | eq 1}} {{2 | lt 1}} {{.n | eq 3}} {{\"b\" | gt \"a\"}}"
+    },
+    {
+      "template": "{{eq .user.name \"Ada\" \"Bob\"}} {{eq .user.name \"Bob\" \"Ada\"}} {{eq .user.name \"x\" \"y\"}}"
+    },
+    {
+      "template": "{{eq 1 2 \"a\"}}"
+    },
+    {
+      "template": "{{eq 1 1 \"a\"}}"
+    },
+    {
+      "template": "{{eq \"\" .empty}} {{eq 'a' 97}} {{lt 'a' 'b'}} {{eq .pi 3.14159}} {{eq -0.25 -0.25}}"
+    },
+    {
+      "template": "{{eq .list 1}}"
+    },
+    {
+      "template": "{{eq 1 .list}}"
+    },
+    {
+      "template": "{{eq .user .user}}"
+    },
+    {
+      "template": "{{ne .list .list}}"
+    },
+    {
+      "template": "{{lt \"abc\" \"abd\"}} {{lt \"Z\" \"a\"}} {{le \"a\" \"a\"}} {{gt \"b\" \"abc\"}}"
+    },
+    {
+      "template": "{{html .html}}"
+    },
+    {
+      "template": "{{.html | html}}"
+    },
+    {
+      "template": "{{html \"a\" 1 \"<\"}}"
+    },
+    {
+      "template": "{{html}}"
+    },
+    {
+      "template": "{{html .n}}"
+    },
+    {
+      "template": "{{html nil}}"
+    },
+    {
+      "template": "{{html .list}}"
+    },
+    {
+      "template": "{{html \"a\\x00b\"}}"
+    },
+    {
+      "template": "{{html 1 2}}"
+    },
+    {
+      "template": "{{html \"<\" \">\"}}"
+    },
+    {
+      "template": "{{html .nothing}}"
+    },
+    {
+      "template": "{{html .missing}}"
+    },
+    {
+      "template": "{{html \"plain\"}}"
+    },
+    {
+      "template": "{{js .js}}"
+    },
+    {
+      "template": "{{js \"\\u2028 </script> \\x01\\x1f \\u00e9 \\U0001F600 \\U000E0001 =&'\"}}"
+    },
+    {
+      "template": "{{js 1 2}}"
+    },
+    {
+      "template": "{{js \"a\" \"<\"}}"
+    },
+    {
+      "template": "{{js}}"
+    },
+    {
+      "template": "{{js .list}}"
+    },
+    {
+      "template": "{{js \"\\x7f\\u0080\\u00a0\\ufeff\"}}"
+    },
+    {
+      "template": "{{urlquery .url}}"
+    },
+    {
+      "template": "{{urlquery \"a\" \"b\"}}"
+    },
+    {
+      "template": "{{urlquery 1 2}}"
+    },
+    {
+      "template": "{{urlquery}}"
+    },
+    {
+      "template": "{{urlquery \"\\U0001F600 -_.~ +%\"}}"
+    },
+    {
+      "template": "{{.url | urlquery | printf \"?q=%s\"}}"
+    },
+    {
+      "template": "{{.missing}}",
+      "options": ["missingkey=default"]
+    },
+    {
+      "template": "{{.user.zip}}",
+      "options": ["missingkey=default"]
+    },
+    {
+      "template": "{{.user.zip.code}}",
+      "options": ["missingkey=default"]
+    },
+    {
+      "template": "{{.title}}",
+      "options": ["missingkey=default"]
+    },
+    {
+      "template": "{{.nothing}}",
+      "options": ["missingkey=default"]
+    },
+    {
+      "template": "{{index .map \"zz\"}}",
+      "options": ["missingkey=default"]
+    },
+    {
+      "template": "{{with .missing}}a{{else}}b{{end}}",
+      "options": ["missingkey=default"]
+    },
+    {
+      "template": "{{if .user.zip}}a{{else}}b{{end}}",
+      "options": ["missingkey=default"]
+    },
+    {
+      "template": "{{range .missing}}{{end}}ok",
+      "options": ["missingkey=default"]
+    },
+    {
+      "template": "{{$.missing}}",
+      "options": ["missingkey=default"]
+    },
+    {
+      "template": "{{.nothing.x}}",
+      "options": ["missingkey=default"]
+    },
+    {
+      "template": "{{print .missing}}",
+      "options": ["missingkey=default"]
+    },
+    {
+      "template": "{{.x}}",
+      "options": ["missingkey=default"],
+      "data": null
+    },
+    {
+      "template": "{{.}}",
+      "options": ["missingkey=default"],
+      "data": null
+    },
+    {
+      "template": "{{.x.y}}",
+      "options": ["missingkey=default"],
+      "data": {}
+    },
+    {
+      "template": "{{.missing}}",
+      "options": ["missingkey=invalid"]
+    },
+    {
+      "template": "{{.user.zip}}",
+      "options": ["missingkey=invalid"]
+    },
+    {
+      "template": "{{.user.zip.code}}",
+      "options": ["missingkey=invalid"]
+    },
+    {
+      "template": "{{.title}}",
+      "options": ["missingkey=invalid"]
+    },
+    {
+      "template": "{{.nothing}}",
+      "options": ["missingkey=invalid"]
+    },
+    {
+      "template": "{{index .map \"zz\"}}",
+      "options": ["missingkey=invalid"]
+    },
+    {
+      "template": "{{with .missing}}a{{else}}b{{end}}",
+      "options": ["missingkey=invalid"]
+    },
+    {
+      "template": "{{if .user.zip}}a{{else}}b{{end}}",
+      "options": ["missingkey=invalid"]
+    },
+    {
+      "template": "{{range .missing}}{{end}}ok",
+      "options": ["missingkey=invalid"]
+    },
+    {
+      "template": "{{$.missing}}",
+      "options": ["missingkey=invalid"]
+    },
+    {
+      "template": "{{.nothing.x}}",
+      "options": ["missingkey=invalid"]
+    },
+    {
+      "template": "{{print .missing}}",
+      "options": ["missingkey=invalid"]
+    },
+    {
+      "template": "{{.x}}",
+      "options": ["missingkey=invalid"],
+      "data": null
+    },
+    {
+      "template": "{{.}}",
+      "options": ["missingkey=invalid"],
+      "data": null
+    },
+    {
+      "template": "{{.x.y}}",
+      "options": ["missingkey=invalid"],
+      "data": {}
+    },
+    {
+      "template": "{{.missing}}",
+      "options": ["missingkey=zero"]
+    },
+    {
+      "template": "{{.user.zip}}",
+      "options": ["missingkey=zero"]
+    },
+    {
+      "template": "{{.user.zip.code}}",
+      "options": ["missingkey=zero"]
+    },
+    {
+      "template": "{{.title}}",
+      "options": ["missingkey=zero"]
+    },
+    {
+      "template": "{{.nothing}}",
+      "options": ["missingkey=zero"]
+    },
+    {
+      "template": "{{index .map \"zz\"}}",
+      "options": ["missingkey=zero"]
+    },
+    {
+      "template": "{{with .missing}}a{{else}}b{{end}}",
+      "options": ["missingkey=zero"]
+    },
+    {
+      "template": "{{if .user.zip}}a{{else}}b{{end}}",
+      "options": ["missingkey=zero"]
+    },
+    {
+      "template": "{{range .missing}}{{end}}ok",
+      "options": ["missingkey=zero"]
+    },
+    {
+      "template": "{{$.missing}}",
+      "options": ["missingkey=zero"]
+    },
+    {
+      "template": "{{.nothing.x}}",
+      "options": ["missingkey=zero"]
+    },
+    {
+      "template": "{{print .missing}}",
+      "options": ["missingkey=zero"]
+    },
+    {
+      "template": "{{.x}}",
+      "options": ["missingkey=zero"],
+      "data": null
+    },
+    {
+      "template": "{{.}}",
+      "options": ["missingkey=zero"],
+      "data": null
+    },
+    {
+      "template": "{{.x.y}}",
+      "options": ["missingkey=zero"],
+      "data": {}
+    },
+    {
+      "template": "{{.missing}}",
+      "options": ["missingkey=error"]
+    },
+    {
+      "template": "{{.user.zip}}",
+      "options": ["missingkey=error"]
+    },
+    {
+      "template": "{{.user.zip.code}}",
+      "options": ["missingkey=error"]
+    },
+    {
+      "template": "{{.title}}",
+      "options": ["missingkey=error"]
+    },
+    {
+      "template": "{{.nothing}}",
+      "options": ["missingkey=error"]
+    },
+    {
+      "template": "{{index .map \"zz\"}}",
+      "options": ["missingkey=error"]
+    },
+    {
+      "template": "{{with .missing}}a{{else}}b{{end}}",
+      "options": ["missingkey=error"]
+    },
+    {
+      "template": "{{if .user.zip}}a{{else}}b{{end}}",
+      "options": ["missingkey=error"]
+    },
+    {
+      "template": "{{range .missing}}{{end}}ok",
+      "options": ["missingkey=error"]
+    },
+    {
+      "template": "{{$.missing}}",
+      "options": ["missingkey=error"]
+    },
+    {
+      "template": "{{.nothing.x}}",
+      "options": ["missingkey=error"]
+    },
+    {
+      "template": "{{print .missing}}",
+      "options": ["missingkey=error"]
+    },
+    {
+      "template": "{{.x}}",
+      "options": ["missingkey=error"],
+      "data": null
+    },
+    {
+      "template": "{{.}}",
+      "options": ["missingkey=error"],
+      "data": null
+    },
+    {
+      "template": "{{.x.y}}",
+      "options": ["missingkey=error"],
+      "data": {}
+    },
+    {
+      "template": "{{.}}",
+      "data": "str"
+    },
+    {
+      "template": "{{.x}}",
+      "data": "str"
+    },
+    {
+      "template": "{{if .}}T{{else}}F{{end}}",
+      "data": "str"
+    },
+    {
+      "template": "{{len .}}",
+      "data": "str"
+    },
+    {
+      "template": "{{range .}}[{{.}}]{{else}}E{{end}}",
+      "data": "str"
+    },
+    {
+      "template": "{{$}}|{{printf \"%v %T\" . .}}",
+      "data": "str"
+    },
+    {
+      "template": "{{.}}",
+      "data": 42
+    },
+    {
+      "template": "{{.x}}",
+      "data": 42
+    },
+    {
+      "template": "{{if .}}T{{else}}F{{end}}",
+      "data": 42
+    },
+    {
+      "template": "{{len .}}",
+      "data": 42
+    },
+    {
+      "template": "{{range .}}[{{.}}]{{else}}E{{end}}",
+      "data": 42
+    },
+    {
+      "template": "{{$}}|{{printf \"%v %T\" . .}}",
+      "data": 42
+    },
+    {
+      "template": "{{.}}",
+      "data": 1.5
+    },
+    {
+      "template": "{{.x}}",
+      "data": 1.5
+    },
+    {
+      "template": "{{if .}}T{{else}}F{{end}}",
+      "data": 1.5
+    },
+    {
+      "template": "{{len .}}",
+      "data": 1.5
+    },
+    {
+      "template": "{{range .}}[{{.}}]{{else}}E{{end}}",
+      "data": 1.5
+    },
+    {
+      "template": "{{$}}|{{printf \"%v %T\" . .}}",
+      "data": 1.5
+    },
+    {
+      "template": "{{.}}",
+      "data": [1, 2]
+    },
+    {
+      "template": "{{.x}}",
+      "data": [1, 2]
+    },
+    {
+      "template": "{{if .}}T{{else}}F{{end}}",
+      "data": [1, 2]
+    },
+    {
+      "template": "{{len .}}",
+      "data": [1, 2]
+    },
+    {
+      "template": "{{range .}}[{{.}}]{{else}}E{{end}}",
+      "data": [1, 2]
+    },
+    {
+      "template": "{{$}}|{{printf \"%v %T\" . .}}",
+      "data": [1, 2]
+    },
+    {
+      "template": "{{.}}",
+      "data": null
+    },
+    {
+      "template": "{{.x}}",
+      "data": null
+    },
+    {
+      "template": "{{if .}}T{{else}}F{{end}}",
+      "data": null
+    },
+    {
+      "template": "{{len .}}",
+      "data": null
+    },
+    {
+      "template": "{{range .}}[{{.}}]{{else}}E{{end}}",
+      "data": null
+    },
+    {
+      "template": "{{$}}|{{printf \"%v %T\" . .}}",
+      "data": null
+    },
+    {
+      "template": "{{.}}",
+      "data": true
+    },
+    {
+      "template": "{{.x}}",
+      "data": true
+    },
+    {
+      "template": "{{if .}}T{{else}}F{{end}}",
+      "data": true
+    },
+    {
+      "template": "{{len .}}",
+      "data": true
+    },
+    {
+      "template": "{{range .}}[{{.}}]{{else}}E{{end}}",
+      "data": true
+    },
+    {
+      "template": "{{$}}|{{printf \"%v %T\" . .}}",
+      "data": true
+    },
+    {
+      "template": "{{.}}",
+      "data": {}
+    },
+    {
+      "template": "{{.x}}",
+      "data": {}
+    },
+    {
+      "template": "{{if .}}T{{else}}F{{end}}",
+      "data": {}
+    },
+    {
+      "template": "{{len .}}",
+      "data": {}
+    },
+    {
+      "template": "{{range .}}[{{.}}]{{else}}E{{end}}",
+      "data": {}
+    },
+    {
+      "template": "{{$}}|{{printf \"%v %T\" . .}}",
+      "data": {}
+    },
+    {
+      "template": "{{.}}",
+      "data": []
+    },
+    {
+      "template": "{{.x}}",
+      "data": []
+    },
+    {
+      "template": "{{if .}}T{{else}}F{{end}}",
+      "data": []
+    },
+    {
+      "template": "{{len .}}",
+      "data": []
+    },
+    {
+      "template": "{{range .}}[{{.}}]{{else}}E{{end}}",
+      "data": []
+    },
+    {
+      "template": "{{$}}|{{printf \"%v %T\" . .}}",
+      "data": []
+    },
+    {
+      "template": "{{.}}",
+      "data": {
+        "a": {
+          "b": [
+            10,
+            {
+              "c": "deep"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "{{.x}}",
+      "data": {
+        "a": {
+          "b": [
+            10,
+            {
+              "c": "deep"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "{{if .}}T{{else}}F{{end}}",
+      "data": {
+        "a": {
+          "b": [
+            10,
+            {
+              "c": "deep"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "{{len .}}",
+      "data": {
+        "a": {
+          "b": [
+            10,
+            {
+              "c": "deep"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "{{range .}}[{{.}}]{{else}}E{{end}}",
+      "data": {
+        "a": {
+          "b": [
+            10,
+            {
+              "c": "deep"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "{{$}}|{{printf \"%v %T\" . .}}",
+      "data": {
+        "a": {
+          "b": [
+            10,
+            {
+              "c": "deep"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "{{(index .a.b 1).c}}|{{index .a.b 0}}|{{index .a \"b\" 1 \"c\"}}|{{with index .a.b 1}}{{.c}}{{end}}",
+      "data": {
+        "a": {
+          "b": [
+            10,
+            {
+              "c": "deep"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "template": "{{"
+    },
+    {
+      "template": "{{.title"
+    },
+    {
+      "template": "{{end}}"
+    },
+    {
+      "template": "{{else}}"
+    },
+    {
+      "template": "{{if}}"
+    },
+    {
+      "template": "{{if .x}}"
+    },
+    {
+      "template": "{{if .x}}{{else}}"
+    },
+    {
+      "template": "{{range}}"
+    },
+    {
+      "template": "{{with}}"
+    },
+    {
+      "template": "{{\"unterminated}}"
+    },
+    {
+      "template": "{{`raw}}"
+    },
+    {
+      "template": "{{.a .}}"
+    },
+    {
+      "template": "{{.a..b}}"
+    },
+    {
+      "template": "{{.a.}}"
+    },
+    {
+      "template": "{{$}}{{$x}}"
+    },
+    {
+      "template": "{{1 +}}"
+    },
+    {
+      "template": "{{(1}}"
+    },
+    {
+      "template": "{{1)}}"
+    },
+    {
+      "template": "{{'ab'}}"
+    },
+    {
+      "template": "{{'}}"
+    },
+    {
+      "template": "{{1e}}"
+    },
+    {
+      "template": "{{0x}}"
+    },
+    {
+      "template": "{{.title | }}"
+    },
+    {
+      "template": "{{| .title}}"
+    },
+    {
+      "template": "{{.title || len}}"
+    },
+    {
+      "template": "a\n{{if .x}}\n{{nope}}"
+    },
+    {
+      "template": "a\n\n{{range .list}}\nb"
+    },
+    {
+      "template": "{{if .x}}a{{else}}b{{else}}c{{end}}"
+    },
+    {
+      "template": "{{if .x}}a{{else if}}b{{end}}"
+    },
+    {
+      "template": "{{range .x}}{{else}}{{else}}{{end}}"
+    },
+    {
+      "template": "{{with .x}}{{else if .y}}{{end}}"
+    },
+    {
+      "template": "{{if .x}}{{else with .y}}{{end}}"
+    },
+    {
+      "template": "{{if .x}}{{end}}{{end}}"
+    },
+    {
+      "template": "{{end}}x"
+    },
+    {
+      "template": "{{$x, $y := 1}}"
+    },
+    {
+      "template": "{{range $x, $y, $z := .list}}{{end}}"
+    },
+    {
+      "template": "{{$x := }}"
+    },
+    {
+      "template": "{{$x :=}}"
+    },
+    {
+      "template": "{{$ := 1}}{{$}}"
+    },
+    {
+      "template": "{{$x := 1 2}}"
+    },
+    {
+      "template": "{{$x.y := 1}}"
+    },
+    {
+      "template": "{{.x := 1}}"
+    },
+    {
+      "template": "{{x := 1}}"
+    },
+    {
+      "template": "{{$x := 1}}{{$x := 2}}{{$x}}"
+    },
+    {
+      "template": "{{$1 := 5}}{{$1}}"
+    },
+    {
+      "template": "{{$x: 1}}"
+    },
+    {
+      "template": "{{$x = 1}}"
+    },
+    {
+      "template": "{{template \"a\" \"b\" \"c\"}}"
+    },
+    {
+      "template": "{{break 1}}"
+    },
+    {
+      "template": "{{/* unclosed }}"
+    },
+    {
+      "template": "{{/* a */ }}"
+    },
+    {
+      "template": "{{- /* a */ -}}"
+    },
+    {
+      "template": "{{ /* a */ }}"
+    },
+    {
+      "template": "{{.a /* c */}}"
+    },
+    {
+      "template": "{{#}}"
+    },
+    {
+      "template": "{{.a,b}}"
+    },
+    {
+      "template": "{{.a b}}"
+    },
+    {
+      "template": "{{a.b}}"
+    },
+    {
+      "template": "{{.Ünï}}"
+    },
+    {
+      "template": "{{.a-b}}"
+    },
+    {
+      "template": "{{.a -}}"
+    },
+    {
+      "template": "{{.a - }}"
+    },
+    {
+      "template": "x{{-}}y"
+    },
+    {
+      "template": "x{{- -}}y"
+    },
+    {
+      "template": "{{- }}"
+    },
+    {
+      "template": "{{ -}}"
+    },
+    {
+      "template": "{{.title -}} x"
+    },
+    {
+      "template": "{{--}}"
+    },
+    {
+      "template": "{{printf `%d` (len .list)}}"
+    },
+    {
+      "template": "{{printf \"%d\" (len .list) | printf \"[%s]\"}}"
+    },
+    {
+      "template": "{{print (print (print 1))}}"
+    },
+    {
+      "template": "{{(print 1).x}}"
+    },
+    {
+      "template": "{{(1).x}}"
+    },
+    {
+      "template": "{{(.user).name.x}}"
+    },
+    {
+      "template": "{{(.).title}}"
+    },
+    {
+      "template": "{{.user | (.title)}}"
+    },
+    {
+      "template": "{{().x}}"
+    },
+    {
+      "template": "{{()}}"
+    },
+    {
+      "template": "{{ ( .title ) }}"
+    },
+    {
+      "template": "line1\n  {{.title.x}}"
+    },
+    {
+      "template": "line1\nline2\n    {{index .list 9}}"
+    },
+    {
+      "template": "{{.user.name}} {{.user.name.x}}"
+    },
+    {
+      "template": "ab{{range .list}}\n  {{.x}}{{end}}"
+    },
+    {
+      "template": "{{if .title.x}}{{end}}"
+    },
+    {
+      "template": "{{with .title.x}}{{end}}"
+    },
+    {
+      "template": "{{range .title.x}}{{end}}"
+    },
+    {
+      "template": "{{template \"T\" .title.x}}{{define \"T\"}}{{end}}"
+    },
+    {
+      "template": "{{$x := .title.x}}"
+    },
+    {
+      "template": "{{print 1 (index .list 9) 2}}"
+    },
+    {
+      "template": "{{print .title.x}}"
+    },
+    {
+      "template": "{{.title | print | len | index .list}}"
+    },
+    {
+      "template": "{{true}}{{false}}{{if true}}t{{end}}{{if false}}f{{end}}"
+    },
+    {
+      "template": "{{.true}}"
+    },
+    {
+      "template": "{{.nil}}"
+    },
+    {
+      "template": "{{.if}}"
+    },
+    {
+      "template": "{{.range}}{{.end}}"
+    },
+    {
+      "template": "{{$true := 1}}{{$true}}"
+    },
+    {
+      "template": "{{nil | print}}"
+    },
+    {
+      "template": "{{print | print}}"
+    },
+    {
+      "template": "{{.title | print | printf \"%.5s\"}}"
+    },
+    {
+      "template": "{{.title|printf \"%s\"|len}}"
+    },
+    {
+      "template": "{{.user.address.city | len | add 1 | printf \"%d chars\"}}"
+    },
+    {
+      "template": "{{with .users}}{{range .}}{{.name}},{{end}}{{len .}}{{end}}"
+    },
+    {
+      "template": "{{range $i, $u := .users}}{{$i}}:{{$u.name}}:{{with $u.admin}}A{{else}}-{{end}} {{end}}"
+    },
+    {
+      "template": "{{if .users}}{{(index .users 0).name}}{{end}}"
+    },
+    {
+      "template": "{{$first := index .users 0}}{{$first.name}} {{$first.admin}}"
+    },
+    {
+      "template": "{{range .users}}{{if .admin}}{{break}}{{end}}{{end}}x"
+    },
+    {
+      "template": "<<.title>> {{.n}} <<if .yes>>y<<end>>",
+      "delims": ["<<", ">>"]
+    },
+    {
+      "template": "[[.title]] {{.n}} [[- /* c */ -]] [[range .list]][[.]][[end]]",
+      "delims": ["[[", "]]"]
+    },
+    {
+      "template": "<?= .title ?>|<?= if .no ?>a<?= else ?>b<?= end ?>",
+      "delims": ["<?=", "?>"]
+    },
+    {
+      "template": "{{.title}} $.n$",
+      "delims": ["$", "$"]
+    },
+    {
+      "template": "{{define \"deep\"}}{{if .}}{{template \"deep\" (slice . 1)}}{{end}}{{end}}{{template \"deep\" .nums}}ok"
+    },
+    {
+      "template": "{{.nothing | printf \"%v\"}}"
+    },
+    {
+      "template": "{{.missing | printf \"%v\"}}"
+    },
+    {
+      "template": "{{print (index .map \"zz\")}}"
+    },
+    {
+      "template": "{{len (index .map \"zz\")}}"
+    },
+    {
+      "template": "{{eq (index .map \"zz\") nil}}"
+    },
+    {
+      "template": "{{not (index .map \"zz\")}}"
+    },
+    {
+      "template": "{{printf \"%d\" nil}}"
+    },
+    {
+      "template": "{{index .nothing}}"
+    },
+    {
+      "template": "{{index .missing}}"
+    },
+    {
+      "template": "{{slice .title 1 1}}|"
+    },
+    {
+      "template": "{{and nil 1}}"
+    },
+    {
+      "template": "{{or nil \"x\"}}"
+    },
+    {
+      "template": "{{and 1 nil}}"
+    },
+    {
+      "template": "{{$x := nil}}"
+    },
+    {
+      "template": "{{if nil}}a{{end}}"
+    },
+    {
+      "template": "{{1.5 | printf \"%d\"}}"
+    },
+    {
+      "template": "{{printf \"%s\" .list | len}}"
+    },
+    {
+      "template": "{{- \"a\" -}} {{- \"b\" -}}"
+    },
+    {
+      "template": "x {{-  /* c */  -}} y"
+    },
+    {
+      "template": "{{range $i, $c := \"ab\"}}{{end}}"
+    },
+    {
+      "template": "{{template \"x\" .}}{{define \"x\"}}{{range .list}}{{break}}{{end}}done{{end}}"
+    },
+    {
+      "template": "{{if $x := .zero}}a{{else if $y := .n}}{{$x}}{{$y}}{{end}}"
+    },
+    {
+      "template": "{{with $x := .zero}}a{{else}}{{$x}}{{end}}"
+    },
+    {
+      "template": "{{if $x := .n}}{{$x}}{{end}}"
+    },
+    {
+      "template": "{{template abcdefghijklmnop}}"
+    },
+    {
+      "template": "{{.a \"abcdefghijklmnopqrstuvwxyz\" :}}"
+    },
+    {
+      "template": "a\n{{define \"x\"}}\n{{nope}}\n{{end}}"
+    },
+    {
+      "template": "{{define \"x\"}}\n\n{{end}}\n{{end}}"
+    },
+    {
+      "template": "{{range .list}}{{template \"row\" .}}{{end}}{{define \"row\"}}[{{.}}]{{end}}"
+    },
+    {
+      "template": "{{range $i, $u := .users}}{{template \"u\" $u}}{{end}}{{define \"u\"}}{{.name}}={{$.admin}};{{end}}"
+    },
+    {
+      "template": "{{with .list}}{{index . 0}}{{end}}"
+    },
+    {
+      "template": "{{with index .users 1}}{{.name}}{{end}}"
+    },
+    {
+      "template": "{{$l := .list}}{{index $l 2}}{{len $l}}"
+    },
+    {
+      "template": "{{$m := .map}}{{$m.b}}{{index $m \"c\"}}"
+    },
+    {
+      "template": "{{(index .users 0).name | printf \"%s!\" | upper}}"
+    },
+    {
+      "template": "{{index (index .matrix 1) 1}}"
+    },
+    {
+      "template": "{{len (slice .list 1)}}"
+    },
+    {
+      "template": "{{slice (slice .nums 1) 1 3}}"
+    },
+    {
+      "template": "{{printf \"%v %v %v\" 1 \"a\"}}"
+    },
+    {
+      "template": "{{printf \"%5.1f%%\" .pi}}"
+    },
+    {
+      "template": "{{printf \"%-5d|%5s|%05.1f\" .n .title .pi}}"
+    },
+    {
+      "template": "{{printf \"%q\" .list}}"
+    },
+    {
+      "template": "{{printf \"%v\" .matrix}}"
+    },
+    {
+      "template": "{{printf \"%d items\" (len .list)}}"
+    },
+    {
+      "template": "{{printf \"%03d-%s\" .n (upper .title)}}"
+    },
+    {
+      "template": "{{printf \"%t %t\" .yes .no}}"
+    },
+    {
+      "template": "{{printf \"%.3s\" .title}}"
+    },
+    {
+      "template": "{{printf \"%x %X %o %b\" .n .n .n .n}}"
+    },
+    {
+      "template": "{{printf \"%c%c%c\" 72 105 33}}"
+    },
+    {
+      "template": "{{printf \"%8.3f|%-8.2f|%+d\" .pi .pi .n}}"
+    },
+    {
+      "template": "{{printf \"%e\" .big}}"
+    },
+    {
+      "template": "{{printf \"%g %g %g\" .half .big .small}}"
+    },
+    {
+      "template": "{{html \"<script>alert('x')</script>\"}}"
+    },
+    {
+      "template": "{{js \"</script>\"}}"
+    },
+    {
+      "template": "{{urlquery \"a=1&b=2 c\"}}"
+    },
+    {
+      "template": "{{.html | html | len}}"
+    },
+    {
+      "template": "{{print .html | js}}"
+    },
+    {
+      "template": "{{if eq .user.name \"Ada\"}}hi Ada{{else}}who{{end}}"
+    },
+    {
+      "template": "{{if ne .n 3}}x{{else}}three{{end}}"
+    },
+    {
+      "template": "{{if lt .n 5}}small{{end}}{{if ge .n 3}} ok{{end}}"
+    },
+    {
+      "template": "{{if and .yes (not .no) (eq .n 3)}}all{{end}}"
+    },
+    {
+      "template": "{{if or .no .zero .empty .nothing}}x{{else}}none{{end}}"
+    },
+    {
+      "template": "{{if not (eq .n 3)}}x{{else}}y{{end}}"
+    },
+    {
+      "template": "{{if eq .user.age 36 37}}match{{end}}"
+    },
+    {
+      "template": "{{if (and (gt .n 0) (le .n 3))}}in{{end}}"
+    },
+    {
+      "template": "{{if .yes | not}}x{{else}}y{{end}}"
+    },
+    {
+      "template": "{{if .list | len | eq 3}}three{{end}}"
+    },
+    {
+      "template": "{{range $i, $e := .list}}{{if eq $i 1}}{{continue}}{{end}}{{$i}}{{$e}}{{end}}"
+    },
+    {
+      "template": "{{range $i, $e := .nums}}{{if ge $i 2}}{{break}}{{end}}{{$e}}{{end}}"
+    },
+    {
+      "template": "{{range .users}}{{range $k, $v := .}}{{$k}}={{$v}},{{end}};{{end}}"
+    },
+    {
+      "template": "{{range .matrix}}{{len .}}{{end}}"
+    },
+    {
+      "template": "{{range .list}}{{else}}{{end}}x"
+    },
+    {
+      "template": "{{range $i, $e := .list}}{{$i}}{{else}}none{{end}}"
+    },
+    {
+      "template": "{{range .nums}}{{if eq . 3}}{{break}}{{end}}{{range $.list}}{{if eq . \"b\"}}{{continue}}{{end}}{{.}}{{end}}{{end}}"
+    },
+    {
+      "template": "{{$n := 0}}{{range .nums}}{{$n = add $n .}}{{end}}{{$n}}"
+    },
+    {
+      "template": "{{$s := \"\"}}{{range .list}}{{$s = print $s .}}{{end}}{{$s}}"
+    },
+    {
+      "template": "{{$x := 1}}{{range .list}}{{$x := 2}}{{end}}{{$x}}"
+    },
+    {
+      "template": "{{$x := 1}}{{if .yes}}{{$x = 2}}{{end}}{{$x}}{{with .n}}{{$x = .}}{{end}}{{$x}}"
+    },
+    {
+      "template": "  {{- .title -}}  "
+    },
+    {
+      "template": "\n{{- .title }}\n"
+    },
+    {
+      "template": "{{.title -}}\n\n{{- .n}}"
+    },
+    {
+      "template": "a\n\t {{- /* x */ -}} \n\tb"
+    },
+    {
+      "template": "{{\"a\" -}} {{- \"b\"}}"
+    },
+    {
+      "template": "{{`a\nb`}}"
+    },
+    {
+      "template": "{{\"\\\\\"}}"
+    },
+    {
+      "template": "{{\"'\"}}{{`\"`}}"
+    },
+    {
+      "template": "{{'\\''}}"
+    },
+    {
+      "template": "{{.title}}{{/* c */}}{{.n}}"
+    },
+    {
+      "template": "{{/* multi\nline\ncomment */}}x{{.nope.x}}"
+    },
+    {
+      "template": "{{ /*c*/ }}"
+    },
+    {
+      "template": "{{len .title | printf \"%d\"}}"
+    },
+    {
+      "template": "{{.n | printf \"%d %d\" 1}}"
+    },
+    {
+      "template": "{{.title | printf \"%s %s\" \"a\" | upper}}"
+    },
+    {
+      "template": "{{3 | repeat \"ab\"}}"
+    },
+    {
+      "template": "{{list | len}}"
+    },
+    {
+      "template": "{{list 1 2 | index}}"
+    },
+    {
+      "template": "{{1 | list 2 3 | len}}"
+    },
+    {
+      "template": "{{list 1 2 3 | printf \"%v\"}}"
+    },
+    {
+      "template": "{{nil | list | len}}"
+    },
+    {
+      "template": "{{.a.b.c}}|{{.a.x}}|{{.z}}",
+      "data": {
+        "a": {
+          "b": {
+            "c": "deep"
+          }
+        }
+      }
+    },
+    {
+      "template": "{{range .}}{{.name}}:{{range .tags}}{{.}} {{end}};{{end}}",
+      "data": [
+        {
+          "name": "a",
+          "tags": ["x", "y"]
+        },
+        {
+          "name": "b",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "template": "{{index . 0 0 0}}",
+      "data": [[[42]]]
+    },
+    {
+      "template": "{{.k1}}{{.k_2}}{{._k}}{{.K}}",
+      "data": {
+        "k1": 1,
+        "k_2": 2,
+        "_k": 3,
+        "K": 4
+      }
+    },
+    {
+      "template": "{{index . \"a-b\"}}{{index . \"\"}}{{index . \"with space\"}}",
+      "data": {
+        "a-b": 1,
+        "": 2,
+        "with space": 3
+      }
+    },
+    {
+      "template": "{{.}} {{printf \"%v %d %5.2f %e\" . . . .}}",
+      "data": 2.5
+    },
+    {
+      "template": "{{.}} {{printf \"%v %d %x %c %q %U\" . . . . . .}}",
+      "data": 97
+    },
+    {
+      "template": "{{.}}|{{len .}}|{{printf \"%q %x %5s|%-5s|\" . . . .}}",
+      "data": "hi"
+    },
+    {
+      "template": "{{.}} {{not .}} {{printf \"%v %t\" . .}}",
+      "data": false
+    },
+    {
+      "template": "{{range $i, $e := .}}{{$i}}{{$e}}{{end}}|{{len .}}|{{index . 0}}|{{slice . 1}}",
+      "data": ["x", "y", "z"]
+    },
+    {
+      "template": "{{.a}}|{{.b}}|{{.c}}|{{.d}}|{{.e}}",
+      "data": {
+        "a": 0.1,
+        "b": 100000.5,
+        "c": 1e-9,
+        "d": -25000000000.5,
+        "e": 123456789.125
+      }
+    },
+    {
+      "template": "{{.a}}|{{.b}}|{{.c}}|{{printf \"%d %v\" .a .a}}",
+      "data": {
+        "a": 9007199254740991,
+        "b": -9007199254740991,
+        "c": 1000000
+      }
+    },
+    {
+      "template": "{{template \"t\" .}}{{define \"t\"}}{{if .next}}{{.v}},{{template \"t\" .next}}{{else}}{{.v}}{{end}}{{end}}",
+      "data": {
+        "v": 1,
+        "next": {
+          "v": 2,
+          "next": {
+            "v": 3
+          }
+        }
+      }
+    },
+    {
+      "template": "{{with .a}}{{with .b}}{{.c}}{{$.a.b.c}}{{end}}{{end}}",
+      "data": {
+        "a": {
+          "b": {
+            "c": "x"
+          }
+        }
+      }
+    },
+    {
+      "template": "{{.title}}",
+      "options": ["missingkey=error", "missingkey=default"]
+    },
+    {
+      "template": "{{.missing}}",
+      "options": ["missingkey=default", "missingkey=error"]
+    }
+  ]
+}

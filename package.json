@@ -1,0 +1,82 @@
+{
+  "name": "@memomori-app/obol",
+  "version": "1.0.0",
+  "description": "Go's text/template for Node.js.",
+  "license": "MIT",
+  "homepage": "https://obol.memomori.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memomori-app/obol.git"
+  },
+  "bugs": "https://github.com/memomori-app/obol/issues",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "exports": {
+    ".": "./src/template.ts",
+    "./files": "./src/files.ts",
+    "./format": "./src/formatter.ts",
+    "./funcs": "./src/funcs.ts",
+    "./highlight": "./src/highlighter.ts",
+    "./node": "./src/node.ts",
+    "./parse": "./src/parse.ts"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "docs"
+  ],
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/template.d.ts",
+        "default": "./dist/template.js"
+      },
+      "./files": {
+        "types": "./dist/files.d.ts",
+        "default": "./dist/files.js"
+      },
+      "./format": {
+        "types": "./dist/formatter.d.ts",
+        "default": "./dist/formatter.js"
+      },
+      "./funcs": {
+        "types": "./dist/funcs.d.ts",
+        "default": "./dist/funcs.js"
+      },
+      "./highlight": {
+        "types": "./dist/highlighter.d.ts",
+        "default": "./dist/highlighter.js"
+      },
+      "./node": {
+        "types": "./dist/node.d.ts",
+        "default": "./dist/node.js"
+      },
+      "./parse": {
+        "types": "./dist/parse.d.ts",
+        "default": "./dist/parse.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/declarations.js",
+    "conformance": "cd conformance && go run .",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepack": "pnpm build",
+    "lint": "oxlint src --deny-warnings",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "verify": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "typescript": "^5.9.3",
+    "vitest": "^5.0.0",
+    "oxfmt": "^0.33.0",
+    "oxlint": "^1.81.0"
+  },
+  "packageManager": "pnpm@12.15.0"
+}
