@@ -29,6 +29,7 @@
     "docs"
   ],
   "publishConfig": {
+    "access": "public",
     "exports": {
       ".": {
         "types": "./dist/template.d.ts",
