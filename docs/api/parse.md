@@ -50,3 +50,15 @@ Go's `text/template/parse`.
 
 `isEmptyTree(node)` tells whether a tree holds only white space and
 definitions. `addParseTree` uses it to keep an existing body.
+
+## Change a tree
+
+A template compiles each tree the first time it runs it and keeps that, so
+change a tree before it runs. To change one that has run, change its
+`copy()` and add that with `addParseTree`:
+
+```ts
+const tree = page.lookup('page')!.tree!.copy()
+tree.root!.nodes.pop()
+page.addParseTree('page', tree)
+```
