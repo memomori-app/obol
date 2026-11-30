@@ -22,6 +22,8 @@ const UNESCAPES: Record<string, number> = {
 }
 
 export function isPrint(char: string): boolean {
+  const code = char.charCodeAt(0)
+  if (char.length === 1 && code < 0x80) return code >= 0x20 && code < 0x7f
   return PRINTABLE.test(char)
 }
 

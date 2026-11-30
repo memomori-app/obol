@@ -47,6 +47,8 @@ const EXACT_DIGITS = 1100
 
 const encoder = new TextEncoder()
 
+const BASES: Record<string, number> = { b: 2, o: 8, O: 8, x: 16, X: 16 }
+
 export const ABSENT = Symbol('absent')
 
 function isPlainObject(value: object): boolean {
@@ -228,6 +230,15 @@ function general(value: number, precision: number | undefined): string {
   return fixed(shown, Math.max(trimmed.length - shown.point, 0))
 }
 
+// toFixed rounds the exact binary value as Go does, but breaks a tie upward
+// where Go breaks it to even. value * 10^d = k * 5^d / 2 for k = value *
+// 2^(d+1), which doubling computes exactly, and as 5^d is odd that lands
+// halfway between two integers just when k is an odd integer.
+function isTie(value: number, decimals: number): boolean {
+  const k = value * 2 ** (decimals + 1)
+  return Number.isInteger(k) && k % 2 === 1
+}
+
 function floatBody(
   value: number,
   verb: string,
@@ -242,6 +253,8 @@ function floatBody(
     case 'f':
     case 'F': {
       const decimals = precision ?? 6
+      if (decimals <= 100 && value < 1e21 && !isTie(value, decimals))
+        return value.toFixed(decimals)
       const exact = Math.min(decimals, EXACT_DIGITS)
       const digits =
         String(scaled(value, exact)).padStart(exact + 1, '0') +
@@ -276,16 +289,19 @@ function formatInteger(
   verb: string,
   spec: Spec,
 ): string {
-  const big = BigInt(value)
-  const negative = big < 0n
-  const base = { b: 2, o: 8, O: 8, x: 16, X: 16 }[verb] ?? 10
-  let digits = (negative ? -big : big).toString(base)
+  const big = typeof value === 'bigint' ? value : undefined
+  const negative = big === undefined ? value < 0 : big < 0n
+  const base = BASES[verb] ?? 10
+  let digits =
+    big === undefined
+      ? Math.abs(value as number).toString(base)
+      : (negative ? -big : big).toString(base)
   if (verb === 'X') digits = digits.toUpperCase()
   const signed = negative || spec.plus || spec.space
   let least = 0
   if (spec.precision !== undefined) {
     least = spec.precision
-    if (least === 0 && big === 0n) return pad('', spec, false)
+    if (least === 0 && (big ?? value) == 0) return pad('', spec, false)
   } else if (spec.zero && !spec.minus && spec.width !== undefined)
     least = spec.width - (signed ? 1 : 0)
   digits = digits.padStart(least, '0')
@@ -472,6 +488,9 @@ function formatNumber(
 }
 
 export function formatValue(value: unknown): string {
+  if (typeof value === 'string') return value
+  if (typeof value === 'number' && Number.isSafeInteger(value))
+    return String(value)
   return formatArg(value, PLAIN, 'v')
 }
 
