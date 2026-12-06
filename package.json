@@ -1,6 +1,6 @@
 {
   "name": "@memomori-app/obol",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Go's text/template for Node.js.",
   "license": "MIT",
   "homepage": "https://obol.memomori.app",
