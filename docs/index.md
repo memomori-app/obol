@@ -59,8 +59,9 @@ type.
 Obol came out of [MemoMori](https://memomori.app), a Markdown notes app.
 
 [Charon](https://charon.memomori.app), the Markdown renderer behind MemoMori,
-uses Obol to fill its docs-site page templates and to highlight `go-template`
-code. This site is built with Charon.
+uses Obol to highlight `go-template` code, and
+[Elysium](https://elysium.memomori.app), which builds docs sites from
+Markdown, uses it to fill page templates. This site is built with Elysium.
 
 ## License
 
