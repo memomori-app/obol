@@ -2,7 +2,6 @@
 title: If, with and range
 nav: Control
 description: Branch with if and with, loop with range, and stop a loop with break or continue.
-order: 2
 ---
 
 Each block ends with `{{ end }}`. A value is false when it is:
@@ -62,7 +61,7 @@ One variable takes the element: `{{ range $item := .items }}`.
 
 > [!NOTE]
 > Obol walks an object or `Map` in the order JavaScript keeps its keys, where
-> Go sorts them. See [Differences](../differences.md).
+> Go sorts them. See [Differences](differences.md).
 
 ## break and continue
 

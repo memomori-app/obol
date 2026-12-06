@@ -2,7 +2,6 @@
 title: Define, block and template
 nav: Templates
 description: Name parts of a template, call them, and let a later parse replace a default.
-order: 3
 ---
 
 ## define and template

@@ -52,4 +52,4 @@ instance goes by its class name.
 
 Obol leaves out `html/template`, which escapes each value to suit where it
 falls in the HTML. Escape with `html`, `js` and `urlquery` yourself; see
-[Functions](language/functions.md#escaping).
+[Functions](functions.md#escaping).

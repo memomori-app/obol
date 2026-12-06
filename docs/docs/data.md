@@ -19,7 +19,7 @@ roles:
 
 ## Keys and fields
 
-A plain object or `Map` follows [`missingkey`](api/index.md#missingkey):
+A plain object or `Map` follows [`missingkey`](template.md#missingkey):
 `{{ .nope }}` prints `<no value>` by default. A class instance is a struct, so a
 field it lacks is an error under every option.
 

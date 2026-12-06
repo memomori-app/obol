@@ -1,7 +1,6 @@
 ---
 title: Parse trees
 description: Parse a template into a syntax tree, read or change it, and run it.
-order: 4
 ---
 
 ```ts

@@ -1,7 +1,6 @@
 ---
 title: Format
 description: Lay out template source with formatTemplate, without changing what it prints.
-order: 1
 ---
 
 ```ts
@@ -47,7 +46,7 @@ same tree and prints the same text as the source.
 It reads the text with the lexer and does not parse it, so a fragment such as
 `{{ range .items }}` with no `{{ end }}` formats too. On text the lexer
 rejects, such as an unclosed action, it throws a
-[`ParseError`](../api/errors.md).
+[`ParseError`](errors.md).
 
 ## Delimiters
 

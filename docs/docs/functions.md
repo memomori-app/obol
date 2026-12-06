@@ -1,7 +1,6 @@
 ---
 title: Functions
 description: Every builtin function, the printf verbs, and how to add your own.
-order: 4
 ---
 
 Call a function by name, with its arguments after it:
@@ -52,7 +51,7 @@ kind: `{{ eq 1 "a" }}` is an error.
 ```
 
 `call` runs a function you passed as data. A function stored on the data is a
-value, not a method, so `{{ .format .date }}` fails; see [Data](../data.md).
+value, not a method, so `{{ .format .date }}` fails; see [Data](data.md).
 
 ## Printing
 

@@ -1,6 +1,6 @@
 ---
 title: Install
-description: Add Obol to a project and find each module's import path.
+description: Add Obol to a project and run a first template.
 ---
 
 ```sh
@@ -12,19 +12,19 @@ dependencies.
 
 ## Imports
 
-| Import                     | Holds                                                  |
-| -------------------------- | ------------------------------------------------------ |
-| `@memomori-app/obol`       | `Template`, `TemplateError`, `ParseError`, `ExecError` |
-| `@memomori-app/obol/files` | `parseFiles`, `parseGlob`                              |
-| `@memomori-app/obol/funcs` | `isTrue`, `htmlEscape`, `jsEscape`, `urlQueryEscape`   |
-| `@memomori-app/obol/parse` | `parse`, `Tree`, `isEmptyTree`                         |
-| `@memomori-app/obol/node`  | the syntax tree node classes                           |
+The root path holds the template class and its errors:
 
-The main import also holds the types `FuncMap`, `TemplateFunc`, `Option` and
-`MissingKey`.
+```ts
+import {
+  Template,
+  TemplateError,
+  ParseError,
+  ExecError,
+} from '@memomori-app/obol'
+```
 
-`@memomori-app/obol/files` reads from disk with `node:fs`. Every other module
-runs in a browser or a worker too.
+Every other module has its own path, such as `@memomori-app/obol/files`. See
+[Modules](modules.md).
 
 ## First template
 
@@ -40,7 +40,7 @@ That returns `Hello, Ann!`. Parse once and execute many times: a parsed
 template holds no state between runs.
 
 A key the data lacks prints `<no value>`, as in Go. To fail on a misspelled
-key, set [`missingkey=error`](api/index.md#missingkey):
+key, set [`missingkey=error`](template.md#missingkey):
 
 ```ts
 new Template('hello').option('missingkey=error').parse('Hello, {{ .nmae }}!')

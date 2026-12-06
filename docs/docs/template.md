@@ -1,7 +1,6 @@
 ---
 title: Template
 description: The Template class, its methods and options.
-order: 1
 ---
 
 ```ts

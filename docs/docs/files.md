@@ -1,7 +1,6 @@
 ---
 title: Files
 description: Parse templates from files with parseFiles and parseGlob.
-order: 2
 ---
 
 ```ts

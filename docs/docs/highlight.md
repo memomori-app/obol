@@ -1,7 +1,6 @@
 ---
 title: Highlight
 description: Color template source with highlightTemplate, using a port of Go's lexer.
-order: 2
 ---
 
 ```ts

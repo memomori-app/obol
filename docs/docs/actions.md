@@ -2,7 +2,6 @@
 title: Actions and pipelines
 nav: Actions
 description: Text, actions, comments, trim markers, arguments, pipelines and variables.
-order: 1
 ---
 
 A template is text with actions between `{{` and `}}`. Obol copies the text
@@ -62,7 +61,7 @@ Trim markers let you indent a template without printing blank lines:
 | `(pipeline)`          | a pipeline in parentheses, as one value          |
 
 A key on `null` fails the run. A key on a missing value prints `<no value>`.
-See [Data](../data.md).
+See [Data](data.md).
 
 ## Pipelines
 

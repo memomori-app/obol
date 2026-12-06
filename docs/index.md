@@ -10,6 +10,8 @@ Obol is Go's [`text/template`](https://pkg.go.dev/text/template) for Node.js.
 It ports Go's lexer, parser and executor, so a template that runs in Go runs
 here and prints the same text.
 
+## Run a template
+
 ```ts
 import { Template } from '@memomori-app/obol'
 
@@ -33,6 +35,8 @@ page.execute({
 <ul><li>Rice ✓</li><li>Tea</li></ul>
 ```
 
+See [Install](docs/install.md) for a first template of your own.
+
 ## What it covers
 
 - actions, pipelines, variables, comments and trim markers
@@ -42,12 +46,12 @@ page.execute({
 - custom delimiters and `missingkey` options
 - `parseFiles` and `parseGlob`
 - Go's error messages, with line and column
-- a [formatter](docs/tools/format.md) and a
-  [highlighter](docs/tools/highlight.md) that read source with the same lexer
 
-It has no dependencies and runs on Node 22.18 or later.
+It also ships a [formatter](docs/format.md) and a
+[highlighter](docs/highlight.md) that read source with the same lexer. It has
+no dependencies.
 
-## Why
+## Share templates with Go
 
 A Go service and a JavaScript tool can share templates: a site generator, an
 email preview, an editor that renders what the server will. Tests compare
@@ -60,10 +64,10 @@ type.
 
 Obol came out of [MemoMori](https://memomori.app), a Markdown notes app.
 
-- [Charon](https://charon.memomori.app), the Markdown renderer behind
-  MemoMori, uses Obol to highlight `go-template` code.
-- [Elysium](https://elysium.memomori.app), which builds docs sites from
-  Markdown, uses it to fill page templates. Elysium builds this site.
+[Charon](https://charon.memomori.app), the Markdown renderer behind MemoMori,
+uses Obol to highlight `go-template` code. [Elysium](https://elysium.memomori.app),
+which builds docs sites from Markdown, uses it to fill page templates. Elysium
+built this site.
 
 ## License
 

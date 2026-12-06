@@ -1,7 +1,6 @@
 ---
 title: Errors
 description: What Obol throws, and what the messages say.
-order: 3
 ---
 
 ```ts

@@ -4,30 +4,25 @@
   "og": true,
   "icon": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💀</text></svg>",
   "sections": [
-    { "title": "Start", "pages": ["", "docs/install"] },
     {
-      "title": "Language",
-      "pages": [
-        "docs/language",
-        "docs/language/control",
-        "docs/language/templates",
-        "docs/language/functions"
-      ]
+      "title": "Start",
+      "pages": ["", "docs/install"]
     },
     {
-      "title": "API",
-      "pages": [
-        "docs/api",
-        "docs/api/files",
-        "docs/api/errors",
-        "docs/api/parse",
-        "docs/data"
-      ]
+      "title": "Write",
+      "pages": ["docs/actions", "docs/control", "docs/define", "docs/functions"]
+    },
+    {
+      "title": "Run",
+      "pages": ["docs/template", "docs/data", "docs/files", "docs/errors"]
     },
     {
       "title": "Tools",
-      "pages": ["docs/tools/format", "docs/tools/highlight"]
+      "pages": ["docs/format", "docs/highlight", "docs/parse"]
     },
-    { "title": "Reference", "pages": ["docs/differences", "docs/conformance"] }
+    {
+      "title": "Reference",
+      "pages": ["docs/modules", "docs/differences", "docs/conformance"]
+    }
   ]
 }
