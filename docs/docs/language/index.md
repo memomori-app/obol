@@ -66,8 +66,8 @@ See [Data](../data.md).
 
 ## Pipelines
 
-A pipeline is a list of commands separated by `|`. Each command's result becomes
-the last argument of the next:
+A pipeline is a list of commands with `|` between them. Each command's result
+becomes the last argument of the next:
 
 ```gotmpl
 {{ .title | printf "%q" | html }}
@@ -78,16 +78,15 @@ or method with arguments.
 
 ## Variables
 
-An action can declare a variable, which lasts to the `end` of the control
-structure that holds it, or to the end of the template:
+An action can declare a variable. It lasts until the `end` of the `if`, `with`
+or `range` that holds it, or else to the end of the template:
 
 ```gotmpl
 {{ $total := len .items }}
 {{ $total = 0 }}
 ```
 
-`:=` declares and `=` assigns. An action that declares a variable prints
-nothing.
+`:=` declares and `=` assigns. Neither action prints anything.
 
 `$` always holds the data passed to `execute`, so a `range` body can still
 reach the top:

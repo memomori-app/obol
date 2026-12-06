@@ -33,8 +33,8 @@ Call a function by name, with its arguments after it:
 | `gt x y`   | `x > y`                      |
 | `ge x y`   | `x >= y`                     |
 
-They compare booleans, numbers and strings, as Go does. Each needs values of
-one kind: `{{ eq 1 "a" }}` is an error.
+They compare booleans, numbers and strings, as in Go. Each needs values of one
+kind: `{{ eq 1 "a" }}` is an error.
 
 ## Values
 
@@ -61,6 +61,8 @@ value, not a method, so `{{ .format .date }}` fails; see [Data](../data.md).
 | `print x …`         | its arguments, with a space between two that are not strings |
 | `println x …`       | its arguments separated by spaces, then a newline            |
 | `printf format x …` | the format with each verb filled in                          |
+
+### printf verbs
 
 `printf` takes Go's verbs:
 
@@ -92,7 +94,10 @@ Each joins its arguments as `print` does, then escapes the result:
 <a href="/search?q={{ urlquery .query }}">{{ html .query }}</a>
 ```
 
-Obol has no `html/template`, so nothing escapes unless you call these. `@memomori-app/obol/funcs` exports the same escapers as
+> [!WARNING]
+> Obol has no `html/template`, so nothing escapes unless you call these.
+
+For your own code, `@memomori-app/obol/funcs` exports the same escapers as
 `htmlEscape`, `jsEscape` and `urlQueryEscape`.
 
 ## Your own functions
@@ -127,13 +132,17 @@ A piped value comes last: `{{ .summary | truncate 12 }}` calls
 `truncate(12, summary)`. Put the parameter you pipe to at the end, as
 `truncate` does.
 
-Add functions before you parse: the parser rejects a name it does not know,
-with `function "upper" not defined`. A name must be a valid identifier.
+### Rules
 
-Your function gets JavaScript values and returns one value. If it throws, the
-run stops with `error calling upper: …`, and the `ExecError` holds what it
-threw as `cause`. Obol never awaits a promise: `funcs` refuses an `async`
-function, and a run stops on a function that returns a promise. Fetch what a
-template needs before you run it.
+- Add functions before you parse. The parser rejects a name it does not know,
+  with `function "upper" not defined`.
+- A name must be a valid identifier.
+- A function with the name of a builtin replaces it, as in Go.
+- Your function gets JavaScript values and returns one value.
+- If it throws, the run stops with `error calling upper: …`. The `ExecError`
+  holds what it threw as `cause`.
 
-A function you add with the name of a builtin replaces it, as in Go.
+> [!WARNING]
+> Obol never awaits a promise. `funcs` refuses an `async` function, and a run
+> stops on a function that returns a promise. Fetch what a template needs
+> before you run it.

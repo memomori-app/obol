@@ -42,8 +42,8 @@ page.execute({
 - custom delimiters and `missingkey` options
 - `parseFiles` and `parseGlob`
 - Go's error messages, with line and column
-- a [formatter](docs/tools/format.md) and a [highlighter](docs/tools/highlight.md)
-  that read source with the same lexer
+- a [formatter](docs/tools/format.md) and a
+  [highlighter](docs/tools/highlight.md) that read source with the same lexer
 
 It has no dependencies and runs on Node 22.18 or later.
 
@@ -60,10 +60,10 @@ type.
 
 Obol came out of [MemoMori](https://memomori.app), a Markdown notes app.
 
-[Charon](https://charon.memomori.app), the Markdown renderer behind MemoMori,
-uses Obol to highlight `go-template` code, and
-[Elysium](https://elysium.memomori.app), which builds docs sites from
-Markdown, uses it to fill page templates. This site is built with Elysium.
+- [Charon](https://charon.memomori.app), the Markdown renderer behind
+  MemoMori, uses Obol to highlight `go-template` code.
+- [Elysium](https://elysium.memomori.app), which builds docs sites from
+  Markdown, uses it to fill page templates. Elysium builds this site.
 
 ## License
 

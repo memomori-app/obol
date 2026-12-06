@@ -31,7 +31,9 @@ const site = parseFiles(
 ```
 
 A file whose base name matches the template's name becomes its body. Two files
-with one base name in different folders share a name, and the last one wins.
+with one base name in different folders share a name, and the last one replaces
+the first.
 
-This module reads with `node:fs`, so it runs in Node only. In a browser, fetch
-the text and call `parse`.
+> [!NOTE]
+> This module reads with `node:fs`, so it runs in Node only. In a browser,
+> fetch the text and call `parse`.

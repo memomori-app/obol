@@ -53,8 +53,8 @@ definitions. `addParseTree` uses it to keep an existing body.
 
 ## Change a tree
 
-A template compiles each tree the first time it runs it and keeps that, so
-change a tree before it runs. To change one that has run, change its
+A template compiles each tree the first time it runs it, and keeps the result.
+So change a tree before it runs. To change one that has run, change its
 `copy()` and add that with `addParseTree`:
 
 ```ts

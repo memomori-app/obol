@@ -1,6 +1,6 @@
 ---
 title: Highlight
-description: Color template source with highlightTemplate, read by the same lexer Go uses.
+description: Color template source with highlightTemplate, using a port of Go's lexer.
 order: 2
 ---
 
@@ -54,9 +54,10 @@ positions match the source:
 ```
 
 It returns ranges: any objects with `start` and `end`. `highlightTemplate`
-cuts each one around the actions, so the HTML string `"{{ .url }}"` above
-comes back as two ranges, `"` and `"`, and merges them with its own. This
-example hands the text to `@tanstack/highlight`, which colors it as HTML:
+cuts each one around the actions and merges the pieces with its own ranges, so
+the HTML string `"{{ .url }}"` above comes back as two ranges, `"` and `"`.
+
+This example hands the text to `@tanstack/highlight`, which colors it as HTML:
 
 ```ts
 import { highlightTemplate } from '@memomori-app/obol/highlight'
@@ -84,9 +85,10 @@ const highlighter = createHighlighter({
 
 It reads the text with the lexer and does not parse it, so a fragment such
 as `{{ range .items }}` with no `{{ end }}` highlights too. It never throws.
+
 Where the lexer rejects an action, as it does an unclosed string, the rest of
-that action up to the next right delimiter gets no range, and highlighting
-picks up after it.
+that action, up to the next right delimiter, gets no range. Highlighting starts
+again after it.
 
 Go reads `{{ /*` as an action, not a comment, and so does the highlighter.
 

@@ -61,5 +61,5 @@ mail.new('reset').parse('Hi {{ .name }}, here is your link: {{ .link }}')
 mail.executeTemplate('welcome', { name: 'Ann' })
 ```
 
-Parsing a template that is only white space and `define`s leaves an existing
-body alone, so you can add definitions to a template that already has one.
+If the text holds only white space and `define`s, `parse` keeps the existing
+body. That way you can add definitions to a template that already has one.

@@ -23,8 +23,8 @@ dependencies.
 The main import also holds the types `FuncMap`, `TemplateFunc`, `Option` and
 `MissingKey`.
 
-`@memomori-app/obol/files` reads from disk with `node:fs`. Every other module runs
-in a browser or a worker too.
+`@memomori-app/obol/files` reads from disk with `node:fs`. Every other module
+runs in a browser or a worker too.
 
 ## First template
 

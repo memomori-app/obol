@@ -21,9 +21,10 @@ same tree and prints the same text as the source.
 - One space around `|`, `:=` and `=`, and after a comma.
 - No space just inside parentheses: `(len .items)`.
 - Indentation, but only in whitespace a trim marker removes. Where `{{-` or
-  `-}}` removes a line break, the next line sits two spaces in from the line
-  that opened its block, and `{{ else }}` and `{{ end }}` line up with that
-  line. At most one blank line stays there:
+  `-}}` removes a line break:
+  - the next line sits two spaces in from the line that opened its block
+  - `{{ else }}` and `{{ end }}` line up with that line
+  - at most one blank line stays
 
 ```gotmpl
 {{- range .items -}}
@@ -44,8 +45,9 @@ same tree and prints the same text as the source.
 - Indentation outside any block, and after an `{{ end }}` with no block.
 
 It reads the text with the lexer and does not parse it, so a fragment such as
-`{{ range .items }}` with no `{{ end }}` formats too. Text the lexer rejects,
-such as an unclosed action, throws a [`ParseError`](../api/errors.md).
+`{{ range .items }}` with no `{{ end }}` formats too. On text the lexer
+rejects, such as an unclosed action, it throws a
+[`ParseError`](../api/errors.md).
 
 ## Delimiters
 

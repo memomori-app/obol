@@ -72,8 +72,10 @@ Values print as Go prints them:
 
 A class instance whose class has a `toString`, such as a `Date` or `URL`,
 prints through it, as a Go `Stringer` does. A plain object prints as a map,
-even with a `toString` key. A `Date` prints in the machine's time zone, so
-when the output must match on every host, pass a string or call a method, as
-in `{{ .when.toISOString }}`.
+even with a `toString` key.
+
+> [!WARNING]
+> A `Date` prints in the machine's time zone. When the output must match on
+> every host, pass a string or call a method, as in `{{ .when.toISOString }}`.
 
 Use `printf` for any other format.

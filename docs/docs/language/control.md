@@ -5,8 +5,12 @@ description: Branch with if and with, loop with range, and stop a loop with brea
 order: 2
 ---
 
-Each block ends with `{{ end }}`. A value is false when it is `false`, `0`,
-`nil`, an empty string, array, object, `Map` or `Set`, or no value at all.
+Each block ends with `{{ end }}`. A value is false when it is:
+
+- `false` or `0`
+- `nil`, or no value at all
+- an empty string, array, object, `Map` or `Set`
+
 Everything else is true.
 
 ## if
@@ -56,8 +60,9 @@ Name the index or key, and the element, with two variables:
 
 One variable takes the element: `{{ range $item := .items }}`.
 
-Obol walks an object or `Map` in the order JavaScript keeps its keys, where Go
-sorts them; see [Differences](../differences.md).
+> [!NOTE]
+> Obol walks an object or `Map` in the order JavaScript keeps its keys, where
+> Go sorts them. See [Differences](../differences.md).
 
 ## break and continue
 

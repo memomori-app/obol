@@ -4,7 +4,7 @@ nav: Differences
 description: The places Obol and Go print different output, and why.
 ---
 
-Each comes from JavaScript, and a test pins each one.
+Each comes from JavaScript, and a test checks each one.
 
 ## One number type
 
@@ -21,8 +21,8 @@ Other numbers print as Go prints floats, so `1234567.5` shows as
 ## Key order
 
 Go sorts map keys in `range` and when it prints a map. Obol keeps the order of
-the object or `Map`. JavaScript puts integer keys of a plain object first, in
-ascending order, then the rest as added.
+the object or `Map`. JavaScript lists a plain object's integer keys first, from
+lowest to highest, then the rest in the order you added them.
 
 ## Strings
 
@@ -50,5 +50,6 @@ instance goes by its class name.
 
 ## html/template
 
-Obol leaves out Go's contextual escaper. Escape with `html`, `js` and
-`urlquery`; see [Functions](language/functions.md#escaping).
+Obol leaves out `html/template`, which escapes each value to suit where it
+falls in the HTML. Escape with `html`, `js` and `urlquery` yourself; see
+[Functions](language/functions.md#escaping).
