@@ -28,7 +28,7 @@ pnpm install
 pnpm verify
 ```
 
-The docs live in [`docs/`](docs). [Conformance](https://obol.memomori.app/conformance)
+The docs live in [`docs/`](docs). [Conformance](https://obol.memomori.app/docs/conformance)
 explains the tests against Go.
 
 ## License

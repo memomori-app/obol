@@ -1,6 +1,8 @@
 ---
 title: Obol
 nav: Overview
+template: top
+start: docs/install
 description: Go's text/template for Node.js, tested against Go's output.
 ---
 
@@ -40,7 +42,7 @@ page.execute({
 - custom delimiters and `missingkey` options
 - `parseFiles` and `parseGlob`
 - Go's error messages, with line and column
-- a [formatter](tools/format.md) and a [highlighter](tools/highlight.md)
+- a [formatter](docs/tools/format.md) and a [highlighter](docs/tools/highlight.md)
   that read source with the same lexer
 
 It has no dependencies and runs on Node 22.18 or later.
@@ -49,9 +51,9 @@ It has no dependencies and runs on Node 22.18 or later.
 
 A Go service and a JavaScript tool can share templates: a site generator, an
 email preview, an editor that renders what the server will. Tests compare
-Obol with Go on about 800 templates; see [Conformance](conformance.md).
+Obol with Go on about 800 templates; see [Conformance](docs/conformance.md).
 
-JavaScript forces a few [differences](differences.md), such as one number
+JavaScript forces a few [differences](docs/differences.md), such as one number
 type.
 
 ## Related projects
