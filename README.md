@@ -1,6 +1,6 @@
 # Obol
 
-Go's [`text/template`](https://pkg.go.dev/text/template) for Node.js.
+[Go templates](https://pkg.go.dev/text/template) in JavaScript, with the same output as Go.
 
 [![npm](https://img.shields.io/npm/v/@memomori-app/obol)](https://www.npmjs.com/package/@memomori-app/obol)
 [![license](https://img.shields.io/npm/l/@memomori-app/obol)](LICENSE)

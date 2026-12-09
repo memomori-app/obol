@@ -3,7 +3,7 @@ title: Obol
 nav: Overview
 template: top
 start: docs/install
-description: Go's text/template for Node.js, tested against Go's output.
+description: Go templates in JavaScript, with the same output as Go.
 ---
 
 Obol is Go's [`text/template`](https://pkg.go.dev/text/template) for Node.js.
